@@ -1,0 +1,342 @@
+=== LESSON em2-04 | EE501 | 2 | DC motor: principle, back EMF, torque equation and characteristics
+> Torque equation + characteristic curves = the most repeated Unit-II question.
+
+## Concept
+**Principle**: a current-carrying conductor in a magnetic field feels a force **F = BIL** (direction by **Fleming's left-hand rule**). The forces on all armature conductors add up to a torque, and the commutator keeps reversing the current so that the torque always acts in one direction.
+
+**Back EMF**: the rotating armature also acts as a generator, so it induces an EMF **E_{b} = PφZN/(60A)** that **opposes** the supply voltage (Lenz's law). Back EMF makes the motor **self-regulating**: more load, then speed falls slightly, then E_{b} falls, then I_{a} = (V − E_{b})/R_{a} rises, so the torque rises to match the load.
+
+**Power equation**: V I_{a} = E_{b} I_{a} + I_{a}^{2}R_{a}. The term **E_{b}I_{a}** is the **gross mechanical power** developed. Maximum power is developed when E_{b} = V/2, but at that point the efficiency is below 50%, so motors never run there.
+
+**Torque**: equate E_{b}I_{a} = T_{a} × 2πN/60. This gives T_{a} = PφZI_{a}/(2πA) = **0.159 PφZI_{a}/A**. So **T ∝ φI_{a}**.
+
+## Key points
+- **Speed equation**: N = (V − I_{a}R_{a}) / (kφ), so **N ∝ E_{b}/φ**.
+- **Shunt motor**: φ is constant, so **T ∝ I_{a}** (straight line). Speed falls only 5–15% from no load to full load: an almost **constant-speed** motor.
+- **Series motor**: φ ∝ I_{a} (before saturation), so **T ∝ I_{a}^{2}** (parabola) and **N ∝ 1/I_{a}** (hyperbola). Very high starting torque. **Never start a series motor without load**: at no load I_{a} is tiny, φ is tiny, and the speed becomes dangerously high.
+- **Cumulative compound**: between the two. High starting torque, and a safe no-load speed.
+- **Differential compound**: speed may rise with load and the motor is unstable at heavy load. Rarely used.
+- Shaft torque T_{sh} = T_{a} − (iron + friction loss torque). The difference is the **lost torque**.
+
+## Formulas
+E_{b} = V − I_{a}R_{a} :: back EMF
+T_{a} = 0.159 PφZI_{a}/A :: armature torque (N·m)
+T_{a} = 9.55 E_{b}I_{a}/N :: same, from power
+T_{sh} = 9.55 × output/N :: shaft torque
+N_{2}/N_{1} = (E_{b2}/E_{b1}) × (φ_{1}/φ_{2}) :: speed ratio, the most-used numerical formula
+% speed regulation = (N_{0} − N_{FL})/N_{FL} × 100 :: speed regulation
+
+## Diagram: Characteristics of DC shunt motor
+!graph w=320 h=160 x=0:1 ymin=0 ymax=1.25 xl=I_a yl=N,T
+c 1-0.1*x | a | N | 0.15
+c 1.05*x+0.03 | b | T_a | 0.62
+c x*0.9 | d | T_sh | 0.97
+tip: Speed is almost flat (slight droop); T_a is a straight line through the origin. T_sh lies a little below T_a.
+
+## Diagram: Characteristics of DC series motor
+!graph w=320 h=160 x=0.05:1 ymin=0 ymax=1.3 xl=I_a yl=N,T
+c 0.13/x | a | N | 0.35
+c 1.25*x*x/(0.3+x*x)*(1+0.2*x) | b | T | 0.9
+tip: Torque: parabola at first (T ∝ I_a²), then nearly straight after saturation. Speed: rectangular hyperbola, dangerously high near zero current.
+
+## Answer: Why should a DC series motor never be started on no load?
+In a series motor the field current is the armature current, so φ ∝ I_{a}. At no load the armature current is very small, so the flux is very small. Since **N ∝ E_{b}/φ**, the speed rises to a **dangerously high value**. The centrifugal force can throw the armature conductors out of their slots and damage the commutator. So series motors are always **directly coupled** to their load (never belt-driven, since a belt may slip off).
+
+## Numerical
+Q: A 220 V DC shunt motor has R_{a} = 0.5 Ω. It runs at 1000 rpm taking 20 A armature current. Find the speed when the armature current rises to 40 A, with the flux constant.
+S: E_{b1} = 220 − 20 × 0.5 = 210 V
+S: E_{b2} = 220 − 40 × 0.5 = 200 V
+S: N_{2} = N_{1} × E_{b2}/E_{b1} = 1000 × 200/210 = **952.4 rpm**
+Q: A 4-pole, lap-wound DC motor has 500 conductors, φ = 0.025 Wb and I_{a} = 60 A. Find the armature torque.
+S: Lap: A = P = 4
+S: T_{a} = 0.159 × 4 × 0.025 × 500 × 60 / 4 = **119.25 N·m**
+Q: A 230 V series motor runs at 800 rpm taking 40 A. R_{a} + R_{se} = 0.5 Ω. Find the speed at 20 A, assuming flux ∝ current.
+S: E_{b1} = 230 − 40 × 0.5 = 210 V; E_{b2} = 230 − 20 × 0.5 = 220 V
+S: N_{2} = 800 × (220/210) × (40/20) = **1676 rpm** (speed nearly doubles when the current halves)
+
+## Quiz
+? In a DC motor, the back EMF
+- aids the applied voltage
++ opposes the applied voltage
+- is zero at full speed
+- equals V always
+? For a DC series motor before saturation, torque is proportional to
+- I_a
++ I_a²
+- 1/I_a
+- √I_a
+? Which motor is best for a crane or electric train?
+- shunt
++ series
+- differential compound
+- PMDC
+= High starting torque is needed.
+? Gross mechanical power developed by a DC motor is
+- V I_a
++ E_b I_a
+- I_a² R_a
+- V I_L
+? If the field of a running shunt motor opens accidentally, the motor will
+- stop at once
++ race to a dangerous speed
+- run at the same speed
+- reverse
+= φ falls to residual, so N ∝ 1/φ shoots up (and the armature current also rises).
+
+## Questions
+Q: Derive the torque equation of a DC motor. [7]
+A: Power: E_{b}I_{a} = T_{a} × 2πN/60; substitute E_{b} = PφZN/(60A); so T_{a} = PφZI_{a}/(2πA) = 0.159 PφZI_{a}/A. Conclude T ∝ φI_{a}.
+Q: What is back EMF? Explain its significance. [4]
+A: The EMF induced in the motor armature, opposing V. It makes the motor self-regulating; I_{a} = (V − E_{b})/R_{a}; at starting E_{b} = 0, so a starter is needed.
+Q: Draw and explain the speed–current, torque–current and speed–torque characteristics of DC shunt and series motors. Give their applications. [7]
+A: Both graph sets + T ∝ φI_{a}, N ∝ E_{b}/φ reasoning. Shunt: lathes, fans, pumps; series: traction, cranes.
+
+## Remember
+**"Series = Speedy when Slack"**: a series motor runs away at no load.
+
+=== LESSON em2-05 | EE501 | 2 | Starters (2-, 3-, 4-point) and speed control of DC motors
+> Starter diagrams are drawn in almost every RGPV paper. Practise the 3-point starter until you can draw it in 3 minutes.
+
+## Concept
+**Why a starter?** At the instant of starting, N = 0 so **E_{b} = 0**, and the armature current is **I_{a} = V/R_{a}**. With R_{a} ≈ 0.5 Ω on 220 V that is **440 A**, 15–20 times the rated current. It would burn the armature, cause heavy sparking, and give a mechanical jerk. A starter puts a **variable resistance** in series with the armature. It is cut out step by step as the speed (and E_{b}) builds up. A starter also gives **protection**: **NVC** (no-volt coil) and **OLR** (overload release).
+
+**3-point starter** (terminals L, A, F)
+- The handle moves over studs, cutting out the starting resistance.
+- The **NVC (holding coil)** is in **series with the shunt field**. It holds the soft-iron handle in the ON position by magnetic attraction.
+- If the supply fails (or the field opens), the NVC is de-energised and a spring returns the handle to OFF. This prevents a restart with no resistance in circuit, and protects against **runaway on field failure**.
+- The **OLR** coil is in series with the line. On overload it lifts an armature that **short-circuits the NVC**, so the handle is released.
+- **Drawback**: for speed control above rated, a field rheostat is added, which reduces the field current. The NVC may then become too weak and release the handle, so the motor stops. Hence the 4-point starter.
+
+**4-point starter** (L, A, F + a fourth terminal to the supply)
+- The NVC with a protective resistance is connected **directly across the supply**, independent of the field current. Field control no longer affects the holding coil.
+- Drawback: **no protection against field failure** (the NVC stays energised if the field opens).
+
+**2-point starter**: used for **series motors**. The holding coil is in series with the line (armature), so it releases on **no load**. This protects against overspeed.
+
+## Key points
+**Speed control of shunt motors** (from N ∝ (V − I_{a}R_{a})/φ)
+- **Flux (field) control**: a rheostat in series with the field. It raises speed **above** rated. Cheap, little loss, constant-power drive. Limited by commutation and stability.
+- **Armature resistance (rheostatic) control**: resistance in series with the armature. Speed **below** rated. Wasteful (I^{2}R loss) and poor regulation.
+- **Armature voltage control – Ward-Leonard system**: a separately excited generator driven by an AC motor feeds the motor armature, and its voltage is varied (and reversed) through the generator field. Smooth, wide range in both directions. Used in lifts, rolling mills, paper machines and excavators. Drawback: high cost and low efficiency (three machines). Today **thyristor converters / choppers** do the same job.
+
+**Speed control of series motors**
+- **Field diverter**: a resistance across the series field diverts some current, so the flux falls and the speed rises.
+- **Armature diverter**: a resistance across the armature, for speed below normal at constant load torque.
+- **Tapped field control**: cutting out field turns raises the speed (traction).
+- **Series-parallel control**: two motors in series give low speed and in parallel give high speed (traction).
+- **Variable resistance in series**: speed below normal.
+
+## Formulas
+I_{st} = V/(R_{a} + R_{st}) :: starting current with starter resistance
+R_{st} = V/I_{allowed} − R_{a} :: total starter resistance needed
+N ∝ (V − I_{a}R_{a})/φ :: basis of all speed control methods
+
+## Diagram: Three-point starter
+<svg viewBox='0 0 400 260'>
+<circle cx='61' cy='138' r='4'/><circle cx='77' cy='109' r='4'/><circle cx='103' cy='88' r='4'/><circle cx='134' cy='76' r='4'/><circle cx='166' cy='76' r='4'/><circle cx='198' cy='88' r='4'/><circle cx='223' cy='109' r='4'/>
+<rect x='61' y='120' width='14' height='6' transform='rotate(-60 68 122)' class='a'/><rect x='82' y='94' width='14' height='6' transform='rotate(-40 89 97)' class='a'/><rect x='111' y='78' width='14' height='6' transform='rotate(-20 118 81)' class='a'/><rect x='143' y='72' width='14' height='6' transform='rotate(0 150 75)' class='a'/><rect x='175' y='78' width='14' height='6' transform='rotate(20 182 81)' class='a'/><rect x='204' y='94' width='14' height='6' transform='rotate(40 211 97)' class='a'/>
+<path d='M43 135 A112 112 0 0 1 238 101' class='b'/><line x1='43' y1='135' x2='57' y2='137'/>
+<text x='100' y='52' class='lab'>starting resistance</text><text x='20' y='112'>brass arc</text>
+<circle cx='150' cy='170' r='4' class='f'/><line x1='150' y1='170' x2='108' y2='92' class='b'/><text x='96' y='140'>handle</text>
+<line x1='238' y1='101' x2='262' y2='80'/><path d='M262 80 h4 a4 4 0 0 1 8 0 a4 4 0 0 1 8 0 a4 4 0 0 1 8 0 a4 4 0 0 1 8 0 h12' class='a'/><text x='254' y='66'>NVC (holding coil)</text>
+<circle cx='312' cy='80' r='4'/><text x='306' y='97'>F</text>
+<line x1='223' y1='109' x2='240' y2='140'/><line x1='240' y1='140' x2='308' y2='140'/><circle cx='312' cy='140' r='4'/><text x='306' y='157'>A</text>
+<line x1='316' y1='140' x2='348' y2='140'/><circle cx='348' cy='166' r='14'/><text x='343' y='170'>M</text><line x1='348' y1='152' x2='348' y2='140'/><line x1='348' y1='180' x2='348' y2='238'/>
+<line x1='316' y1='80' x2='382' y2='80'/><path d='M382 80 v40 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v98' class='a'/><text x='358' y='120'>field</text>
+<line x1='348' y1='238' x2='382' y2='238'/><line x1='30' y1='238' x2='348' y2='238'/>
+<circle cx='30' cy='212' r='4'/><text x='16' y='204'>L (+)</text><text x='8' y='252'>(−) supply</text>
+<line x1='34' y1='212' x2='60' y2='212'/><path d='M60 212 h4 a4 4 0 0 1 8 0 a4 4 0 0 1 8 0 a4 4 0 0 1 8 0 h8' class='a'/><text x='56' y='200'>OLR</text>
+<line x1='96' y1='212' x2='150' y2='212'/><line x1='150' y1='212' x2='150' y2='174'/>
+</svg>
+tip: Must show: L, A, F terminals; handle on the studs; starting resistance between studs; brass arc from the first stud to the NVC; NVC in series with the field; OLR in the line. Label all of them.
+
+## Diagram: Speed control by armature resistance (N–T lines)
+!graph w=320 h=150 x=0:1 ymin=0 ymax=1.15 xl=T yl=N
+c 1-0.08*x | a | R = 0 (normal) | 0.97
+c 1-0.35*x | thin | R₁ | 0.97
+c 1-0.65*x | d | R₂ > R₁ | 0.97
+tip: Same no-load speed, steeper droop as the series resistance rises. Speed can only be reduced (below rated).
+
+## Answer: Compare 3-point and 4-point starters
+- **NVC connection**: 3-point: in series with the shunt field. 4-point: directly across the supply, through a protecting resistance.
+- **Terminals**: 3 (L, A, F) vs 4 (L, A, F + second line terminal).
+- **Field control**: with a 3-point starter, a big field rheostat may weaken the NVC and the motor stops. A 4-point starter is unaffected, so it suits **wide speed control by field weakening**.
+- **Field-failure protection**: 3-point **yes** (the NVC releases if the field opens). 4-point **no**.
+Draw both diagrams; the 4-point is the 3-point with the NVC moved across the supply.
+
+## Numerical
+Q: A 220 V shunt motor has R_{a} = 0.4 Ω and full-load armature current 30 A. Find the starting current without a starter, and the starter resistance needed to limit the starting current to 1.5 times full load.
+S: Without starter: I_{st} = 220/0.4 = **550 A** (18 times full load!)
+S: Allowed current = 1.5 × 30 = 45 A
+S: R_{a} + R_{st} = 220/45 = 4.89 Ω, so R_{st} = 4.89 − 0.4 = **4.49 Ω**
+Q: A 250 V shunt motor runs at 1000 rpm with I_{a} = 40 A, R_{a} = 0.3 Ω. Find the resistance to add in the armature circuit to bring the speed down to 700 rpm at the same torque.
+S: Same torque, same φ, so I_{a} stays 40 A
+S: E_{b1} = 250 − 40 × 0.3 = 238 V; E_{b2} = 238 × 700/1000 = 166.6 V
+S: 250 − 40(0.3 + R) = 166.6, so 0.3 + R = 2.085, giving R = **1.785 Ω**
+
+## Quiz
+? The NVC in a 3-point starter is connected
++ in series with the shunt field
+- across the supply
+- in series with the armature
+- across the armature
+? Field-weakening speed control gives speed
++ above rated
+- below rated
+- both
+- neither
+? The 4-point starter is preferred when
+- the motor is a series motor
++ wide speed control by field rheostat is needed
+- the motor is very small
+- the supply is AC
+? Ward-Leonard speed control varies
+- field resistance of the motor
++ the armature voltage of the motor
+- the number of poles
+- frequency
+? The overload release (OLR) works by
+- opening the field
++ short-circuiting the NVC so the handle returns to OFF
+- adding resistance
+- reversing the supply
+
+## Questions
+Q: Why is a starter necessary for a DC motor? Explain the working of a 3-point starter with a neat diagram. [7]
+A: E_{b} = 0 at start; I = V/R_{a} huge; diagram; working of the handle, NVC, OLR; drawback.
+Q: Explain the 4-point starter. How does it overcome the drawback of the 3-point starter? [7]
+A: NVC across the supply through R; independent of field current; diagram; comparison.
+Q: Explain the various methods of speed control of DC shunt and series motors. [7]
+A: Shunt: field, armature resistance, Ward-Leonard (diagram). Series: field diverter, armature diverter, tapped field, series-parallel. One line each on the speed range and the merit.
+
+## Remember
+Shunt-motor speed control: **"Field = Faster, Armature R = slower, Ward-Leonard = Whole range"**.
+
+=== LESSON em2-06 | EE501 | 2 | Losses, efficiency and testing: Swinburne's and Hopkinson's tests
+> Swinburne and Hopkinson come with a numerical almost every year. Learn the circuit, the steps and the formula.
+
+## Concept
+**Losses in a DC machine**
+- **Copper (variable) losses**: armature I_{a}^{2}R_{a}, series field I_{se}^{2}R_{se}, brush contact loss (≈ 2 V × I_{a}). These vary with load.
+- **Shunt field copper loss**: V I_{sh}. Practically constant.
+- **Iron (core) losses** in the armature: **hysteresis** W_{h} = ηB_{max}^{1.6} f V, and **eddy current** W_{e} = K_{e}B_{max}^{2} f^{2} t^{2} V.
+- **Mechanical losses**: bearing friction, brush friction, windage.
+- **Stray losses** = iron + mechanical. **Constant losses** W_{c} = stray + shunt field copper.
+
+**Efficiency**: η = output/input. **Maximum efficiency** occurs when **variable loss = constant loss**, i.e. I_{a}^{2}R_{a} = W_{c}.
+
+**Testing methods**
+- **Direct (brake) test**: the motor is loaded by a brake drum with spring balances. Output = (S_{1} − S_{2}) × 9.81 × r × 2πN/60. Simple, but wasteful and only for small motors (the heat makes it hard to keep up).
+- **Swinburne's (no-load) test**: an indirect test. Run the machine as a **shunt motor on no load** at rated voltage and speed. Measure the no-load current I_{0} and the field current I_{sh}. Then **constant losses = V I_{0} − (I_{0} − I_{sh})^{2}R_{a}**. Efficiency at any load is then calculated.
+- **Hopkinson's (regenerative / back-to-back) test**: two **identical** shunt machines are **mechanically coupled** and **electrically in parallel**. One runs as a motor and drives the other as a generator; the generator's output is fed back to the motor. The supply provides **only the losses**. A full-load test with very little power.
+
+## Key points
+**Swinburne merits**: very little power needed (economical), convenient, efficiency predetermined at any load, constant losses known.
+**Swinburne demerits**: no temperature-rise or commutation check at full load; iron loss on load differs (armature reaction distorts flux); **cannot be done on series motors** (they would run away at no load).
+
+**Hopkinson merits**: full-load test with very little power from the supply; temperature rise and commutation can be checked; iron losses are at full flux.
+**Hopkinson demerits**: needs **two identical machines**; the two machines run at different excitations, so the losses are not exactly equal.
+
+**Applications of DC machines**
+- **Shunt motor**: lathes, centrifugal pumps, fans, blowers, conveyors, machine tools (constant speed).
+- **Series motor**: electric traction, cranes, hoists, trolleys (high starting torque).
+- **Cumulative compound motor**: presses, shears, rolling mills, elevators (sudden heavy loads, with a flywheel).
+- **Separately excited generator**: Ward-Leonard drives, electroplating, testing.
+- **Shunt generator**: battery charging, lighting, exciters.
+- **Series generator**: booster on DC feeders.
+- **Compound generator**: power and lighting supply (over-compound for long lines). **Differential compound**: arc welding.
+
+## Formulas
+W_{c} = V I_{0} − (I_{0} − I_{sh})^{2} R_{a} :: constant losses (Swinburne)
+η_{motor} = [V I − (I − I_{sh})^{2}R_{a} − W_{c}] / (V I) :: motor efficiency at line current I
+η_{gen} = V I / [V I + (I + I_{sh})^{2}R_{a} + W_{c}] :: generator efficiency at output current I
+I_{a} at η_{max} = √(W_{c}/R_{a}) :: load current for maximum efficiency
+η_{m} = η_{g} = √(I_{2}/(I_{1} + I_{2})) :: Hopkinson, simplified (I_{1} = supply current, I_{2} = generator output current)
+Output (brake test) = 2πN (S_{1} − S_{2}) 9.81 r / 60 :: W, with S in kg
+
+## Diagram: Swinburne's test circuit
+<svg viewBox='0 0 320 170'>
+<line x1='20' y1='30' x2='300' y2='30'/><line x1='20' y1='150' x2='300' y2='150'/>
+<text x='4' y='34'>+</text><text x='4' y='154'>−</text><text x='4' y='96'>DC</text>
+<circle cx='70' cy='30' r='10' class='a'/><text x='66' y='34'>A</text><text x='56' y='16'>I₀</text>
+<circle cx='110' cy='90' r='12' class='a'/><text x='106' y='94'>V</text><line x1='110' y1='30' x2='110' y2='78'/><line x1='110' y1='102' x2='110' y2='150'/>
+<line x1='180' y1='30' x2='180' y2='70'/><circle cx='180' cy='90' r='18'/><text x='175' y='94'>A</text><line x1='180' y1='108' x2='180' y2='150'/>
+<text x='150' y='128'>armature</text>
+<line x1='260' y1='30' x2='260' y2='46'/><circle cx='260' cy='56' r='9' class='a'/><text x='256' y='60'>A</text>
+<path d='M260 65 v12 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v38' class='a'/>
+<text x='272' y='96'>shunt</text><text x='272' y='108'>field</text><text x='270' y='58'>I_sh</text>
+</svg>
+tip: Motor runs at no load at rated V and speed. Ammeter in the line (I₀), ammeter in the field (I_sh), voltmeter across the supply. Write the constant-loss formula below it.
+
+## Diagram: Hopkinson's (back-to-back) test
+<svg viewBox='0 0 340 200'>
+<line x1='10' y1='30' x2='330' y2='30'/><line x1='10' y1='170' x2='330' y2='170'/>
+<text x='0' y='34'>+</text><text x='0' y='174'>−</text>
+<circle cx='40' cy='30' r='9' class='a'/><text x='36' y='34'>A₁</text>
+<line x1='110' y1='30' x2='110' y2='75'/><circle cx='110' cy='95' r='20'/><text x='106' y='100'>M</text><line x1='110' y1='115' x2='110' y2='170'/>
+<line x1='130' y1='95' x2='200' y2='95' class='b'/><text x='148' y='88'>coupled</text>
+<circle cx='220' cy='95' r='20'/><text x='216' y='100'>G</text><line x1='220' y1='115' x2='220' y2='170'/>
+<line x1='220' y1='75' x2='220' y2='60'/><circle cx='220' cy='50' r='9' class='a'/><text x='216' y='54'>A₂</text>
+<line x1='220' y1='41' x2='220' y2='38'/><line x1='220' y1='38' x2='232' y2='30'/><text x='236' y='46'>switch S</text>
+<path d='M80 30 v20 a4 4 0 0 1 0 8 a4 4 0 0 1 0 8 a4 4 0 0 1 0 8 a4 4 0 0 1 0 8 v88' class='a'/><text x='40' y='100'>M field</text>
+<path d='M300 30 v20 a4 4 0 0 1 0 8 a4 4 0 0 1 0 8 a4 4 0 0 1 0 8 a4 4 0 0 1 0 8 v88' class='a'/><text x='262' y='120'>G field</text>
+<text x='60' y='190'>supply I₁ (losses only) · motor current I₁+I₂</text>
+</svg>
+tip: Close switch S only when the voltmeter across it reads zero (generator EMF = supply voltage, correct polarity). Motor field is weakened and generator field strengthened to load the set.
+
+## Answer: Explain Hopkinson's test. Why is it called a regenerative test?
+Two identical shunt machines are **coupled mechanically** and connected in **parallel electrically**. The first is started as a motor (with a starter). The second, driven by it, is excited as a generator, and its voltage is adjusted equal to the supply (voltmeter across switch S reads zero), then S is closed. By **weakening the motor field** and **strengthening the generator field**, load is put on the set. The generator's output (I_{2}) goes back to the motor, and the supply gives only I_{1}, which covers the losses. Since the output power is **fed back (regenerated)** into the system, it is called a regenerative or back-to-back test. Motor input = V(I_{1} + I_{2}); generator output = V I_{2}. If both efficiencies are equal: η = √(I_{2}/(I_{1} + I_{2})). The exact method separates the copper losses of each machine and splits the stray loss equally.
+
+## Numerical
+Q: A 220 V shunt motor takes 4 A at no load. R_{a} = 0.2 Ω, R_{sh} = 220 Ω. Find its efficiency when it takes 40 A at full load.
+S: I_{sh} = 220/220 = 1 A; I_{a0} = 4 − 1 = 3 A
+S: Constant loss W_{c} = 220 × 4 − 3^{2} × 0.2 = 880 − 1.8 = 878.2 W
+S: Full load: I_{a} = 40 − 1 = 39 A; armature Cu loss = 39^{2} × 0.2 = 304.2 W
+S: Total loss = 1182.4 W; input = 220 × 40 = 8800 W
+S: η = (8800 − 1182.4)/8800 = **86.6%**
+Q: In a Hopkinson test on two identical 250 V shunt machines, the supply current is 15 A and the generator output current is 60 A. Find the efficiency of each machine (simplified method).
+S: Motor current = 15 + 60 = 75 A
+S: η = √(60/75) = √0.8 = **0.894 = 89.4%**
+Q: A shunt generator has constant losses of 600 W and R_{a} = 0.25 Ω. At what armature current is the efficiency maximum?
+S: I_{a}^{2}R_{a} = W_{c}, so I_{a} = √(600/0.25) = √2400 = **49 A**
+
+## Quiz
+? Swinburne's test cannot be performed on
+- shunt motors
++ series motors
+- compound motors
+- separately excited motors
+? Maximum efficiency of a DC machine occurs when
+- iron loss = friction loss
++ variable loss = constant loss
+- copper loss is zero
+- output is maximum
+? In Hopkinson's test the supply provides
+- full-load power
++ only the losses of both machines
+- only the motor's output
+- nothing
+? Hysteresis loss depends on frequency as
++ f
+- f²
+- √f
+- f³
+= W_h ∝ B_max^1.6 f; eddy loss ∝ f².
+? Which test checks temperature rise at full load with little power?
+- Swinburne
++ Hopkinson
+- brake test
+- open-circuit test
+
+## Questions
+Q: Describe Swinburne's test with a circuit diagram. How is the efficiency of a machine as a motor and as a generator found from it? State its merits and demerits. [7]
+A: Circuit; W_{c} formula; η_{m} and η_{g} expressions; 3 merits, 3 demerits.
+Q: Explain Hopkinson's test with a neat diagram and derive the efficiency expression. [7]
+A: As in the answer above + the exact method: motor arm. Cu = (I_{1}+I_{2} − I_{shm})^{2}R_{a}, generator arm. Cu = (I_{2} + I_{shg})^{2}R_{a}; stray loss = V I_{1} − Cu losses, split equally.
+Q: Classify the losses in a DC machine and derive the condition for maximum efficiency. [7]
+A: Loss tree; η = VI/(VI + I^{2}R_{a} + W_{c}); differentiate VI/η w.r.t. I and set to zero, giving I^{2}R_{a} = W_{c}.
+Q: Give the applications of DC shunt, series and compound motors. [3]
+A: Lists above.
+
+## Remember
+Hopkinson = **two twins holding hands**; the supply only pays their "loss" bill.

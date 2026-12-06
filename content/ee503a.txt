@@ -1,0 +1,1114 @@
+=== LESSON pg-01 | EE503A | 1 | Energy sources, types of power plants, present status and trends
+> The opening question of Unit I: classify energy sources and power plants, and say where India is heading.
+
+## Concept
+**Energy sources**
+- **Conventional (commercial)**: coal, oil, natural gas, nuclear fuels, large hydro. Mature technology, large units.
+- **Non-conventional (renewable)**: solar, wind, small hydro, biomass, geothermal, tidal, wave, ocean thermal (OTEC), and fuel cells and MHD (as conversion methods).
+- **Renewable**: replenished by nature (sun, wind, water, biomass). **Non-renewable**: finite stock (coal, oil, gas, uranium).
+
+**Principal types of power plants, with special features and applications**
+- **Thermal (steam) plant**: coal → boiler → steam turbine. Large capacity, near the coal mines or ports. Slow to start (hours), so used for **base load**. Pollution (fly ash, CO_{2}, SO_{x}). Efficiency 33–40%.
+- **Hydroelectric plant**: potential energy of water → water turbine. No fuel cost, quick start (minutes), long life, very high efficiency (85–90%). High capital cost, depends on rainfall, remote sites. Used for **peak and base load**.
+- **Nuclear plant**: fission heat → steam → turbine. A small amount of fuel gives huge energy, no CO_{2}. Very high capital cost, radioactive waste, safety concerns. **Base load**.
+- **Gas turbine plant**: natural gas → Brayton cycle. Quick start, small size, low capital cost; high fuel cost. Used for **peak load**; combined cycle for high efficiency (55–60%).
+- **Diesel plant**: small capacity, quick start. **Standby/emergency**, remote areas.
+- **Non-conventional plants**: solar, wind, biomass, geothermal: clean but variable (solar, wind) or site-specific.
+
+**Base-load and peak-load plants**: base-load plants run continuously at high load factor (thermal, nuclear, run-of-river hydro). Peak-load plants run only for a few hours (gas turbine, pumped storage, storage hydro, diesel).
+
+**Present status and future trends (India)**
+- Coal-based thermal still produces the largest share of the electricity generated.
+- **Solar and wind are the fastest-growing sources**; India's target is **500 GW of non-fossil capacity by 2030**.
+- Trends: supercritical and ultra-supercritical coal units (higher efficiency, less coal per unit); flue-gas desulphurisation; battery and pumped-storage capacity to firm up renewables; green hydrogen; small modular nuclear reactors; smart grids and demand response; distributed (rooftop) generation.
+
+## Formulas
+η_{overall} = electrical output / heat input :: plant efficiency
+Heat rate = heat input (kJ)/kWh generated :: lower is better (3600/η)
+
+## Diagram: Classification of energy sources
+<svg viewBox='0 0 330 170'>
+<rect x='120' y='8' width='90' height='24' class='a'/><text x='131' y='24' class='lab'>Energy sources</text>
+<line x1='165' y1='32' x2='165' y2='44'/><line x1='75' y1='44' x2='255' y2='44'/><line x1='75' y1='44' x2='75' y2='56'/><line x1='255' y1='44' x2='255' y2='56'/>
+<rect x='20' y='56' width='110' height='24'/><text x='30' y='72'>Conventional</text>
+<rect x='200' y='56' width='120' height='24'/><text x='206' y='72'>Non-conventional</text>
+<text x='20' y='100'>• Coal</text><text x='20' y='116'>• Oil, natural gas</text><text x='20' y='132'>• Nuclear fuel</text><text x='20' y='148'>• Large hydro</text>
+<text x='200' y='100'>• Solar, wind</text><text x='200' y='116'>• Biomass, geothermal</text><text x='200' y='132'>• Tidal, wave, OTEC</text><text x='200' y='148'>• Fuel cell, MHD</text>
+<text x='70' y='166' class='lab'>finite</text><text x='230' y='166' class='lab'>renewable / new</text>
+</svg>
+tip: A simple tree is enough. Add one line on why renewables are needed: depletion of fossil fuels, pollution, climate change, energy security.
+
+## Answer: Compare thermal, hydro and nuclear power plants.
+- **Site**: thermal near coal/water; hydro in hilly areas with rivers; nuclear away from population, near water.
+- **Initial cost**: thermal lower; hydro highest; nuclear very high.
+- **Running cost**: thermal high (fuel); hydro very low (no fuel); nuclear low.
+- **Starting time**: thermal several hours; hydro a few minutes; nuclear long.
+- **Efficiency**: thermal 33–40%; hydro 85–90%; nuclear ~30–35%.
+- **Pollution**: thermal high (ash, CO_{2}, SO_{x}); hydro none (some ecological impact); nuclear radioactive waste.
+- **Life**: thermal 25–30 years; hydro 50–100 years; nuclear 30–40 years.
+- **Load type**: thermal base; hydro base/peak; nuclear base.
+- **Transmission cost**: thermal low (can be near the load); hydro high (remote); nuclear medium.
+
+## Quiz
+? Which plant is best for peak load?
+- nuclear
+- coal thermal
++ gas turbine
+- run-of-river hydro
+? The overall efficiency of a hydro plant is about
+- 30%
+- 50%
++ 85–90%
+- 99.9%
+? India's target for non-fossil installed capacity by 2030 is
+- 100 GW
+- 175 GW
++ 500 GW
+- 1000 GW
+? Heat rate of a plant is
++ heat input per kWh generated
+- kWh per tonne of coal
+- steam per hour
+- fuel cost per kWh
+
+## Questions
+Q: Classify energy sources. Why is non-conventional energy important for India? [7]
+A: Tree + reasons: depletion, pollution, energy security, rural electrification, climate commitments.
+Q: Compare hydro, thermal and nuclear power plants. [7]
+A: Comparison table above.
+Q: Write a note on the present status and future trends of power generation in India. [4]
+A: Coal still dominant; rapid solar/wind growth; 500 GW non-fossil target; supercritical units; storage; green hydrogen; smart grids.
+
+## Remember
+**"Base = Big & Boring (coal, nuclear). Peak = Quick (gas, pumped hydro, diesel)."**
+
+=== LESSON pg-02 | EE503A | 1 | Hydro survey: rainfall-runoff, hydrograph, flow-duration curve, mass curve, storage, site selection
+> Hydrology curves are favourite numericals and diagrams in this paper. Learn what each curve tells you.
+
+## Concept
+**Essentials of a hydro plant**: water at a height (**head H**) and a sufficient flow (**discharge Q**). Power **P = 9.81 Q H η kW** (Q in m^{3}/s, H in m).
+
+**Classification of hydro plants**
+- By **head**: low (< 30 m, Kaplan/propeller), medium (30–300 m, Francis), high (> 300 m, Pelton).
+- By **water flow/storage**: run-of-river without pondage, run-of-river with pondage, storage (reservoir) plants, pumped storage.
+- By **load**: base-load, peak-load.
+- By **capacity**: micro, mini, small, medium, large.
+
+**Hydrological survey** (to estimate the water available):
+- **Rainfall and run-off**: not all rain reaches the river. **Run-off = rainfall − losses** (evaporation, infiltration, transpiration). Run-off coefficient K = run-off/rainfall.
+- **Hydrograph**: a plot of **discharge (flow) vs time** (hours, days, months). It shows the variation of flow through the year: maximum flow (floods), minimum flow, and the average.
+- **Flow-duration curve**: a plot of **discharge vs the percentage of time** that flow is equalled or exceeded. Made by arranging hydrograph data in **descending order**. Area under it = the total water available. It tells the **firm (assured) flow** and the possible plant capacity.
+- **Power-duration curve**: the flow-duration curve with Q converted to power (× 9.81Hη).
+- **Mass curve**: a plot of **cumulative volume of flow vs time** (the integral of the hydrograph). Its slope = the rate of flow. Used to find the **storage (reservoir) capacity** needed for a uniform draw-off: draw the demand line (slope = uniform draw) tangent at the humps; the **maximum vertical gap** between the tangent and the curve = the storage required.
+
+**Site selection for a hydro plant**
+1. Availability of water (high, steady flow).
+2. Large storage possible at reasonable cost.
+3. High head available.
+4. Good rock foundation for the dam (strong, watertight).
+5. Accessibility (roads, rail) for transporting equipment.
+6. Distance from the load centre (transmission cost).
+7. Minimal submergence of land and villages (low rehabilitation).
+8. Low silt content in the water.
+9. Environmental and ecological impact.
+
+## Formulas
+P = 9.81 Q H η kW :: hydro power (Q m^{3}/s, H m)
+E = 9.81 Q H η t kWh :: energy for t hours
+Run-off = K × catchment area × rainfall :: volume of run-off
+Q (m^{3}/s) × 86400 = m^{3} per day :: day-second conversion
+
+## Diagram: Hydrograph (flow vs time)
+!graph w=320 h=150 x=0:12 ymin=0 ymax=1.2 xl=month yl=Q
+c 0.25+0.8*exp(-((x-7.5)**2)/3)+0.1*sin(x) | a | Q | 0.6
+h 0.4 | mean flow
+tip: Monsoon peak (July–Aug in India), lean season in summer. Draw months on the x-axis and mark maximum, minimum and average flow.
+
+## Diagram: Flow-duration curve
+!graph w=320 h=150 x=0:100 ymin=0 ymax=1.2 xl=% time flow ≥ Q yl=Q
+c 0.15+1.0*exp(-x/22) | a | Q | 0.4
+h 0.22 | firm flow (≈ 90%)
+tip: The flow available 90–100% of the time is the firm flow (minimum guaranteed). Area under the curve = total water. Multiply Q by 9.81Hη for the power-duration curve.
+
+## Diagram: Mass curve and storage capacity
+!graph w=320 h=160 x=0:12 ymin=0 ymax=1.25 xl=time yl=Σ volume
+c 0.09*x+0.06*sin(0.9*x) | a | mass curve | 0.9
+l 1.6 0.0 12 1.04 | d
+l 1.6 0.2 12 1.24 | thin
+l 6.0 0.437 6.0 0.597 | b
+t 6.2 0.48 | storage
+tip: Draw demand lines (slope = uniform draw-off) tangent to the humps. The biggest vertical gap between the tangent and the next part of the curve is the reservoir capacity needed.
+
+## Answer: Explain hydrograph, flow-duration curve and mass curve, and their use.
+**Hydrograph**: discharge vs time; shows the seasonal variation, maximum and minimum flow; basis for the other curves. **Flow-duration curve**: discharge vs % of time it is equalled or exceeded, built by sorting the hydrograph data. It tells the firm flow, helps fix the plant capacity, and the area gives the total yield. **Mass curve**: cumulative volume vs time; slope = flow. A straight demand line of slope q drawn tangent to the crests: the maximum ordinate between the demand line and the curve is the storage needed to give a uniform draw-off q. Also the reservoir is full where the demand line touches the crest. Draw all three diagrams.
+
+## Numerical
+Q: A hydro site has a head of 50 m and an average flow of 100 m^{3}/s. With an overall efficiency of 85%, find the power and the annual energy.
+S: P = 9.81 × 100 × 50 × 0.85 = **41.7 MW**
+S: Energy = 41.7 × 8760 = **365 GWh** per year (at full flow all year)
+Q: A catchment of 200 km^{2} gets 150 cm of rainfall a year with a run-off coefficient of 0.7. Find the average flow.
+S: Run-off volume = 0.7 × 200 × 10^{6} × 1.5 = 210 × 10^{6} m^{3}/year
+S: Average flow = 210 × 10^{6}/(365 × 86400) = **6.66 m^{3}/s**
+
+## Quiz
+? A flow-duration curve plots discharge against
+- time in months
++ percentage of time flow is equalled or exceeded
+- head
+- cumulative volume
+? The slope of a mass curve gives
++ rate of flow (discharge)
+- storage
+- head
+- power
+? Which turbine suits a head above 300 m?
++ Pelton
+- Kaplan
+- Francis
+- propeller
+? Storage capacity from a mass curve is the
++ maximum vertical gap between demand line and mass curve
+- area under the curve
+- slope at the start
+- horizontal length
+
+## Questions
+Q: What is a hydrograph? Explain the flow-duration curve and its use. [7]
+A: As in the answer above, with diagrams.
+Q: How is a mass curve used to find the storage capacity of a reservoir? [7]
+A: Construction, tangent demand lines, maximum ordinate; diagram.
+Q: What factors govern the selection of a site for a hydroelectric plant? [7]
+A: Nine factors above, with one line each.
+
+## Remember
+**"Hydrograph = Q vs time; Duration = Q vs % time; Mass = Σ Q vs time (for storage)."**
+
+=== LESSON pg-03 | EE503A | 1 | Hydro plant layout, components, turbines, governor, pumped storage, mini/micro hydro
+> A labelled hydro layout is a guaranteed diagram. Pumped storage is a sure short note.
+
+## Concept
+**Components of a hydro plant** (in the order the water flows)
+- **Catchment area & reservoir**: stores water.
+- **Dam**: raises the water level and creates the head (gravity, arch, earth/rock-fill, buttress).
+- **Spillway**: safely discharges surplus floodwater (ogee, chute, siphon).
+- **Intake with trash rack**: removes debris.
+- **Headrace / forebay**: canal or tunnel; the forebay is a small pond before the penstock that absorbs short-term load changes.
+- **Surge tank**: a tank on the penstock near the powerhouse. It absorbs **water hammer** (pressure rise on sudden load rejection) and supplies extra water on sudden load increase.
+- **Penstock**: a large steel pipe carrying water at high pressure to the turbine.
+- **Powerhouse**: turbines, generators, governor, transformers, switchgear.
+- **Draft tube** (reaction turbines): a diverging tube from the turbine outlet to the tailrace. It **recovers kinetic energy** and lets the turbine sit above the tail water without losing head.
+- **Tailrace**: returns water to the river.
+
+**Types of turbines**
+- **Impulse turbine (Pelton wheel)**: all the pressure energy is turned into a high-velocity jet in the nozzle; the jet strikes buckets at atmospheric pressure. **High head, low discharge**.
+- **Reaction turbines**: water fills the runner under pressure; both pressure and velocity change in the runner.
+  - **Francis**: radial/mixed flow, **medium head**, medium discharge.
+  - **Kaplan**: axial flow, **adjustable runner blades**, **low head, high discharge**; good efficiency at part load.
+  - **Propeller**: like Kaplan but with fixed blades.
+- **Specific speed** N_{s} = N√P/H^{5/4} decides the type: Pelton low (10–35), Francis medium (60–300), Kaplan high (300–1000).
+
+**Governor and speed regulation**: as the load changes, the speed (frequency) tends to change. The governor senses the speed (flyball or electronic), and through an oil servomotor moves the **spear (Pelton)** or **wicket gates (Francis/Kaplan)** to change the water flow until the speed is restored. A Pelton also has a **deflector** to divert the jet quickly on load rejection (to avoid water hammer from fast valve closure). **Speed droop** lets several units share load.
+
+**Pumped storage plant**: two reservoirs at different levels. In **off-peak hours** (cheap surplus power, e.g. from base-load thermal or midday solar) the machine works as a **motor-pump**, lifting water to the upper reservoir. In **peak hours** it works as a **turbine-generator**. Reversible pump-turbines and motor-generators are used. Overall cycle efficiency ≈ **70–80%**. **Merits**: peak supply, better load factor of base plants, fast response, energy storage for renewables, frequency regulation.
+
+**Small hydro (India, MNRE classification)**: **micro ≤ 100 kW, mini 100 kW–2 MW, small 2–25 MW**. Run-of-river, little civil work, low environmental impact, ideal for remote hill villages. Use cross-flow, Pelton or Turgo turbines and induction or synchronous generators with electronic load controllers.
+
+## Formulas
+N_{s} = N√P / H^{5/4} :: specific speed (P in kW, H in m)
+P = 9.81 Q H η :: power (kW)
+η_{pumped storage} = η_{pump} × η_{turbine} × η_{motor} × η_{gen} :: round-trip efficiency
+
+## Diagram: Layout of a hydroelectric power plant
+<svg viewBox='0 0 330 190'>
+<path d='M10 60 L80 60' class='a'/><text x='12' y='54' class='lab'>reservoir</text>
+<path d='M80 30 L92 30 L104 160 L80 160 Z'/><text x='70' y='24'>dam</text>
+<path d='M104 70 L150 70'/><text x='110' y='64'>headrace</text>
+<rect x='150' y='40' width='16' height='44'/><text x='150' y='34'>surge tank</text>
+<path d='M166 76 L240 140' class='b'/><text x='196' y='100'>penstock</text>
+<rect x='240' y='126' width='46' height='34'/><text x='242' y='120'>powerhouse</text><text x='250' y='148'>T + G</text>
+<path d='M262 160 v14 h50' class='a'/><text x='196' y='186' class='lab'>draft tube → tailrace</text>
+<path d='M10 160 L330 160' class='thin'/>
+<path d='M92 30 L120 30 L120 46' class='d'/><text x='100' y='14'>spillway</text>
+</svg>
+tip: Reservoir → dam → intake/headrace → surge tank → penstock → turbine-generator in the powerhouse → draft tube → tailrace. Label all nine.
+
+## Diagram: Pumped storage operation
+<svg viewBox='0 0 330 150'>
+<rect x='10' y='20' width='80' height='30' class='a'/><text x='18' y='40' class='lab'>upper reservoir</text>
+<rect x='230' y='110' width='90' height='30' class='a'/><text x='238' y='130' class='lab'>lower reservoir</text>
+<path d='M90 40 L180 110' class='b'/><circle cx='190' cy='118' r='16'/><text x='180' y='122'>P/T</text>
+<line x1='206' y1='122' x2='230' y2='122'/>
+<text x='112' y='70'>peak: water down → generate</text>
+<text x='112' y='98' class='lab'>off-peak: pump water up</text>
+<rect x='170' y='10' width='60' height='22'/><text x='176' y='25'>M / G</text><line x1='190' y1='32' x2='190' y2='102'/>
+</svg>
+tip: One reversible machine: a motor-pump at night (or with surplus solar), a turbine-generator at peak. Write the cycle efficiency (70–80%).
+
+## Answer: Write a short note on pumped storage plants.
+A pumped storage plant has an upper and a lower reservoir connected by a penstock, with a reversible pump-turbine coupled to a motor-generator. **Working**: during low demand, surplus cheap energy pumps water up; during peak demand, water flows down to generate power. **Merits**: meets peak load economically; improves the load factor of base-load thermal/nuclear plants; quick start (seconds to minutes); stores surplus renewable energy; helps frequency and voltage regulation. **Demerits**: net energy loss (round-trip efficiency 70–80%); needs a suitable site with two reservoirs; high capital cost. **Example**: Tehri pumped storage (Uttarakhand).
+
+## Numerical
+Q: A Francis turbine develops 10 MW under a head of 100 m at 375 rpm. Find the specific speed.
+S: N_{s} = 375 × √10000 / 100^{1.25} = 375 × 100/316.2 = **118.6** (in the Francis range)
+Q: A pumped storage plant pumps with 85% efficiency and generates with 88% efficiency. If 1000 MWh is used for pumping, how much is generated?
+S: Overall = 0.85 × 0.88 = 0.748
+S: Energy generated = **748 MWh**
+
+## Quiz
+? The surge tank protects the penstock against
++ water hammer
+- silt
+- cavitation in the draft tube
+- floods
+? Kaplan turbines are suitable for
++ low head, high discharge
+- high head, low discharge
+- medium head only
+- any head
+? The draft tube is used with
+- Pelton wheels
++ reaction turbines
+- steam turbines
+- gas turbines
+? In India, micro hydro means capacity up to
++ 100 kW
+- 1 MW
+- 25 MW
+- 2 MW
+? A pumped storage plant pumps water during
++ off-peak hours
+- peak hours
+- floods only
+- never
+
+## Questions
+Q: Draw a neat layout of a hydroelectric power plant and explain the function of each component. [7]
+A: Diagram + 9 components, one line each.
+Q: Classify water turbines. Compare impulse and reaction turbines. [7]
+A: Pelton vs Francis/Kaplan: head, discharge, pressure in runner, draft tube, specific speed, part-load efficiency.
+Q: Explain governing of hydraulic turbines. [4]
+A: Speed sensing, servomotor, spear/wicket gates, deflector, droop.
+Q: Write a short note on pumped storage plants and on mini/micro hydro plants. [7]
+A: As above; MNRE classification; advantages for remote areas.
+
+## Remember
+Water path: **"Rain → Dam → Head-race → Surge → Pen-stock → Turbine → Draft → Tail"**.
+
+=== LESSON pg-04 | EE503A | 2 | Thermal power plant: layout, coal storage, handling, preparation, feeding & burning, ash handling
+> The thermal plant layout with its four circuits is the most important diagram of Unit II.
+
+## Concept
+A **steam (thermal) power plant** works on the **Rankine cycle**: water is pumped to boiler pressure, heated to superheated steam, expanded in a turbine (which drives the generator), condensed in a condenser, and pumped back.
+
+**The four main circuits**
+1. **Coal and ash circuit**: coal storage → handling → crusher/pulveriser → boiler furnace; ash → ash handling → ash pond/disposal.
+2. **Air and flue-gas circuit**: forced-draft fan → air preheater → furnace; flue gas → superheater → economiser → air preheater → **ESP (electrostatic precipitator)** → induced-draft fan → chimney.
+3. **Feed water and steam circuit**: condensate pump → LP heaters → deaerator → boiler feed pump → HP heaters → economiser → boiler drum → superheater → HP turbine → reheater → IP/LP turbines → condenser.
+4. **Cooling water circuit**: condenser ↔ cooling tower (or river/sea water).
+
+**General trends**: bigger units (500–800 MW), **supercritical and ultra-supercritical** steam conditions (above 221 bar, 374 °C critical point, giving efficiency up to ~42–45%), pulverised fuel firing, reheat and regenerative feed heating, FGD for SO_{x}, ESPs for particulates, dry ash handling and fly-ash use (cement, bricks), automation (DCS).
+
+**Coal**
+- **Storage**: **dead storage** (long-term reserve for 1–3 months, compacted in layers to stop spontaneous combustion) and **live storage** (in bunkers for daily use).
+- **Handling**: unloading (wagon tipplers), transfer by belt conveyors, screw conveyors, bucket elevators; stacker-reclaimers.
+- **Preparation**: crushing, sizing, drying, magnetic separation of iron, and **pulverising** (ball mills, bowl mills).
+- **Feeding and burning**:
+  - **Stoker firing** (chain-grate, spreader, underfeed) for small plants.
+  - **Pulverised-fuel firing** (fine powder blown with primary air through burners) for large plants. Merits: any grade of coal, high efficiency, quick response, less excess air, easy control. Demerits: mill power, fly ash, explosion risk.
+  - **Fluidised-bed combustion (FBC)**: low-grade coal, low NO_{x}, in-bed SO_{2} capture with limestone.
+
+**Ash handling**: bottom ash (from the furnace) and fly ash (from ESP hoppers). Systems: **hydraulic** (water sluicing), **pneumatic** (vacuum or pressure air), mechanical, and steam-jet. Disposal in ash ponds, or use in cement, bricks and road making.
+
+## Formulas
+η_{Rankine} = (h_{1} − h_{2} − W_{pump}) / (h_{1} − h_{f}) :: cycle efficiency (enthalpies)
+η_{overall} = η_{boiler} × η_{cycle} × η_{turbine} × η_{gen} :: plant efficiency (~35–40%)
+Coal per kWh = 860/(η × CV) kg :: CV in kcal/kg (860 kcal = 1 kWh)
+
+## Diagram: Layout of a thermal power plant
+<svg viewBox='0 0 340 210'>
+<rect x='10' y='20' width='60' height='26'/><text x='14' y='37'>coal store</text>
+<line x1='40' y1='46' x2='40' y2='62'/><path d='M40 62 l-4 -7 h8 z' class='f'/>
+<rect x='10' y='62' width='60' height='26'/><text x='14' y='79'>pulveriser</text>
+<line x1='70' y1='75' x2='90' y2='75'/><path d='M90 75 l-7 -4 v8 z' class='f'/>
+<rect x='90' y='40' width='70' height='80' class='a'/><text x='104' y='70' class='lab'>BOILER</text><text x='96' y='88'>furnace, SH,</text><text x='96' y='100'>RH, economiser</text>
+<line x1='125' y1='120' x2='125' y2='140'/><rect x='95' y='140' width='60' height='22'/><text x='99' y='155'>ash handling</text>
+<line x1='160' y1='50' x2='190' y2='50'/><path d='M190 50 l-7 -4 v8 z' class='f'/><text x='162' y='44'>steam</text>
+<rect x='190' y='36' width='60' height='30'/><text x='196' y='55'>turbine</text>
+<line x1='250' y1='51' x2='270' y2='51' class='b'/><circle cx='286' cy='51' r='16'/><text x='280' y='55'>G</text>
+<line x1='220' y1='66' x2='220' y2='92'/><path d='M220 92 l-4 -7 h8 z' class='f'/>
+<rect x='190' y='92' width='60' height='26'/><text x='194' y='109'>condenser</text>
+<line x1='250' y1='105' x2='290' y2='105'/><rect x='270' y='120' width='60' height='30'/><text x='274' y='134'>cooling</text><text x='274' y='146'>tower</text><line x1='290' y1='105' x2='290' y2='120'/>
+<line x1='220' y1='118' x2='220' y2='190'/><line x1='220' y1='190' x2='170' y2='190'/><rect x='110' y='178' width='60' height='24'/><text x='114' y='194'>feed pump</text>
+<line x1='110' y1='190' x2='80' y2='190'/><line x1='80' y1='190' x2='80' y2='110'/><line x1='80' y1='110' x2='90' y2='110'/><path d='M90 110 l-7 -4 v8 z' class='f'/>
+<line x1='160' y1='30' x2='300' y2='30' class='d'/><rect x='300' y='6' width='34' height='26'/><text x='303' y='23'>ESP</text><text x='170' y='26'>flue gas → ESP → chimney</text>
+</svg>
+tip: Show all four circuits: coal–ash, air–flue gas (via ESP to chimney), feed water–steam (boiler → turbine → condenser → feed pump → boiler) and cooling water (condenser ↔ cooling tower).
+
+## Answer: Explain pulverised-fuel firing. Why is it preferred in large thermal plants?
+Coal is crushed and ground to a fine powder (about 70% through a 200-mesh sieve) in ball/bowl mills, dried by hot primary air, and blown with it through burners into the furnace, where it burns in suspension like a gas. **Advantages**: any grade of coal (including high-ash Indian coal) can be burnt; high combustion efficiency with less excess air; quick response to load changes; easy automatic control; no clinker problems on grates; high thermal efficiency; large unit sizes possible. **Disadvantages**: mill power and maintenance; fly ash needs ESPs; explosion and fire risk in mills; skilled operation. Systems: **unit system** (each burner has its own mill) and **central (bin) system**.
+
+## Numerical
+Q: A 500 MW thermal plant has an overall efficiency of 36% and burns coal of calorific value 4000 kcal/kg. Find the coal consumption per hour.
+S: Coal per kWh = 860/(0.36 × 4000) = **0.597 kg/kWh**
+S: Per hour = 0.597 × 500000 = **298.6 tonnes/hour**
+
+## Quiz
+? The electrostatic precipitator removes
++ fly ash from flue gas
+- SO2 from flue gas
+- moisture from steam
+- dissolved salts from water
+? Live storage of coal means
++ coal in bunkers for daily use
+- reserve stock for months
+- coal on wagons
+- coal in mines
+? An economiser heats
++ feed water using flue gas
+- air using steam
+- coal using flue gas
+- steam using flue gas
+? Pulverised fuel firing is preferred because
++ any grade of coal can be burnt efficiently with quick response
+- it needs no mills
+- it produces no ash
+- it is cheapest for small plants
+
+## Questions
+Q: Draw a neat schematic of a thermal power plant and explain its four main circuits. [7]
+A: As in the diagram and concept.
+Q: Explain the methods of coal storage and coal handling in a thermal plant. [7]
+A: Dead and live storage; handling equipment; flow from unloading to bunkers.
+Q: Describe the ash handling systems used in thermal power plants. [7]
+A: Hydraulic, pneumatic, mechanical, steam-jet; disposal and uses of fly ash.
+
+## Remember
+Four circuits: **"Coal-Ash, Air-Gas, Water-Steam, Cooling"**.
+
+=== LESSON pg-05 | EE503A | 2 | High-pressure boilers, steam turbines, cooling towers and water treatment
+> Short notes on boilers (Benson, La Mont), cooling towers and water treatment fill many Unit II questions.
+
+## Concept
+**High-pressure boilers** (pressure above ~80 bar): higher efficiency, less fuel per kWh, quick steaming, compact. They use **forced circulation** and many small-diameter tubes.
+- **La Mont boiler**: a forced-circulation **drum** boiler. A pump circulates water (8–10 times the evaporation) through the tubes. Up to ~170 bar.
+- **Benson boiler**: a **once-through, drumless** boiler working at or **above the critical pressure (221 bar)**. Water turns into steam without boiling (no separate water and steam phases). No drum, light, quick start, no bubble formation. The basis of supercritical units.
+- **Loeffler boiler**: superheated steam is used to evaporate the feed water (avoids salt deposits in the tubes).
+- **Velox boiler**: gas side at high velocity (supersonic) for a high heat-transfer rate; compact.
+- **Supercritical/ultra-supercritical boilers** (> 221 bar, 540–600 °C+): efficiency 40–45%, less CO_{2}/kWh.
+
+**Steam turbines**
+- **Impulse turbine** (de Laval, Curtis, Rateau): steam expands fully in the **nozzles**, and the high-velocity jet hits the blades at constant pressure.
+- **Reaction turbine** (Parsons): steam expands partly in the fixed and partly in the moving blades. The pressure drops in the moving blades too, so there's a reaction force.
+- **Compounding** (to reduce the very high speed of a single stage): velocity, pressure, and pressure-velocity compounding.
+- Large units: HP, IP and LP cylinders on one shaft with **reheating**. Turbine governing: throttle, nozzle and bypass governing.
+
+**Condenser**: condenses the exhaust steam at a **low pressure (vacuum, ~0.1 bar)**, which raises the work output and efficiency and recovers pure condensate. Types: surface (used in power plants) and jet.
+
+**Cooling towers**: reject the condenser's heat to the atmosphere when river or sea water is not enough.
+- **Natural draught** (hyperbolic concrete shell): the chimney effect drives the air. No fan power. Used in large plants.
+- **Mechanical (induced/forced) draught**: fans move the air. Smaller, controllable, but use fan power.
+- **Wet** (evaporative, water loss) vs **dry** (closed, for water-scarce sites).
+
+**Water treatment**: impurities cause **scale** (hardness salts → poor heat transfer, tube overheating), **corrosion** (dissolved O_{2}, CO_{2}, low pH), **foaming and priming** (oil, suspended solids → water carried into the steam), and **caustic embrittlement**.
+- **External treatment**: sedimentation, coagulation, filtration; softening by lime-soda, **ion exchange** (zeolite, demineralisation by cation + anion resins), reverse osmosis.
+- **Deaeration**: removes dissolved O_{2} and CO_{2} (deaerator heating).
+- **Internal treatment**: phosphate dosing, hydrazine (O_{2} scavenger), pH control with ammonia; blow-down to control solids.
+
+## Formulas
+P_{critical} = 221.2 bar, T_{critical} = 374.15 °C :: water's critical point
+η_{Carnot} = 1 − T_{2}/T_{1} :: upper limit (absolute temperatures)
+Condenser vacuum efficiency = actual vacuum / ideal vacuum :: condenser performance
+Cooling range = T_{in} − T_{out}; approach = T_{out} − T_{wet bulb} :: cooling tower terms
+
+## Diagram: Natural-draught cooling tower
+<svg viewBox='0 0 320 180'>
+<path d='M90 20 Q130 90 70 160 M230 20 Q190 90 250 160'/>
+<line x1='90' y1='20' x2='230' y2='20'/><line x1='60' y1='160' x2='260' y2='160'/>
+<line x1='100' y1='120' x2='220' y2='120' class='a'/><text x='108' y='114' class='lab'>hot water sprayed</text>
+<line x1='96' y1='136' x2='224' y2='136' class='d'/><text x='120' y='150'>fill / packing</text>
+<path d='M60 170 l20 -10 M260 170 l-20 -10'/><text x='10' y='176'>air in</text><text x='262' y='176'>air in</text>
+<path d='M160 60 v-40' class='a'/><path d='M160 10 l-4 8 h8 z' class='af'/><text x='170' y='40'>warm moist air out</text>
+<text x='96' y='176'>cold water basin</text>
+</svg>
+tip: Hyperbolic shell; hot condenser water sprayed over the fill; air enters at the bottom and rises by natural draught (density difference); cooled water collects in the basin.
+
+## Answer: Write short notes on the Benson boiler.
+The Benson boiler is a **once-through, drumless, supercritical boiler**. Its inventor reasoned that above the **critical pressure (221 bar)** the latent heat is zero, so water changes to steam directly without bubble formation. **Working**: the feed pump raises the water to above 221 bar. The water passes through the radiant evaporator (furnace walls), the convective evaporator and the superheater in series, emerging as superheated steam. There is no drum, as no separation of water and steam is needed. **Advantages**: no drum (lighter, cheaper), quick start, can work at any pressure, smaller tube diameter, high efficiency, no explosion hazard of a drum, easy transport and erection. **Disadvantages**: needs very pure feed water (no blow-down), high feed-pump power, salt deposits at the transition zone if run below critical. Basis of modern supercritical units.
+
+## Quiz
+? A Benson boiler works
++ above the critical pressure, without a drum
+- with a drum at low pressure
+- with natural circulation
+- only on oil
+? Natural-draught cooling towers are
++ hyperbolic concrete shells with no fans
+- fitted with induced-draught fans
+- used only in hydro plants
+- dry type only
+? Deaeration removes
++ dissolved oxygen and CO2
+- hardness salts
+- suspended silt
+- oil
+? In an impulse turbine, steam expands
++ fully in the nozzles
+- in the moving blades
+- in the condenser
+- equally in fixed and moving blades
+? The purpose of the condenser is to
++ exhaust steam at low pressure, increasing work output, and recover condensate
+- superheat steam
+- heat feed water
+- cool flue gas
+
+## Questions
+Q: What are high-pressure boilers? Explain the La Mont and Benson boilers with sketches. [7]
+A: Advantages of HP boilers; La Mont: forced circulation with drum; Benson: once-through, supercritical.
+Q: Explain the need for water treatment in thermal plants. Describe the ion-exchange (demineralisation) method. [7]
+A: Scale, corrosion, foaming, priming; cation and anion resin columns, regeneration with acid and alkali.
+Q: Write short notes on cooling towers and steam turbines. [7]
+A: Natural vs mechanical draught; impulse vs reaction, compounding, governing.
+
+## Remember
+**"Benson = Beyond critical, no drum. La Mont = Lots of pumping with a drum."**
+
+=== LESSON pg-06 | EE503A | 3 | Non-conventional generation I: geothermal, biomass, solar and wind
+> Wind power equation and solar PV basics are numerical-friendly. Geothermal and biomass come as short notes.
+
+## Concept
+**Geothermal power**: heat from the Earth's interior (hot rock, steam, hot water from volcanic or tectonic regions).
+- **Dry steam plants**: steam from wells drives the turbine directly.
+- **Flash steam plants**: high-pressure hot water flashes to steam in a low-pressure tank.
+- **Binary cycle plants**: moderate-temperature water heats a low-boiling-point fluid (isobutane) that drives the turbine.
+- **Merits**: base load, renewable, low emissions, small land. **Demerits**: site-specific, H_{2}S emissions, corrosive brine, depletion of wells. India: Puga valley (Ladakh) and Tattapani (Chhattisgarh) potential sites.
+
+**Biomass power**: energy from organic matter (agricultural residue such as rice husk and bagasse, wood, animal dung, municipal waste).
+- Routes: **direct combustion** (boiler + steam turbine), **gasification** (producer gas → engine/turbine), **anaerobic digestion → biogas** (≈ 55–65% CH_{4}) → gas engine, **cogeneration** in sugar mills (bagasse).
+- Carbon neutral (the CO_{2} released was absorbed in growth), uses wastes, gives rural jobs. But low energy density, collection and transport costs, seasonal availability.
+
+**Solar energy**
+- **Solar photovoltaic (PV)**: a p-n junction (silicon) cell converts light directly into DC by the **photovoltaic effect**. Cells → modules → arrays; inverter for AC. Types: mono-crystalline (~20–23% efficiency), poly-crystalline, thin film. **MPPT** (maximum power point tracking) by DC-DC converter.
+- **Solar thermal**: concentrators (parabolic trough, power tower with heliostats, dish) heat a fluid that makes steam for a turbine. Thermal storage (molten salt) allows night generation.
+- Merits: free, clean, abundant, modular, no moving parts (PV). Demerits: intermittent (day only, weather), large area, storage needed, low efficiency.
+
+**Wind energy**
+- The kinetic energy of the wind turns the rotor of a wind turbine, which drives a generator.
+- **Power in the wind P = ½ρAV^{3}**. Power **∝ V^{3}**, so doubling the wind speed gives 8 times the power.
+- The turbine extracts P = ½ρAV^{3}C_{p}. The **Betz limit**: C_{p,max} = 16/27 = **59.3%**.
+- **HAWT** (horizontal axis, 2–3 blades, most common) and **VAWT** (Darrieus, Savonius: accept any wind direction).
+- Components: rotor blades, hub, nacelle, gearbox, generator (DFIG, PMSG), yaw and pitch control, tower, controller.
+- Characteristic speeds: **cut-in** (~3–4 m/s), **rated** (~12–14 m/s), **cut-out** (~25 m/s, for protection).
+- India: Tamil Nadu, Gujarat, Karnataka, Maharashtra, Rajasthan; large offshore potential.
+
+## Formulas
+P = ½ ρ A V^{3} :: power in the wind (W), ρ ≈ 1.225 kg/m^{3}
+P_{extracted} = ½ ρ A V^{3} C_{p}; C_{p,max} = 16/27 :: Betz limit 59.3%
+A = π D^{2}/4 :: swept area
+P_{PV} = V_{mp} I_{mp}; FF = V_{mp}I_{mp}/(V_{oc}I_{sc}) :: PV maximum power and fill factor
+η_{PV} = P_{max}/(G × A) :: PV efficiency (G = irradiance W/m^{2})
+
+## Diagram: Solar PV I-V and P-V characteristics
+!graph w=320 h=160 x=0:1.05 ymin=0 ymax=1.15 xl=V yl=I, P
+c 1-exp(12*(x-1)) | a | I-V | 0.4
+c x*(1-exp(12*(x-1)))*1.3 | d | P-V | 0.75
+v 0.82 | V_mp
+tip: Current is almost constant (I_sc) until near V_oc, then drops sharply. Power peaks at the maximum power point (V_mp, I_mp); MPPT keeps the panel there.
+
+## Diagram: Wind turbine power curve
+!graph w=320 h=150 x=0:28 ymin=0 ymax=1.2 xl=wind speed V yl=P
+c (x>3.5)*(x<25)*min(((x-3.5)/9)**3,1.0) | a | P_out | 0.55
+v 3.5 | cut-in
+v 12.5 | rated
+v 25 | cut-out
+tip: No power below cut-in; rises as V³ to the rated power; pitch control keeps it constant up to cut-out, where the turbine is stopped for safety.
+
+## Answer: Derive the expression for power in the wind and explain the Betz limit.
+Mass of air passing per second through the swept area A at speed V: ṁ = ρAV. Kinetic energy per second = ½ṁV^{2} = **½ρAV^{3}**. A turbine can't take out all this energy, because the air must keep moving to leave the rotor. With upstream speed V_{1} and downstream V_{2}, the power extracted is P = ¼ρA(V_{1} + V_{2})(V_{1}^{2} − V_{2}^{2}). This is maximum at V_{2} = V_{1}/3, giving P_{max} = (16/27)·½ρAV_{1}^{3}. So **C_{p,max} = 59.3%** (Betz limit). Practical turbines reach C_{p} ≈ 0.40–0.50.
+
+## Numerical
+Q: A wind turbine has a rotor diameter of 80 m. The wind speed is 10 m/s and ρ = 1.225 kg/m^{3}. Find the power in the wind and the power extracted at C_{p} = 0.4.
+S: A = π × 80^{2}/4 = 5026.5 m^{2}
+S: P_{wind} = 0.5 × 1.225 × 5026.5 × 1000 = **3.08 MW**
+S: P_{out} = 0.4 × 3.08 = **1.23 MW**
+Q: A PV module of area 1.6 m^{2} gives 320 W at 1000 W/m^{2}. Find its efficiency.
+S: η = 320/(1000 × 1.6) = **20%**
+
+## Quiz
+? Power available in the wind varies as
+- V
+- V²
++ V³
+- √V
+? The Betz limit of the power coefficient is
++ 59.3%
+- 100%
+- 40%
+- 85%
+? Biogas mainly contains
++ methane
+- hydrogen
+- carbon monoxide
+- nitrogen
+? A binary-cycle geothermal plant uses
++ a low-boiling-point secondary fluid
+- dry steam directly
+- nuclear heat
+- coal
+? MPPT in a PV system ensures
++ operation at the maximum power point
+- maximum voltage always
+- zero current
+- night operation
+
+## Questions
+Q: Explain the working of a wind energy conversion system with a block diagram. Derive the power in the wind. [7]
+A: Rotor, gearbox, generator, controls, power electronic interface, grid; P = ½ρAV^{3}; Betz.
+Q: Explain the principle of solar PV and solar thermal power generation. [7]
+A: Photovoltaic effect, I-V curve, MPPT; concentrators, storage.
+Q: Write short notes on geothermal power plants and electricity from biomass. [7]
+A: As in the concept section.
+
+## Remember
+**"Wind: Cube it (V³), cap it (59.3%)."**
+
+=== LESSON pg-07 | EE503A | 3 | Direct energy conversion: thermoelectric, fuel cells and MHD
+> Fuel cell and MHD generator diagrams + principles appear almost every year in Unit III.
+
+## Concept
+**Direct energy conversion** turns heat or chemical energy straight into electricity, **without a heat engine and rotating generator**.
+
+**Thermoelectric conversion (Seebeck effect)**
+- Two dissimilar conductors or semiconductors (p-type and n-type) joined at a hot and a cold junction produce an EMF proportional to the temperature difference: **V = α(T_{h} − T_{c})**.
+- Practical generators use p-n semiconductor couples (bismuth telluride, lead telluride) in series.
+- Efficiency is low (5–10%), but there are **no moving parts**, so they are silent and very reliable.
+- Uses: space probes (radioisotope thermoelectric generators), remote telemetry, waste-heat recovery, pipeline cathodic protection.
+
+**Fuel cell**
+- An electrochemical device that converts the **chemical energy of a fuel (H_{2}) and an oxidant (O_{2}) directly into DC electricity**, with water and heat as by-products. It works continuously while fuel is supplied (unlike a battery).
+- **Hydrogen-oxygen cell** (acid electrolyte):
+  - At the **anode**: H_{2} → 2H^{+} + 2e^{−}.
+  - At the **cathode**: ½O_{2} + 2H^{+} + 2e^{−} → H_{2}O.
+  - Electrons flow through the external circuit (load); H^{+} ions move through the electrolyte.
+- Cell voltage ≈ 1.23 V ideal (0.6–0.9 V on load); cells are stacked in series.
+- **Types**: PEMFC (proton exchange membrane, 80 °C, vehicles), AFC (alkaline, space), PAFC (phosphoric acid, 200 °C), MCFC (molten carbonate, 650 °C), SOFC (solid oxide, 800–1000 °C).
+- **Merits**: high efficiency (40–60%, more with cogeneration), silent, clean (only water), modular. **Demerits**: high cost (platinum catalysts), hydrogen production and storage, short life of some types.
+
+**MHD (magneto-hydrodynamic) generator**
+- Based on **Faraday's law**: a hot, **electrically conducting gas (plasma)** flowing at high speed through a strong magnetic field has an EMF induced across it, perpendicular to both the flow and the field. Electrodes on the duct walls collect the DC current.
+- The gas is made conducting by high temperature (2500–3000 °C) and **seeding** with an easily ionised alkali (potassium or cesium salts).
+- **Open-cycle MHD**: coal/gas combustion products pass through once, then go to a conventional steam plant (MHD as a **topping** unit), and the seed is recovered.
+- **Closed-cycle MHD**: a working fluid (seeded inert gas or liquid metal) recirculates through a heat exchanger.
+- **Merits**: no moving parts, can raise combined plant efficiency to 50–60%, quick start. **Demerits**: very high temperature materials (electrode and duct erosion), superconducting magnets, seed recovery, DC output needs inverters.
+
+## Formulas
+V = α (T_{h} − T_{c}) :: Seebeck EMF (α = Seebeck coefficient)
+H_{2} + ½O_{2} → H_{2}O + electricity + heat :: fuel cell overall reaction
+E° = 1.23 V :: ideal H_{2}–O_{2} cell voltage
+E = B u d :: MHD open-circuit voltage (B field, u gas velocity, d electrode spacing)
+P ∝ σ u^{2} B^{2} :: MHD power density per unit volume (σ = gas conductivity)
+
+## Diagram: Hydrogen-oxygen fuel cell
+<svg viewBox='0 0 320 180'>
+<rect x='60' y='40' width='200' height='110'/>
+<rect x='80' y='40' width='16' height='110' class='a'/><text x='62' y='164'>anode (−)</text>
+<rect x='224' y='40' width='16' height='110' class='a'/><text x='206' y='164'>cathode (+)</text>
+<text x='120' y='100'>electrolyte</text><text x='138' y='116'>H⁺ →</text>
+<text x='8' y='80'>H₂ in</text><line x1='40' y1='84' x2='80' y2='84'/><path d='M80 84 l-7 -4 v8 z' class='f'/>
+<text x='278' y='80'>O₂ in</text><line x1='280' y1='84' x2='240' y2='84'/><path d='M240 84 l7 -4 v8 z' class='f'/>
+<text x='270' y='140'>H₂O out</text>
+<path d='M88 40 v-26 h144 v26'/><rect x='146' y='6' width='28' height='16' class='a'/><text x='148' y='18' class='lab'>load</text><text x='100' y='12'>e⁻ →</text>
+<text x='70' y='176'>H₂ → 2H⁺ + 2e⁻ | ½O₂ + 2H⁺ + 2e⁻ → H₂O</text>
+</svg>
+tip: Anode (fuel side) and cathode (oxygen side) separated by the electrolyte; H⁺ ions go through the electrolyte, electrons through the load. Write both half-reactions.
+
+## Diagram: MHD generator principle
+<svg viewBox='0 0 320 160'>
+<path d='M30 50 L250 40 L250 120 L30 110 Z'/>
+<line x1='60' y1='48' x2='230' y2='41' class='b'/><text x='120' y='34'>electrode (+)</text>
+<line x1='60' y1='108' x2='230' y2='118' class='b'/><text x='120' y='136'>electrode (−)</text>
+<line x1='10' y1='80' x2='60' y2='80' class='a'/><path d='M60 80 l-8 -4 v8 z' class='af'/><text x='4' y='72' class='lab'>hot seeded gas, u</text>
+<circle cx='150' cy='80' r='6'/><circle cx='150' cy='80' r='2' class='f'/><text x='160' y='84'>B (out of page)</text>
+<path d='M240 41 h40 v30'/><rect x='272' y='71' width='16' height='20' class='a'/><path d='M280 91 v28 h-40'/><text x='292' y='86'>load</text>
+<text x='40' y='154'>EMF = B·u·d, perpendicular to flow and field</text>
+</svg>
+tip: Gas flow, magnetic field and current are mutually perpendicular (Fleming's right-hand rule). Electrodes on the top and bottom walls deliver DC to the load.
+
+## Answer: Explain the principle and working of an open-cycle MHD generator.
+**Principle**: Faraday's law. A conductor (ionised gas) moving across a magnetic field has an EMF induced across it, E = Bud. **Working**: fuel (coal/oil/gas) burns with preheated, oxygen-enriched air in a combustor at ~2700 °C. Seed (K_{2}CO_{3}) is added to raise the conductivity. The hot plasma expands through a nozzle into the MHD duct at high velocity, where a strong (superconducting) magnetic field acts on it. DC power is taken from electrodes on the duct walls and converted to AC by an inverter. The exhaust gas (~2000 °C) then raises steam in a conventional plant (combined cycle), and the seed is recovered and recycled. **Merits**: no moving parts, high overall efficiency (50–60%), less pollution per kWh. **Problems**: electrode/duct materials at very high temperature, magnet cost, seed recovery, slag.
+
+## Numerical
+Q: An MHD duct has a field of 4 T, gas velocity 800 m/s and electrode spacing 0.5 m. Find the open-circuit voltage.
+S: E = Bud = 4 × 800 × 0.5 = **1600 V**
+Q: A fuel cell stack has 100 cells, each giving 0.7 V at 50 A. Find the output power.
+S: V = 70 V; P = 70 × 50 = **3.5 kW**
+
+## Quiz
+? Thermoelectric generators work on the
++ Seebeck effect
+- photoelectric effect
+- Hall effect
+- piezoelectric effect
+? In an H2–O2 fuel cell, the by-product is
++ water
+- CO2
+- ash
+- methane
+? Seeding in an MHD generator is done to
++ increase the electrical conductivity of the gas
+- cool the gas
+- increase the magnetic field
+- reduce velocity
+? MHD generators produce
++ DC
+- AC at 50 Hz
+- pulsed AC
+- no electricity
+? The ideal voltage of an H2–O2 fuel cell is about
++ 1.23 V
+- 12 V
+- 0.1 V
+- 2.5 V
+
+## Questions
+Q: Explain the construction and working of a hydrogen-oxygen fuel cell. Give its merits and demerits. [7]
+A: Diagram, reactions, types, merits, demerits.
+Q: Explain the principle of MHD power generation. Compare open-cycle and closed-cycle MHD. [7]
+A: As above; comparison: working fluid, temperature, seed recovery, combination with steam plant.
+Q: Write a note on thermoelectric power generation. [4]
+A: Seebeck effect, p-n couples, efficiency, uses.
+
+## Remember
+**"Fuel cell = burning without a flame. MHD = a generator without a rotor. Thermoelectric = heat difference makes voltage."**
+
+=== LESSON pg-08 | EE503A | 4 | Gas turbine plant: components, layout, comparison with steam, combined cycle
+> Gas turbine layout + comparison with steam plants + combined cycle: one complete 14-mark question.
+
+## Concept
+A **gas turbine power plant** works on the **Brayton (Joule) cycle**: air is **compressed**, heated by burning fuel at constant pressure in a **combustion chamber**, and the hot gas **expands** in the turbine. About **2/3 of the turbine work drives the compressor**; the rest drives the generator.
+
+**Field of use**: peak-load plants, standby/emergency supply, remote areas with gas, aircraft engines, ships, combined-cycle base-load plants, and industrial cogeneration.
+
+**Components**
+- **Compressor**: axial (large) or centrifugal. Pressure ratio 10–30.
+- **Combustion chamber**: burns gas, kerosene or diesel continuously at constant pressure.
+- **Gas turbine**: expands the hot gases (1100–1500 °C inlet).
+- **Regenerator (heat exchanger)**: preheats the compressed air with the exhaust gas, which saves fuel.
+- **Intercooler**: cools the air between compressor stages, so less compression work.
+- **Reheater**: reheats the gas between turbine stages, so more turbine work.
+- **Starting motor**: to bring the compressor up to the self-sustaining speed.
+
+**Open cycle vs closed cycle**: an open cycle takes air from the atmosphere and exhausts to it. A closed cycle recirculates a working gas (air, helium) through a heat exchanger and a cooler, allowing any fuel and higher pressure.
+
+**Combined-cycle power plant (CCPP)**: the gas turbine's exhaust (~500–600 °C) still carries a lot of heat. It goes to a **heat-recovery steam generator (HRSG)**, which raises steam for a **steam turbine**. So the **Brayton cycle is the topping cycle** and the **Rankine cycle the bottoming cycle**. Overall efficiency **55–62%**, versus about 35% for gas or steam alone. Low emissions per kWh; quick construction.
+
+## Formulas
+η_{Brayton} = 1 − 1/r_{p}^{(γ−1)/γ} :: ideal efficiency, r_{p} = pressure ratio, γ = 1.4 for air
+W_{net} = W_{turbine} − W_{compressor} :: net work
+η_{combined} = η_{G} + η_{S}(1 − η_{G}) :: combined cycle efficiency (approx.)
+Work ratio = W_{net}/W_{turbine} :: low in gas turbines (~0.3–0.4)
+
+## Diagram: Open-cycle gas turbine plant with regenerator
+<svg viewBox='0 0 340 180'>
+<path d='M40 60 L80 75 L80 115 L40 130 Z'/><text x='36' y='150'>compressor</text>
+<text x='4' y='100'>air</text><line x1='14' y1='106' x2='40' y2='106'/>
+<line x1='80' y1='95' x2='240' y2='95' class='b'/>
+<path d='M240 75 L280 60 L280 130 L240 115 Z'/><text x='244' y='150'>turbine</text>
+<line x1='280' y1='95' x2='300' y2='95' class='b'/><circle cx='316' cy='95' r='14'/><text x='311' y='99'>G</text>
+<rect x='140' y='20' width='60' height='30' class='a'/><text x='144' y='38' class='lab'>combustion</text>
+<line x1='80' y1='70' x2='110' y2='70'/><line x1='110' y1='70' x2='110' y2='35'/><line x1='110' y1='35' x2='140' y2='35'/><path d='M140 35 l-7 -4 v8 z' class='f'/>
+<line x1='200' y1='35' x2='240' y2='35'/><line x1='240' y1='35' x2='250' y2='68'/><path d='M250 68 l-5 -6 l7 -2 z' class='f'/>
+<text x='160' y='14'>fuel ↓</text>
+<rect x='120' y='130' width='90' height='26' class='d'/><text x='126' y='147'>regenerator</text>
+<line x1='270' y1='130' x2='270' y2='143'/><line x1='270' y1='143' x2='210' y2='143'/><line x1='120' y1='143' x2='90' y2='143'/><text x='40' y='176'>exhaust preheats compressed air</text>
+</svg>
+tip: Compressor and turbine on one shaft with the generator; combustion chamber between them; the regenerator uses exhaust heat to preheat the air entering the combustion chamber.
+
+## Diagram: Combined-cycle power plant
+<svg viewBox='0 0 340 160'>
+<rect x='10' y='20' width='90' height='40' class='a'/><text x='16' y='38' class='lab'>gas turbine</text><text x='16' y='52'>(Brayton)</text>
+<line x1='100' y1='40' x2='130' y2='40'/><circle cx='144' cy='40' r='13'/><text x='139' y='44'>G₁</text>
+<line x1='55' y1='60' x2='55' y2='90'/><path d='M55 90 l-4 -7 h8 z' class='f'/><text x='60' y='80'>exhaust ~550 °C</text>
+<rect x='10' y='90' width='90' height='40'/><text x='22' y='108'>HRSG</text><text x='18' y='122'>(boiler)</text>
+<line x1='100' y1='110' x2='180' y2='110'/><path d='M180 110 l-7 -4 v8 z' class='f'/><text x='120' y='104'>steam</text>
+<rect x='180' y='90' width='90' height='40'/><text x='186' y='108'>steam turbine</text><text x='186' y='122'>(Rankine)</text>
+<line x1='270' y1='110' x2='296' y2='110'/><circle cx='310' cy='110' r='13'/><text x='305' y='114'>G₂</text>
+<line x1='225' y1='130' x2='225' y2='150'/><line x1='225' y1='150' x2='55' y2='150'/><line x1='55' y1='150' x2='55' y2='130'/><text x='100' y='146'>condenser → feed water</text>
+<text x='176' y='40'>η ≈ 55–62 %</text>
+</svg>
+tip: Topping cycle = gas turbine; bottoming cycle = steam turbine fed by the HRSG using the exhaust heat.
+
+## Answer: Compare gas turbine power plants with steam power plants.
+- **Size and weight**: gas turbine small and compact; steam large and heavy (boiler, condenser).
+- **Starting time**: gas a few minutes; steam several hours.
+- **Water requirement**: gas very little; steam huge (condenser, cooling).
+- **Fuel**: gas needs gas or liquid fuel (costly); steam uses coal (cheap).
+- **Efficiency**: open-cycle gas 25–35%; steam 35–42%.
+- **Capital cost**: gas low; steam high.
+- **Ash handling**: gas none; steam a major problem.
+- **Part-load efficiency**: gas poor; steam better.
+- **Use**: gas for peak and standby; steam for base load.
+- **Construction time**: gas short; steam long.
+
+## Numerical
+Q: An ideal gas turbine cycle has a pressure ratio of 10 (γ = 1.4). Find its efficiency.
+S: η = 1 − 1/10^{0.286} = 1 − 1/1.931 = **48.2%**
+Q: A gas turbine of 33% efficiency is combined with a steam bottoming cycle of 30% efficiency (on the heat it receives). Find the combined efficiency.
+S: η = 0.33 + 0.30 × (1 − 0.33) = 0.33 + 0.201 = **53.1%**
+
+## Quiz
+? A gas turbine works on the
+- Rankine cycle
++ Brayton cycle
+- Otto cycle
+- Carnot cycle
+? Roughly what fraction of turbine work drives the compressor?
+- 10%
++ about two-thirds
+- 100%
+- none
+? A regenerator in a gas turbine plant
++ preheats compressed air using exhaust heat
+- cools the air between stages
+- reheats gas between turbines
+- removes ash
+? In a combined-cycle plant, the bottoming cycle is
+- Brayton
++ Rankine (steam)
+- Otto
+- Diesel
+? Gas turbine plants are mainly used as
++ peak-load plants
+- base-load plants only
+- pumped storage
+- nuclear backup only
+
+## Questions
+Q: Draw the layout of an open-cycle gas turbine plant and explain the function of each component. [7]
+A: Diagram + compressor, combustor, turbine, regenerator, intercooler, reheater, starting motor.
+Q: Compare gas turbine plants with steam power plants. [7]
+A: Comparison above.
+Q: What is a combined-cycle power plant? Explain with a block diagram and state its advantages. [7]
+A: As above; efficiency, emissions, flexibility.
+
+## Remember
+**"Gas: Quick, Compact, Costly fuel. Combined = Gas on top, Steam below."**
+
+=== LESSON pg-09 | EE503A | 4 | Nuclear power plant: fuels, components, reactor types, shielding, waste disposal and safety
+> The nuclear plant layout and the reactor components (moderator, control rods, coolant, shielding) are asked every year.
+
+## Concept
+**Nuclear fission**: a heavy nucleus (**U-235**) absorbs a slow (thermal) neutron, splits into two lighter nuclei, releases **2–3 neutrons** and about **200 MeV** of energy. The released neutrons cause more fissions: a **chain reaction**. Controlled at a steady rate (multiplication factor k = 1), it gives continuous heat.
+
+**Energy**: from mass defect, **E = mc^{2}**. 1 kg of U-235 fully fissioned gives about **8 × 10^{13} J ≈ 2.3 × 10^{7} kWh** (equal to roughly 3000 tonnes of coal).
+
+**Nuclear fuels**
+- **Fissile**: U-235 (0.7% of natural uranium), Pu-239, U-233.
+- **Fertile** (become fissile by absorbing neutrons): U-238 → Pu-239; **Th-232 → U-233** (India has large thorium reserves, hence its three-stage programme).
+- Forms: natural uranium (UO_{2}), enriched uranium (3–5% U-235), MOX.
+
+**Main components of a reactor**
+- **Reactor core**: fuel rods (UO_{2} pellets in zircaloy cladding) arranged with the moderator.
+- **Moderator**: **slows down fast neutrons** to thermal speed (more likely to cause fission). Light water, **heavy water (D_{2}O)**, graphite, beryllium.
+- **Control rods**: **absorb neutrons** to control or stop the chain reaction. Cadmium, boron, hafnium. Inserted fully: shutdown (SCRAM).
+- **Coolant**: removes heat from the core. Light water, heavy water, CO_{2}/helium gas, liquid sodium (in fast reactors).
+- **Reflector**: surrounds the core and bounces escaping neutrons back (graphite, beryllium).
+- **Reactor vessel**: a strong steel pressure vessel.
+- **Biological shielding**: thick concrete (2–3 m) and steel/lead to absorb **γ-rays and neutrons**, protecting workers. **Thermal shield**: steel lining that absorbs radiation heat.
+- **Heat exchanger (steam generator)**, turbine, condenser: as in a thermal plant.
+- **Containment building**: a reinforced concrete dome that holds any release in an accident.
+
+**Reactor types**
+- **PWR** (pressurised water reactor): light water as moderator and coolant at ~155 bar (doesn't boil); a separate steam generator. Most common worldwide; Kudankulam (VVER, a PWR type).
+- **BWR** (boiling water reactor): water boils in the core; steam goes directly to the turbine (simpler, but the turbine is radioactive). Tarapur.
+- **PHWR / CANDU** (pressurised heavy water reactor): natural uranium fuel, D_{2}O moderator and coolant. **India's main type** (Rawatbhata, Kakrapar, Kaiga…).
+- **GCR/AGR** (gas cooled): graphite moderator, CO_{2} coolant.
+- **FBR** (fast breeder reactor): no moderator, fast neutrons, liquid sodium coolant. **Breeds more fuel than it uses** (U-238 → Pu-239). India's PFBR at Kalpakkam (stage 2).
+
+**Radioactive waste disposal**
+- **Low-level** (gloves, tools): compacted, stored in drums, shallow burial.
+- **Intermediate-level**: solidified in cement/bitumen.
+- **High-level** (spent fuel): stored in **cooling pools** for years, then reprocessed (to recover Pu and U) or **vitrified** (fused into glass) and stored in deep geological repositories.
+- Gaseous effluents are filtered and released through tall stacks under monitoring.
+
+**Safety aspects**: defence in depth (multiple barriers: fuel matrix → cladding → pressure vessel → containment), automatic SCRAM, emergency core cooling systems (ECCS), redundant and diverse safety systems, radiation monitoring, exclusion zone, site selection (away from population and seismic zones), trained staff, regulation by AERB in India.
+
+## Formulas
+E = mc^{2} :: energy from mass defect
+k = neutrons in one generation / previous generation :: multiplication factor (k = 1 steady)
+1 fission ≈ 200 MeV = 3.2 × 10^{−11} J :: energy per fission
+Fissions per second for P watts = P / (3.2 × 10^{−11}) :: fission rate
+
+## Diagram: Nuclear power plant (PWR) schematic
+<svg viewBox='0 0 340 190'>
+<rect x='14' y='30' width='86' height='130' class='a'/><text x='20' y='24' class='lab'>reactor (pressure vessel)</text>
+<line x1='30' y1='60' x2='30' y2='140' class='b'/><line x1='44' y1='60' x2='44' y2='140' class='b'/><line x1='58' y1='60' x2='58' y2='140' class='b'/><text x='20' y='156'>fuel rods</text>
+<line x1='76' y1='36' x2='76' y2='110' class='d'/><line x1='86' y1='36' x2='86' y2='110' class='d'/><text x='64' y='122'>control</text><text x='68' y='134'>rods</text>
+<rect x='6' y='22' width='102' height='146' class='thin'/>
+<line x1='100' y1='50' x2='150' y2='50'/><path d='M150 50 l-7 -4 v8 z' class='f'/><text x='108' y='44'>hot coolant</text>
+<rect x='150' y='34' width='60' height='96'/><text x='154' y='76'>steam</text><text x='154' y='88'>generator</text>
+<line x1='150' y1='120' x2='100' y2='120'/><circle cx='125' cy='120' r='8'/><text x='112' y='142'>pump</text>
+<rect x='136' y='150' width='88' height='16'/><text x='142' y='162'>pressuriser</text>
+<line x1='210' y1='44' x2='240' y2='44'/><path d='M240 44 l-7 -4 v8 z' class='f'/>
+<path d='M240 30 L280 20 L280 70 L240 60 Z'/><text x='242' y='86'>turbine</text>
+<line x1='280' y1='45' x2='300' y2='45' class='b'/><circle cx='316' cy='45' r='13'/><text x='311' y='49'>G</text>
+<line x1='260' y1='66' x2='260' y2='100'/><rect x='236' y='100' width='60' height='24'/><text x='240' y='116'>condenser</text>
+<line x1='236' y1='112' x2='210' y2='112'/>
+<path d='M2 20 Q2 2 60 2 Q118 2 118 20' class='d'/><text x='124' y='14'>containment</text>
+</svg>
+tip: Primary loop (reactor → steam generator → pump, kept under pressure by the pressuriser) and secondary loop (steam → turbine → condenser → back). Label fuel, moderator, control rods, coolant, shielding, containment.
+
+## Answer: Explain the main components of a nuclear reactor and their functions.
+Draw the schematic, then describe each: **fuel** (U-235/UO_{2} pellets in zircaloy tubes; source of fission heat); **moderator** (slows neutrons from ~2 MeV to ~0.025 eV, e.g. heavy water, graphite; low absorption, high scattering); **control rods** (Cd/B absorb neutrons, regulate power, emergency shutdown); **coolant** (removes heat: water, D_{2}O, CO_{2}, sodium; high specific heat, low neutron absorption); **reflector** (returns leaking neutrons, saving fuel); **reactor vessel** (contains the core at high pressure); **shielding** (thermal shield + biological concrete shield against γ and neutrons); **heat exchanger/steam generator**; **containment** (final barrier).
+
+## Numerical
+Q: A nuclear plant produces 1000 MW (thermal). How many fissions occur per second, and how much U-235 is consumed per day? (200 MeV/fission)
+S: Fissions/s = 10^{9}/(3.2 × 10^{−11}) = **3.125 × 10^{19}**
+S: Per day = 3.125 × 10^{19} × 86400 = 2.7 × 10^{24} fissions
+S: Mass = 2.7 × 10^{24} × 235/(6.023 × 10^{23}) g = **1.05 kg/day**
+
+## Quiz
+? The function of a moderator is to
++ slow down fast neutrons
+- absorb neutrons
+- cool the core
+- shield radiation
+? Control rods are made of
++ cadmium or boron
+- graphite
+- heavy water
+- uranium
+? India's main power reactor type is
+- BWR
+- FBR
++ PHWR (natural uranium, heavy water)
+- AGR
+? A fast breeder reactor uses
++ no moderator and liquid sodium coolant
+- graphite moderator
+- heavy water moderator
+- light water only
+? Th-232 is a
+- fissile material
++ fertile material that breeds U-233
+- moderator
+- control rod material
+
+## Questions
+Q: Draw a schematic of a nuclear power plant and explain the functions of its main components. [7]
+A: As in the answer above.
+Q: Classify nuclear reactors. Explain PWR and BWR with sketches. [7]
+A: Classification by neutron energy, moderator, coolant; PWR (separate loops, pressuriser) vs BWR (direct cycle).
+Q: How is radioactive waste disposed of? Discuss the safety aspects of nuclear plants. [7]
+A: Low/intermediate/high-level waste methods; defence in depth, ECCS, containment, siting, AERB.
+
+## Remember
+Reactor parts: **"F-M-C-C-R-S"**: Fuel, Moderator (slows), Control rods (absorb), Coolant (carries heat), Reflector, Shielding.
+
+=== LESSON pg-10 | EE503A | 5 | Load curves, load-duration curve and plant factors; effect of load on plant design
+> Load factor, diversity factor and capacity factor numericals appear in every paper. Learn the definitions word for word.
+
+## Concept
+**Load curve**: a plot of **load (kW) vs time** (hours of the day). Daily, monthly, yearly.
+- **Area under the curve = energy (kWh)** generated.
+- **Highest point = maximum demand**.
+- **Area ÷ hours = average load**.
+- It helps decide the size and number of generating units, and plan their operating schedules.
+
+**Load-duration curve**: the loads of the load curve rearranged in **descending order** vs the hours. Same area (energy). It shows how many hours each level of load lasts, which helps choose base-load and peak-load plants.
+
+**Integrated (mass) load curve**: cumulative energy vs time.
+
+**Definitions**
+- **Connected load**: sum of the ratings of all equipment connected.
+- **Maximum demand**: the greatest load drawn during a period.
+- **Demand factor** = max demand / connected load (< 1).
+- **Average load** = energy in the period / hours.
+- **Load factor** = average load / max demand (for that period). A high load factor gives a lower cost per unit.
+- **Diversity factor** = sum of the individual max demands / max demand of the whole system (> 1). It's > 1 because consumers' maxima don't occur together. A higher diversity factor means less plant capacity is needed.
+- **Plant capacity factor** = actual energy produced / (plant capacity × hours) = average load / rated capacity.
+- **Plant use factor** = actual energy produced / (capacity × hours the plant actually operated).
+- **Utilisation factor** = max demand / rated plant capacity.
+- **Reserve capacity** = plant capacity − max demand.
+
+**Base load and peak load**: the load curve is split. The **base load** (always present) is supplied by base-load plants (nuclear, coal, run-of-river) at a high load factor. The **peak load** (a few hours) is met by gas turbines, pumped storage or storage hydro.
+
+**Effect of load on power plant design (variable load problems)**: (1) the plant capacity must equal the maximum demand plus a reserve; (2) a variable load means the machines run at part load, giving lower efficiency and higher cost per unit; (3) it needs governors and quick-response control of fuel/steam/water; (4) the number and size of units should match the shape of the load curve, so units can be shut down at light load; (5) **load factor and diversity factor** should be raised by tariffs, interconnection and peak shaving.
+
+**Load forecasting** (predicting future demand): **short-term** (hours to a week: unit commitment, dispatch), **medium-term** (months to a year: maintenance, fuel), **long-term** (5–20 years: capacity expansion). Methods: trend analysis (extrapolation), econometric models (GDP, population), end-use method, time-series (ARIMA), regression, and AI/neural network methods. Weather and special days are key inputs.
+
+## Formulas
+Load factor = average load / maximum demand :: for a period
+Demand factor = maximum demand / connected load :: ≤ 1
+Diversity factor = Σ individual max demands / system max demand :: ≥ 1
+Plant capacity factor = average load / plant capacity :: also = E/(C × 8760) yearly
+Plant use factor = E / (C × operating hours) :: energy during running hours
+Utilisation factor = max demand / plant capacity :: ≤ 1
+Capacity factor = load factor × utilisation factor :: relation (same period)
+
+## Diagram: Daily load curve
+!graph w=320 h=160 x=0:24 ymin=0 ymax=1.15 xl=hours yl=load
+c 0.35+0.25*exp(-((x-9)**2)/8)+0.5*exp(-((x-19.5)**2)/5)+0.1*(x>7)*(x<22) | a | load | 0.5
+h 0.52 | average load
+h 0.35 | base load
+tip: Area under the curve = energy per day. Peak around evening (lighting). Base load below the minimum line; peak load above.
+
+## Diagram: Load-duration curve
+!graph w=320 h=150 x=0:24 ymin=0 ymax=1.15 xl=hours (descending order) yl=load
+c 0.35+0.65*exp(-x/6) | a | LDC | 0.3
+h 0.5 | base/peak split
+tip: The same loads sorted from highest to lowest. The area is the same energy. The region above the split line goes to peak-load plants; below it, to base-load plants.
+
+## Answer: Define load factor and diversity factor. Why should they be high?
+**Load factor** = average load / maximum demand over a period. A high load factor means the plant equipment is used more fully, so the fixed charges are spread over more units: the **cost per kWh is lower**. **Diversity factor** = sum of the individual max demands / maximum demand of the system. Because different consumers have their maximum at different times, the plant need not be sized for the sum of all their maxima, so a high diversity factor means **less capacity is needed** (lower capital cost). Ways to improve them: tariffs that encourage off-peak use, interconnection, mixing types of consumers (domestic, industrial, agricultural), and peak shaving with storage.
+
+## Numerical
+Q: A power station has a max demand of 25 MW, a load factor of 60%, a plant capacity factor of 50% and a plant use factor of 72%. Find (a) the energy generated per year, (b) the reserve capacity, (c) the hours the plant was not in use.
+S: Average load = 0.6 × 25 = 15 MW; E = 15 × 8760 = **131,400 MWh**
+S: Plant capacity = average load / capacity factor = 15/0.5 = 30 MW, so reserve = 30 − 25 = **5 MW**
+S: Plant use factor: 131,400/(30 × h) = 0.72, so h = 6083 hours of operation
+S: Not in use = 8760 − 6083 = **2677 hours**
+Q: Four consumers have maximum demands of 10, 12, 15 and 8 kW. The combined maximum demand is 30 kW. Find the diversity factor.
+S: DF = (10 + 12 + 15 + 8)/30 = 45/30 = **1.5**
+
+## Quiz
+? Load factor is
++ average load / maximum demand
+- maximum demand / connected load
+- connected load / average load
+- energy / capacity
+? Diversity factor is always
++ greater than or equal to 1
+- less than 1
+- zero
+- negative
+? The area under a load curve gives
++ energy generated
+- maximum demand
+- power factor
+- capacity
+? A load-duration curve is obtained by
++ arranging loads in descending order
+- integrating the load curve
+- plotting load vs pf
+- sorting by consumer type
+? A high load factor results in
++ lower cost per unit generated
+- higher cost per unit
+- higher maximum demand
+- no effect
+
+## Questions
+Q: Explain load curve and load-duration curve. What information do they give? [7]
+A: Definitions, diagrams, energy, maximum demand, average load, base/peak split, unit sizing.
+Q: Define connected load, maximum demand, demand factor, load factor, diversity factor, plant capacity factor and plant use factor. [7]
+A: Definitions + formulas.
+Q: Discuss the effect of variable load on power plant design and operation. [7]
+A: As in the concept section.
+Q: What is load forecasting? Explain its types and methods. [7]
+A: Short/medium/long-term, purpose of each, methods.
+
+## Remember
+**"Load factor: Average over Max. Diversity: Sum of Maxes over Max of Sum."**
+
+=== LESSON pg-11 | EE503A | 5 | Cost of energy, tariffs, economic scheduling and peak-load pricing
+> Two-part tariff numericals and the equal incremental cost principle: two dependable questions in Unit V.
+
+## Concept
+**Cost of electrical energy** is divided into:
+- **Fixed cost** (independent of output and max demand): central organisation, interest on capital, land, salaries of management.
+- **Semi-fixed cost** (depends on max demand/plant size): interest and depreciation on capital, taxes, insurance, salaries.
+- **Running (operating) cost** (depends on energy generated): fuel, lubricants, maintenance, wages of operating staff.
+So the **total annual cost = A + B × (kW max demand) + C × (kWh)** (the three-part form).
+
+**Depreciation** (the loss in value of plant over its life), methods: **straight-line** (equal annual amount), **diminishing value** (a fixed percentage of the reducing value), **sinking fund** (a fixed annual amount invested at compound interest, to accumulate the replacement cost).
+
+**Selection of the type of generation**: the main factors are the load curve (base vs peak), availability of fuel/water, capital and running costs, the efficiency and reliability needed, environmental constraints, transmission distance, and start-up time. **Selection of equipment**: the number and size of units (to follow the load curve; at least two units with one spare), standard sizes, and part-load efficiency.
+
+**Performance and operating characteristics**: the **input-output curve** (fuel input vs MW output), the **heat-rate curve** (input/output vs output: lowest near rated load), and the **incremental rate (incremental fuel cost) curve** (dF/dP vs P), which is used for economic scheduling.
+
+**Economic scheduling (economic load dispatch)**: how to share a total load among several units so that the **total fuel cost is minimum**.
+- **Principle of equal incremental cost**: neglecting losses, the total cost is minimum when **all units run at the same incremental fuel cost**: **dF_{1}/dP_{1} = dF_{2}/dP_{2} = … = λ**, subject to ΣP_{i} = P_{D} and unit limits.
+- Reason: if one unit had a lower incremental cost, shifting load to it would reduce the total cost, until the incremental costs become equal.
+
+**Tariffs** (how the cost is charged to consumers). Objectives: recover all costs plus a reasonable return; be fair between classes; be simple; encourage a high load factor and good pf.
+- **Simple (flat) tariff**: a fixed rate per kWh. Simple, but doesn't separate fixed costs.
+- **Flat-rate tariff**: different flat rates for different classes (lighting, power).
+- **Block-rate tariff**: the first block of units at a higher rate, later blocks cheaper (or the reverse, a telescopic rate to encourage saving, as in Indian domestic tariffs).
+- **Two-part tariff**: **a fixed charge (per kW max demand or connected load) + a running charge per kWh**. Total = **A·kW + B·kWh**. Used for industrial consumers.
+- **Maximum demand tariff**: a two-part tariff with the max demand measured by an MD meter.
+- **Power-factor tariff**: penalises a low pf (kVA max demand tariff; kWh and kVARh tariff; sliding scale).
+- **Three-part tariff**: fixed charge + demand charge + energy charge: **A + B·kW + C·kWh**.
+- **Time-of-day (ToD) tariff**: different rates for peak, normal and off-peak hours.
+
+**Peak-load pricing**: charging **higher rates at peak hours** (when the cost of supply is highest, from costly peaking plants) and lower rates off-peak. It shifts load to off-peak hours, **flattens the load curve, raises the load factor** and cuts the need for new peak capacity. Implemented via ToD/ToU tariffs and smart meters.
+
+## Formulas
+Annual cost = A + B·kW_{max} + C·kWh :: three-part cost form
+Two-part tariff: bill = a × kW + b × kWh :: fixed (demand) + running charge
+dF_{1}/dP_{1} = dF_{2}/dP_{2} = λ; ΣP_{i} = P_{D} :: economic dispatch (no losses)
+If F_{i} = α_{i} + β_{i}P_{i} + γ_{i}P_{i}^{2}, then dF_{i}/dP_{i} = β_{i} + 2γ_{i}P_{i} :: quadratic cost curves
+Annual depreciation (straight line) = (P − S)/n :: P = cost, S = salvage, n = life
+Sinking fund annual deposit = (P − S) r / [(1 + r)^{n} − 1] :: r = interest rate
+
+## Diagram: Equal incremental cost principle
+!graph w=320 h=150 x=0:1 ymin=0 ymax=1.2 xl=P (unit output) yl=dF/dP
+c 0.2+0.8*x | a | unit 1 | 0.95
+c 0.3+0.4*x | thin | unit 2 | 0.95
+h 0.6 | λ
+v 0.5 | P₁
+v 0.75 | P₂
+tip: Draw a horizontal line at the common incremental cost λ; where it cuts each unit's incremental cost curve gives that unit's share. Raise λ until P₁ + P₂ equals the demand.
+
+## Answer: What is a tariff? Explain the two-part and the power-factor tariffs.
+A **tariff** is the schedule of rates by which a supply company charges consumers for electrical energy. **Two-part tariff**: the bill has (1) a **fixed (demand) charge** per kW of maximum demand (or connected load) to recover the fixed and semi-fixed costs, and (2) a **running charge** per kWh to recover the energy-related costs: Bill = Rs a × kW + Rs b × kWh. **Merits**: fair, recovers fixed costs, encourages a high load factor. **Demerits**: the consumer pays the fixed charge even if no energy is used; max demand measurement needed. **Power-factor tariff**: since a low pf raises the current, losses and kVA capacity needed, consumers with a low pf are charged more. Forms: (a) a **kVA maximum demand tariff** (the demand charge on kVA instead of kW); (b) a **sliding scale** (a penalty below a reference pf such as 0.9, a rebate above it); (c) **kW and kVAR** tariff.
+
+## Numerical
+Q: A consumer has a maximum demand of 200 kW at a 40% load factor. The tariff is Rs 100 per kW of max demand per month plus Rs 5 per kWh. Find the monthly bill (30 days) and the overall cost per unit.
+S: Units = 200 × 0.4 × 24 × 30 = 57,600 kWh
+S: Demand charge = 200 × 100 = Rs 20,000; energy charge = 57,600 × 5 = Rs 2,88,000
+S: Bill = **Rs 3,08,000**; cost per unit = 3,08,000/57,600 = **Rs 5.35/kWh**
+Q: Two units have incremental costs dF_{1}/dP_{1} = 0.2P_{1} + 40 and dF_{2}/dP_{2} = 0.25P_{2} + 30 (Rs/MWh, P in MW). Share a load of 180 MW economically.
+S: 0.2P_{1} + 40 = 0.25P_{2} + 30 and P_{1} + P_{2} = 180
+S: 0.2P_{1} + 40 = 0.25(180 − P_{1}) + 30 = 75 − 0.25P_{1}, so 0.45P_{1} = 35
+S: P_{1} = **77.8 MW**, P_{2} = **102.2 MW**, λ = 0.2 × 77.8 + 40 = **Rs 55.6/MWh**
+
+## Quiz
+? For economic load dispatch (losses neglected), units should run at
++ equal incremental fuel cost
+- equal output
+- equal efficiency
+- maximum output
+? A two-part tariff consists of
++ a fixed (demand) charge plus a running charge per kWh
+- two flat rates
+- peak and off-peak rates only
+- a pf penalty only
+? Peak-load pricing aims to
++ shift consumption to off-peak hours and flatten the load curve
+- increase peak demand
+- reduce off-peak use
+- remove meters
+? Interest and depreciation on capital are part of
++ semi-fixed (demand-related) cost
+- running cost
+- fuel cost
+- no cost
+? A kVA maximum demand tariff encourages consumers to
++ improve power factor
+- increase reactive power
+- reduce load factor
+- use more energy at peak
+
+## Questions
+Q: Explain the various costs of generating electrical energy. [7]
+A: Fixed, semi-fixed, running; the three-part expression; depreciation methods.
+Q: What is a tariff? State its objectives and explain different types of tariffs. [7]
+A: As in the concept section.
+Q: Explain the principle of economic scheduling of generating units. [7]
+A: Input-output, incremental cost curves, equal incremental cost criterion with proof idea, numerical.
+Q: Write a short note on peak-load pricing. [4]
+A: Purpose, ToD tariffs, effect on load curve and load factor.
+
+## Remember
+**"Fixed + Demand + Energy = A + B·kW + C·kWh"** and **"Economy = Equal λ"**.

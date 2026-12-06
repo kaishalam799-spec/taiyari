@@ -1,0 +1,547 @@
+=== LESSON pe-11 | EE502 | 4 | Chopper principle, control strategies, step-down and step-up choppers
+> Chopper output formulas (D·V_s and V_s/(1 − D)) are simple marks. Derive the step-up one with the inductor energy balance.
+
+## Concept
+A **chopper** is a **DC-to-DC converter**: it converts fixed DC into **variable DC** by switching a semiconductor (SCR with forced commutation, or a MOSFET/IGBT) ON and OFF at high frequency. It's the DC equivalent of an AC transformer with a variable turns ratio. **Uses**: DC motor control in traction (metro, e-rickshaw, battery vehicles), regenerative braking, SMPS, battery chargers. **Merits**: high efficiency, fast response, smooth control, regeneration possible.
+
+**Step-down (buck) chopper**: the switch connects the load to V_{s} for T_{on}, then opens for T_{off}. A freewheeling diode carries the inductive load current during T_{off}. Average output **V_{o} = (T_{on}/T)V_{s} = D·V_{s}**, where **D = duty ratio** (0 ≤ D ≤ 1).
+
+**Step-up (boost) chopper**: an inductor L in series with the source, the switch across (source + L), and a diode to the load/capacitor.
+- When the switch is **ON**, L stores energy (the current rises), and the load is fed by C.
+- When it's **OFF**, the inductor's voltage adds to V_{s} and current flows through the diode to the load: **V_{o} = V_{s}/(1 − D)** (> V_{s}).
+- Used for **regenerative braking** of DC motors (motor EMF → supply) and in PFC and solar boosters.
+
+**Step-up/step-down (buck-boost) chopper**: V_{o} = −D V_{s}/(1 − D). Output polarity is inverted; buck for D < 0.5, boost for D > 0.5.
+
+**Control strategies** (to vary D)
+1. **Time-ratio control (TRC)**
+   - **Constant-frequency (PWM) control**: T fixed, T_{on} varied. Preferred: harmonics at known frequencies, easy filter design.
+   - **Variable-frequency (frequency modulation) control**: T_{on} or T_{off} fixed, T varied. The filter is hard to design at low frequency, and it causes interference.
+2. **Current-limit control (CLC)**: the switch turns ON when the load current falls to I_{min} and OFF when it reaches I_{max}. Keeps the current in a band (hysteresis); the frequency varies.
+
+## Formulas
+D = T_{on}/T = T_{on}·f :: duty ratio
+V_{o} = D V_{s} :: step-down chopper
+V_{o} = V_{s}/(1 − D) :: step-up chopper
+V_{o} = −D V_{s}/(1 − D) :: buck-boost (inverting)
+V_{or} = √D V_{s} :: rms output of step-down chopper (R load)
+I_{o} = (V_{o} − E)/R :: RLE load (DC motor)
+Δi_{max} ≈ V_{s}/(4fL) :: max peak-to-peak load current ripple (at D = 0.5, when 4fL ≫ R)
+
+## Diagram: Step-down chopper output (D = 0.6)
+!graph w=320 h=160 x=0:3 ymin=0 ymax=1.25 xl=t yl=v_o, i_o
+let D=0.6
+c (mod(x,1)<D)*1.0 | thin | v_o (V_s) | 0.12
+c 0.45+0.25*((mod(x,1)/D)*(mod(x,1)<D)+((1-mod(x,1))/(1-D))*(mod(x,1)>=D)) | a | i_o | 0.95
+h 0.6 | V_o = DV_s
+tip: v_o is a pulse train (V_s for T_on, 0 for T_off). i_o rises exponentially (here drawn linear) during T_on and decays through the freewheeling diode during T_off, between I_min and I_max.
+
+## Diagram: Step-up (boost) chopper circuit
+<svg viewBox='0 0 320 150'>
+<line x1='30' y1='30' x2='30' y2='60'/><line x1='24' y1='60' x2='36' y2='60' class='b'/><line x1='27' y1='66' x2='33' y2='66'/><line x1='30' y1='66' x2='30' y2='120'/><text x='4' y='70'>V_s</text>
+<line x1='30' y1='30' x2='60' y2='30'/><path d='M60 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' class='a'/><text x='76' y='18' class='lab'>L</text>
+<line x1='108' y1='30' x2='160' y2='30'/>
+<line x1='140' y1='30' x2='140' y2='60'/><rect x='130' y='60' width='20' height='30' class='a'/><text x='108' y='80'>CH</text><line x1='140' y1='90' x2='140' y2='120'/>
+<path d='M160 22 v16 l16 -8 z M176 22 v16' /><text x='160' y='16'>D</text><line x1='176' y1='30' x2='230' y2='30'/>
+<line x1='210' y1='30' x2='210' y2='68'/><line x1='198' y1='68' x2='222' y2='68'/><line x1='198' y1='74' x2='222' y2='74'/><line x1='210' y1='74' x2='210' y2='120'/><text x='186' y='92'>C</text>
+<line x1='250' y1='30' x2='250' y2='55'/><rect x='242' y='55' width='16' height='36'/><line x1='250' y1='91' x2='250' y2='120'/><text x='264' y='78'>load</text>
+<line x1='230' y1='30' x2='250' y2='30'/><line x1='30' y1='120' x2='250' y2='120'/>
+<text x='60' y='142'>CH on: L stores energy; CH off: V_L + V_s → load</text>
+</svg>
+tip: L in series with the source, the chopper switch across, diode + capacitor to the load. Derive V_o by equating the inductor volt-seconds: V_s·T_on = (V_o − V_s)·T_off.
+
+## Answer: Derive the output voltage of a step-up chopper.
+During T_{on}, the switch is closed and L is across V_{s}: the inductor current rises by ΔI = V_{s}T_{on}/L. During T_{off}, the switch is open and L in series with V_{s} feeds the load at V_{o}: the inductor voltage is (V_{s} − V_{o}), and the current falls by ΔI = (V_{o} − V_{s})T_{off}/L. In steady state the rise equals the fall: V_{s}T_{on} = (V_{o} − V_{s})T_{off}, so V_{o} = V_{s}(T_{on} + T_{off})/T_{off} = V_{s}T/T_{off} = **V_{s}/(1 − D)**. As D → 1, V_{o} → ∞ in theory; in practice losses limit it. Applications: regenerative braking, PV boosters, PFC.
+
+## Numerical
+Q: A step-down chopper feeds a resistive load of 10 Ω from 220 V DC at a chopping frequency of 1 kHz and D = 0.4. Find V_{o}, V_{or}, T_{on} and the output power.
+S: V_{o} = 0.4 × 220 = **88 V**; V_{or} = √0.4 × 220 = **139.1 V**
+S: T = 1 ms, so T_{on} = **0.4 ms**
+S: P = V_{or}^{2}/R = 139.1^{2}/10 = **1936 W**
+Q: A boost chopper has V_{s} = 100 V. Find the duty ratio for an output of 250 V.
+S: 250 = 100/(1 − D), so 1 − D = 0.4 and D = **0.6**
+Q: A chopper supplies 220 V to an RL load at 1 kHz, L = 10 mH, R negligible. Find the maximum ripple current.
+S: Δi_{max} = V_{s}/(4fL) = 220/(4 × 1000 × 0.01) = **5.5 A**
+
+## Quiz
+? Output of a step-down chopper is
++ D·V_s
+- V_s/(1 − D)
+- V_s/D
+- (1 − D)V_s
+? In constant-frequency TRC, the duty ratio is varied by changing
++ T_on
+- T only
+- the supply voltage
+- load resistance
+? A step-up chopper is used in DC motors for
+- starting
++ regenerative braking
+- field weakening
+- plugging
+? With D = 0.75, the boost chopper output is
+- 0.75 V_s
++ 4 V_s
+- 1.33 V_s
+- 3 V_s
+? Load-current ripple in a chopper is maximum at duty ratio
+- 0
++ 0.5
+- 1
+- 0.25
+
+## Questions
+Q: Explain the principle of chopper operation. Discuss the various control strategies. [7]
+A: Pulse train, D, TRC (constant and variable frequency) and current-limit control with waveforms; merits and demerits.
+Q: Explain the step-up chopper with circuit and waveforms. Derive its output voltage. [7]
+A: As in the answer above.
+Q: Explain the step-down chopper with RLE load. Derive the expressions for I_{max}, I_{min} and the ripple. [7]
+A: i = (V_{s} − E)/R (1 − e^{−t/τ}) + I_{min}e^{−t/τ} during T_{on}; decay during T_{off}; equate the boundary values to get I_{max}, I_{min}; ripple maximum at D = 0.5.
+
+## Remember
+**"Buck = D times, Boost = Divide by (1 − D)"**.
+
+=== LESSON pe-12 | EE502 | 4 | Chopper classes A–E, steady-state analysis, voltage & current commutation, Jones and Morgan choppers
+> The quadrant diagram of Type A–E choppers is drawn in nearly every paper. Jones chopper is the favourite commutation circuit.
+
+## Concept
+**Chopper configurations by quadrant of operation** (V_{o} on y-axis, I_{o} on x-axis)
+- **Type A (first quadrant)**: V_{o} +, I_{o} +. A simple step-down chopper with a freewheeling diode. **Motoring**.
+- **Type B (second quadrant)**: V_{o} +, I_{o} −. Power flows from the load (a source E, like a motor's back EMF) to the supply. It's a step-up chopper: **regenerative braking**.
+- **Type C (two-quadrant, I and II)**: A + B combined (two switches, two diodes). V_{o} positive, I_{o} either direction. **Motoring and regenerative braking**.
+- **Type D (two-quadrant, I and IV)**: V_{o} either polarity, I_{o} positive only (two switches + two diodes, diagonally). V_{o} is positive if D > 0.5 and negative if D < 0.5.
+- **Type E (four-quadrant)**: a full bridge (four switches + four diodes). Forward/reverse motoring and braking. Used in reversible DC drives.
+
+**Steady-state analysis (Type A with RLE load)**: during T_{on}, L(di/dt) + Ri + E = V_{s}; during T_{off}, L(di/dt) + Ri + E = 0 (freewheeling). The current oscillates between I_{min} and I_{max}. If I_{min} would be < 0, the current becomes **discontinuous**. The ripple is greatest at D = 0.5.
+
+**Commutation of SCR choppers**
+- **Voltage commutation (Class D, impulse)**: a pre-charged capacitor is switched **across the main SCR** by an **auxiliary SCR**. The capacitor voltage reverse-biases the main SCR, which turns it off immediately. Simple, but t_{c} depends on the load current (t_{c} = CV_{s}/I_{o}); the load gets a voltage spike of up to 2V_{s}.
+- **Current commutation (Class B type, resonant pulse)**: an LC circuit drives a **current pulse in the reverse direction through the main SCR**. When this exceeds the load current, the SCR current falls to zero; the excess flows through an antiparallel diode, whose drop gives a small reverse bias. Smaller voltage stress, softer turn-off, and better for load variation.
+
+**Jones chopper** (an improved voltage-commutated chopper)
+- Main SCR T_{1}, auxiliary SCR T_{2}, commutating capacitor C, diode D, and a **closely coupled, tapped autotransformer** (L_{1} in the load path, L_{2} in the commutating loop).
+- When T_{1} conducts, the load current in L_{1} induces a voltage in L_{2} by transformer action, which **charges C to a voltage higher than V_{s}** with the correct polarity.
+- To turn off T_{1}, fire T_{2}. C is placed across T_{1} and reverse-biases it.
+- **Merit**: the capacitor charge rises with the load current, so the **commutation is more reliable at heavy loads**. It can start from cold (the first firing of T_{1} charges C through the transformer).
+
+**Morgan chopper**
+- Uses a **saturable reactor** (a core with a square B-H loop) with a capacitor and **only one SCR**.
+- The capacitor charges to 2V_{s}. The saturable reactor, after its saturation time, reverses the capacitor charge and **drives a reverse current through the SCR**, which turns it off. The ON time is fixed by the reactor's saturation time.
+- The frequency is controlled by the firing rate of the single SCR.
+- Simple, but T_{on} is fixed (variable-frequency control) and the saturable reactor is bulky.
+
+## Formulas
+I_{max} = (V_{s}/R)(1 − e^{−T_{on}/τ})/(1 − e^{−T/τ}) − E/R :: Type A, continuous current
+I_{min} = (V_{s}/R)(e^{T_{on}/τ} − 1)/(e^{T/τ} − 1) − E/R :: Type A
+Δi_{max} = (V_{s}/R) tanh(R/4fL) ≈ V_{s}/(4fL) :: maximum ripple (D = 0.5)
+t_{c} = CV_{s}/I_{o} :: voltage commutation turn-off time
+V_{o} = (2D − 1)V_{s} :: Type D chopper (and Type E with bipolar switching)
+
+## Diagram: Quadrant operation of chopper classes
+<svg viewBox='0 0 320 220'>
+<line x1='160' y1='10' x2='160' y2='210'/><line x1='20' y1='110' x2='300' y2='110'/>
+<text x='166' y='16'>V_o</text><text x='286' y='126'>I_o</text>
+<text x='196' y='60' class='lab'>Type A</text><text x='190' y='76'>(I) motoring</text>
+<text x='52' y='60' class='lab'>Type B</text><text x='36' y='76'>(II) regen braking</text>
+<text x='196' y='160'>(IV)</text><text x='54' y='160'>(III)</text>
+<rect x='30' y='30' width='260' height='60' class='d'/><text x='96' y='100'>Type C = I + II</text>
+<rect x='170' y='20' width='60' height='180' class='thin'/><text x='176' y='194'>Type D = I + IV</text>
+<text x='40' y='196'>Type E = all four quadrants</text>
+</svg>
+tip: Draw axes V_o (vertical) and I_o (horizontal). A: I quadrant; B: II; C: I + II (V_o positive, I_o both ways); D: I + IV (I_o positive, V_o both ways); E: all four.
+
+## Diagram: Jones chopper
+<svg viewBox='0 0 330 170'>
+<line x1='20' y1='20' x2='300' y2='20'/><line x1='20' y1='150' x2='300' y2='150'/><text x='4' y='24'>+</text><text x='4' y='154'>−</text>
+<path d='M60 20 v14 M52 34 h16 l-8 12 z M52 46 h16 M60 46 v24 M64 46 l8 8' class='a'/><text x='30' y='44' class='lab'>T1</text>
+<path d='M120 20 v14 M112 34 h16 l-8 12 z M112 46 h16 M120 46 v64 M124 46 l8 8'/><text x='134' y='44'>T2</text>
+<line x1='60' y1='70' x2='150' y2='70'/>
+<path d='M150 70 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' /><text x='160' y='60'>L1</text>
+<line x1='186' y1='70' x2='240' y2='70'/>
+<line x1='210' y1='70' x2='210' y2='92'/><rect x='202' y='92' width='16' height='34'/><text x='222' y='112'>load</text><line x1='210' y1='126' x2='210' y2='150'/>
+<line x1='260' y1='70' x2='240' y2='70'/><path d='M252 112 h16 l-8 -14 z M252 98 h16' /><line x1='260' y1='70' x2='260' y2='98'/><line x1='260' y1='112' x2='260' y2='150'/><text x='272' y='108'>FWD</text>
+<line x1='60' y1='70' x2='60' y2='110'/>
+<line x1='84' y1='100' x2='84' y2='120' class='a'/><line x1='92' y1='100' x2='92' y2='120' class='a'/><text x='80' y='136' class='lab'>C</text>
+<line x1='60' y1='110' x2='84' y2='110'/><line x1='92' y1='110' x2='120' y2='110'/>
+<line x1='120' y1='110' x2='134' y2='110'/><path d='M134 102 v16 l14 -8 z M148 102 v16'/><text x='134' y='132'>D</text>
+<line x1='148' y1='110' x2='150' y2='110'/><path d='M150 110 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0' class='thin'/><text x='154' y='132'>L2</text>
+<line x1='174' y1='110' x2='190' y2='110'/><line x1='190' y1='110' x2='190' y2='70'/>
+<line x1='150' y1='84' x2='176' y2='84' class='d'/><line x1='150' y1='88' x2='176' y2='88' class='d'/><text x='180' y='90'>coupled</text>
+</svg>
+tip: The key element is the tapped autotransformer L1–L2. Load current in L1 charges C (via L2) above V_s, which makes commutation more reliable at higher load. Firing T2 puts C across T1 and turns it off.
+
+## Answer: Explain the steady-state analysis of a Type A chopper with RLE load.
+Circuit: CH in series with V_{s} and the load (R, L, E), FWD across the load. **ON period** (0 < t < T_{on}): V_{s} = Ri + L di/dt + E, so i_{1}(t) = (V_{s} − E)/R (1 − e^{−t/τ}) + I_{min}e^{−t/τ}. **OFF period**: 0 = Ri + L di/dt + E, so i_{2}(t) = I_{max}e^{−t'/τ} − (E/R)(1 − e^{−t'/τ}). At t = T_{on}, i_{1} = I_{max}; at t' = T_{off}, i_{2} = I_{min}. Solving gives I_{max} and I_{min} (formulas). Ripple Δi = I_{max} − I_{min}, maximum at D = 0.5: (V_{s}/R)tanh(R/4fL). If I_{min} < 0, the current is discontinuous. Draw the v_{o} and i_{o} waveforms.
+
+## Numerical
+Q: A Type A chopper with V_{s} = 220 V, R = 1 Ω, L = 5 mH, E = 0, f = 1 kHz and D = 0.5. Find I_{max}, I_{min} and the ripple.
+S: τ = L/R = 5 ms; T = 1 ms; T_{on} = 0.5 ms
+S: I_{max} = 220 × (1 − e^{−0.1})/(1 − e^{−0.2}) = 220 × 0.09516/0.18127 = **115.5 A**
+S: I_{min} = 220 × (e^{0.1} − 1)/(e^{0.2} − 1) = 220 × 0.10517/0.22140 = **104.5 A**
+S: Ripple = **11 A** (check: (V_{s}/R)tanh(R/4fL) = 220 × tanh(0.05) = 11 A)
+Q: A voltage-commutated chopper has V_{s} = 200 V, C = 20 µF and load current 80 A. Find t_{c}.
+S: t_{c} = 20 × 10^{−6} × 200/80 = **50 µs**
+
+## Quiz
+? A chopper working in the second quadrant gives
++ regenerative braking
+- motoring forward
+- reverse motoring
+- plugging
+? Type C chopper operates in quadrants
++ I and II
+- I and IV
+- II and III
+- all four
+? In the Jones chopper, the capacitor is charged by
++ transformer action of the tapped autotransformer
+- an auxiliary DC supply
+- the load alone
+- a saturable reactor
+? The Morgan chopper uses
++ a saturable reactor with one SCR
+- two auxiliary SCRs
+- a tapped autotransformer
+- no capacitor
+? In current commutation, the main SCR turns off because
++ a reverse current pulse cancels its forward current
+- a capacitor is placed directly across it
+- the supply reverses
+- the gate current is removed
+
+## Questions
+Q: Classify choppers according to quadrant of operation. Explain each with circuit diagrams. [7]
+A: Types A–E circuits + quadrant diagram + applications.
+Q: Explain the working of the Jones chopper with circuit and waveforms. [7]
+A: As above; modes; commutation; merits.
+Q: Distinguish between voltage and current commutation of choppers. [7]
+A: Circuits, how the SCR turns off, voltage stress, t_{c} dependence, merits and demerits.
+Q: Explain the Morgan chopper. [4]
+A: Saturable reactor, one SCR, capacitor reversal, fixed T_{on}.
+
+## Remember
+**"A = Ahead (I), B = Brake (II), C = Combine I+II, D = Dual polarity (I+IV), E = Everything"**.
+
+=== LESSON pe-13 | EE502 | 5 | Cycloconverters: single-phase midpoint & bridge, three-phase
+> One 7-mark question with a waveform: draw the f/3 output from the input half-cycles.
+
+## Concept
+A **cycloconverter** is a **direct AC-to-AC frequency changer**: it converts AC at one frequency to AC at another frequency **in one stage**, with no DC link. It uses two antiparallel controlled-rectifier groups: a **positive group (P)** for the positive half-cycle of the output, and a **negative group (N)** for the negative half-cycle.
+
+**Types**
+- **Step-down cycloconverter** (f_{o} < f_{s}): naturally (line) commutated. The common type.
+- **Step-up cycloconverter** (f_{o} > f_{s}): needs **forced commutation**. Rare.
+
+**Single-phase to single-phase, midpoint type**: a centre-tapped transformer and four SCRs (P_{1}, P_{2} in the positive group; N_{1}, N_{2} in the negative group).
+- For f_{o} = f_{s}/3: the P group conducts for the first **3 half-cycles** of the input (P_{1}, P_{2}, P_{1} alternately), which gives a positive output. Then the N group conducts for the next 3 (N_{1}, N_{2}, N_{1}), which gives a negative output. The output period is 3 input periods.
+- With an R load, α = 0 gives a rectified-looking positive/negative envelope; varying α within each group approximates a **sine wave** (shaped by changing α, i.e. **cosine-wave crossing control**).
+
+**Single-phase bridge type**: eight SCRs (two bridges, P and N, in antiparallel); no centre-tapped transformer.
+
+**Three-phase cycloconverters**
+- **3-phase to 1-phase**: two 3-phase converters back to back.
+- **3-phase to 3-phase, 3-pulse**: three 3-pulse (half-wave) dual groups: **18 SCRs**.
+- **3-phase to 3-phase, 6-pulse (bridge)**: three dual bridges: **36 SCRs**. Better waveform.
+- Output frequency is limited to about **1/3 of the supply frequency** for acceptable harmonics (e.g. ≤ 20 Hz from 50 Hz).
+
+**Applications**: large, **low-speed, high-power AC drives** (cement and ball mills, rolling mills, mine winders, ship propulsion), and VSCF (variable-speed constant-frequency) aircraft generators. **Merits**: single stage, regeneration possible, natural commutation, sinusoidal-ish output at low frequency. **Demerits**: many SCRs, complex control, output frequency < f_{s}/3, poor input pf, harmonics.
+
+## Formulas
+f_{o} = f_{s}/n :: step-down; n = input half-cycles per output half-cycle (n = 3 gives f_{s}/3)
+f_{o} ≤ f_{s}/3 :: practical upper limit for good waveform
+18 SCRs (3-pulse), 36 SCRs (6-pulse) :: 3-phase to 3-phase cycloconverter
+
+## Diagram: 1-phase cycloconverter output at f_s/3 (R load, α = 0)
+!graph w=330 h=150 x=0:6*pi ymin=-1.2 ymax=1.2 xl=ωt yl=v
+c sin(x) | thin | v_s | 0.97
+c abs(sin(x))*sq(x/3) | a | v_o | 0.08
+c sin(x/3) | d | fundamental (f_s/3) | 0.55
+tip: First three input half-cycles go to the positive group (output positive), next three to the negative group (output negative). The output's fundamental is at one-third of the input frequency.
+
+## Diagram: 1-phase midpoint cycloconverter circuit
+<svg viewBox='0 0 330 170'>
+<path d='M60 30 v10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v10' class='thin'/>
+<path d='M80 30 v10 a5 5 0 0 0 0 10 a5 5 0 0 0 0 10 a5 5 0 0 0 0 10 a5 5 0 0 0 0 10 a5 5 0 0 0 0 10 a5 5 0 0 0 0 10 a5 5 0 0 0 0 10 v10'/>
+<text x='20' y='90'>v_s</text><line x1='80' y1='30' x2='140' y2='30'/><line x1='80' y1='130' x2='140' y2='130'/><line x1='80' y1='80' x2='96' y2='80'/><line x1='96' y1='80' x2='96' y2='160'/><text x='70' y='154'>centre tap</text>
+<path d='M140 22 v16 l16 -8 z M156 22 v16' class='a'/><text x='140' y='16' class='lab'>P1</text>
+<path d='M140 122 v16 l16 -8 z M156 122 v16' class='a'/><text x='140' y='116' class='lab'>P2</text>
+<path d='M156 44 v16 l-16 -8 z M140 44 v16' /><text x='140' y='72'>N1</text>
+<path d='M156 144 v16 l-16 -8 z M140 144 v16' /><text x='126' y='168'>N2</text>
+<line x1='140' y1='30' x2='130' y2='30'/><line x1='130' y1='30' x2='130' y2='52'/><line x1='130' y1='52' x2='140' y2='52'/>
+<line x1='140' y1='130' x2='130' y2='130'/><line x1='130' y1='130' x2='130' y2='152'/><line x1='130' y1='152' x2='140' y2='152'/>
+<line x1='156' y1='30' x2='200' y2='30'/><line x1='156' y1='52' x2='200' y2='52'/><line x1='200' y1='30' x2='200' y2='152'/><line x1='156' y1='130' x2='200' y2='130'/><line x1='156' y1='152' x2='200' y2='152'/>
+<line x1='200' y1='90' x2='240' y2='90'/><rect x='240' y='80' width='40' height='20'/><text x='246' y='76'>load</text><line x1='280' y1='90' x2='300' y2='90'/><line x1='300' y1='90' x2='300' y2='160'/><line x1='96' y1='160' x2='300' y2='160'/>
+</svg>
+tip: P1, P2 (positive group) give positive output; N1, N2 (negative group, reversed) give negative output. Load between the SCR junction and the centre tap.
+
+## Answer: Explain the single-phase to single-phase midpoint cycloconverter with waveforms.
+Circuit: centre-tapped transformer, positive group P_{1}–P_{2}, negative group N_{1}–N_{2}, load between the common point and the centre tap. **For f_{o} = f_{s}/3 with R load**: in the first input half-cycle (a positive), P_{1} conducts; in the second (b positive), P_{2}; in the third, P_{1} again. The load gets three positive humps. Then N_{1}, N_{2}, N_{1} conduct over the next three half-cycles, giving three negative humps. The output period is 3T_{s}, so f_{o} = f_{s}/3. With a firing-angle pattern (small α in the middle humps, larger at the ends) the output approaches a sine. With an RL load, the groups must not conduct together (a circulating-current-free mode with a dead time) unless an intergroup reactor is used. Mention the 8-SCR bridge alternative.
+
+## Numerical
+Q: A single-phase cycloconverter fed from 50 Hz produces an output with 4 input half-cycles in each output half-cycle. Find f_{o}.
+S: Output half-period = 4 × 10 ms = 40 ms, so T_{o} = 80 ms
+S: f_{o} = **12.5 Hz** (= 50/4)
+Q: How many SCRs are needed for a 3-phase to 3-phase, 6-pulse cycloconverter?
+S: 3 output phases × 2 groups × 6 SCRs = **36 SCRs**
+
+## Quiz
+? A cycloconverter converts
+- DC to AC
++ AC at one frequency directly to AC at another frequency
+- AC to DC
+- DC to DC
+? Step-down cycloconverters use
++ natural (line) commutation
+- forced commutation
+- load commutation
+- no commutation
+? Number of SCRs in a 3-phase to 3-phase 3-pulse cycloconverter is
+- 6
++ 18
+- 36
+- 12
+? Cycloconverters are mainly used for
++ low-speed high-power AC drives
+- SMPS
+- battery charging
+- light dimmers
+? Practical output frequency of a cycloconverter is limited to about
++ one-third of supply frequency
+- twice supply frequency
+- supply frequency
+- 1 kHz
+
+## Questions
+Q: What is a cycloconverter? Explain the single-phase midpoint cycloconverter with neat waveforms for f_{o} = f_{s}/3. [7]
+A: As in the answer above.
+Q: Explain the single-phase bridge-type cycloconverter. [7]
+A: Two antiparallel bridges (8 SCRs), group operation, waveforms for R and RL loads.
+Q: Explain the three-phase cycloconverter configurations and their applications. [7]
+A: 3-pulse (18 SCRs), 6-pulse (36 SCRs), block diagram, cosine-crossing control, uses, merits and demerits.
+
+## Remember
+**"Cyclo = Cut and Carry"**: cut the input half-cycles and carry them to the output, three at a time for f/3.
+
+=== LESSON pe-14 | EE502 | 5 | AC voltage controllers and dual converters
+> The rms output formula for the single-phase AC voltage controller with R load is a guaranteed numerical. The dual converter is a sure short note.
+
+## Concept
+An **AC voltage controller** (AC regulator) gives **variable rms AC voltage at the same frequency**. It uses two antiparallel SCRs (or one TRIAC) in series with the load. **Uses**: light dimmers, fan regulators, heating control, soft starters for induction motors, and tap-changers.
+
+**Control methods**
+- **Phase control**: delay each half-cycle by α. Fine control, but harmonics and poor pf.
+- **Integral-cycle (on-off) control**: switch on for n cycles out of m. Used for high-inertia loads (heaters, ovens). No low-order harmonics, but sub-harmonic flicker. V_{or} = V_{s}√(n/m).
+
+**Single-phase full-wave controller, R load**: T_{1} fires at α and T_{2} at π + α. Each half-cycle of the output is the supply from α to π (and the negative counterpart).
+**V_{or} = V_{s}√[(1/π)(π − α + sin2α/2)]**. **Input pf = V_{or}/V_{s}** (the same expression), which falls as α rises.
+
+**Single-phase full-wave controller, RL load**
+- The current lags, so each SCR conducts beyond π, up to the extinction angle β.
+- **Control range: φ ≤ α ≤ π** (φ = tan^{−1}(ωL/R)).
+- If α < φ, the output is the full sine (no control), and with narrow gate pulses the second SCR may miss firing (its anode is still reverse biased when the pulse arrives). So a **wide pulse or pulse train** is used.
+- Output current: i = (V_{m}/Z)[sin(ωt − φ) − sin(α − φ)e^{−(ωt−α)/tanφ}].
+
+**Three-phase AC voltage controller** (no analysis needed): three pairs of antiparallel SCRs (or TRIACs), in star (with or without neutral), delta, or delta-connected loads. Used as induction motor **soft starters**, and for heating and lighting.
+
+**Dual converter**: two full converters connected **back to back (antiparallel)** across the DC load. Converter 1 gives positive current and converter 2 gives negative current, so the output can have either polarity of voltage and current: **four-quadrant operation**. Used for **reversible DC drives** (rolling mills, elevators, hoists).
+- **Non-circulating current mode**: only one converter conducts at a time; the other is blocked. A dead time (2–10 ms) at changeover. No reactor, cheaper, but a slower response.
+- **Circulating current mode**: both converters are fired, with **α_{1} + α_{2} = 180°** (so V_{o1} = −V_{o2}, the same average voltage). An **intergroup reactor** limits the circulating current from instantaneous voltage differences. Fast, smooth reversal, continuous current; but a bigger reactor, more losses and cost.
+
+## Formulas
+V_{or} = V_{s}√[(1/π)(π − α + sin2α/2)] :: 1-phase full-wave AC controller, R load (V_{s} rms)
+pf = V_{or}/V_{s} :: input power factor, R load
+I_{or} = V_{or}/R :: rms load current
+V_{or} = V_{s}√(n/(n + m)) :: integral cycle control (n on, m off)
+α_{1} + α_{2} = 180° :: dual converter, circulating-current mode
+V_{o} = (2V_{m}/π)cosα_{1} = −(2V_{m}/π)cosα_{2} :: dual converter output (1-phase)
+
+## Diagram: AC voltage controller output, R load (α = 60°)
+!graph w=320 h=150 x=0:4*pi ymin=-1.15 ymax=1.15 xl=ωt yl=v
+c sin(x) | d | v_s | 0.9
+c sin(x)*(mod(x,pi)>pi/3) | a | v_o | 0.13
+v pi/3 | α
+v pi+pi/3 | π+α
+tip: Same chopping in both half-cycles: T1 at α, T2 at π + α. The output is symmetric, so there's no DC component.
+
+## Diagram: Dual converter (circulating-current mode)
+<svg viewBox='0 0 330 176'>
+<text x='4' y='60'>AC</text><line x1='20' y1='56' x2='50' y2='56'/><line x1='20' y1='96' x2='50' y2='96'/>
+<rect x='50' y='30' width='70' height='90' class='a'/><text x='58' y='70' class='lab'>Converter 1</text><text x='64' y='86'>α₁</text>
+<line x1='120' y1='40' x2='150' y2='40'/><path d='M150 40 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' /><line x1='186' y1='40' x2='210' y2='40'/>
+<line x1='120' y1='110' x2='210' y2='110'/>
+<text x='136' y='26'>intergroup reactor</text>
+<rect x='210' y='30' width='70' height='90'/><text x='218' y='70'>Converter 2</text><text x='226' y='86'>α₂</text>
+<line x1='280' y1='56' x2='310' y2='56'/><line x1='280' y1='96' x2='310' y2='96'/><text x='314' y='60'>AC</text>
+<line x1='168' y1='110' x2='168' y2='124'/><circle cx='168' cy='136' r='12'/><text x='163' y='140'>M</text><text x='186' y='140'>DC load</text>
+<line x1='168' y1='46' x2='168' y2='60'/><line x1='168' y1='60' x2='146' y2='60' class='thin'/><text x='60' y='172'>α₁ + α₂ = 180° (same average voltage)</text>
+</svg>
+tip: Two full converters back to back with the load in the middle; the reactor between them limits the circulating current. In non-circulating mode the reactor is omitted and only one converter is gated at a time.
+
+## Answer: Explain the single-phase full-wave AC voltage controller with R load. Derive the rms output voltage.
+Circuit: two antiparallel SCRs (T_{1}, T_{2}) in series with R across v_{s} = V_{m}sinωt. T_{1} fires at α (positive half), T_{2} at π + α. The output equals v_{s} from α to π and from π + α to 2π. Derivation: V_{or}^{2} = (1/π)∫_{α}^{π} V_{m}^{2}sin^{2}ωt dωt = (V_{m}^{2}/2π)[(π − α) + sin2α/2]. So V_{or} = (V_{m}/√2)√[(1/π)(π − α + sin2α/2)] = V_{s}√[(1/π)(π − α + sin2α/2)]. Input pf = P/(V_{s}I_{s}) = V_{or}^{2}/R ÷ (V_{s}V_{or}/R) = V_{or}/V_{s}. Draw the waveforms of v_{s}, gate pulses, v_{o}, v_{T1}.
+
+## Numerical
+Q: A single-phase full-wave AC voltage controller feeds a 10 Ω resistor from 230 V, 50 Hz at α = 60°. Find the rms output voltage, rms current, input pf and power.
+S: (1/π)(π − π/3 + sin120°/2) = (1/π)(2.0944 + 0.4330) = 0.8045
+S: V_{or} = 230 × √0.8045 = 230 × 0.897 = **206.3 V**; I_{or} = **20.63 A**
+S: pf = 0.897; P = 206.3^{2}/10 = **4.26 kW**
+Q: An integral-cycle controller is on for 6 cycles and off for 4 cycles, with 230 V supply. Find the rms output voltage.
+S: V_{or} = 230 × √(6/10) = **178.2 V**
+Q: In a single-phase circulating-current dual converter, α_{1} = 60°. Find α_{2}.
+S: α_{2} = 180° − 60° = **120°**
+
+## Quiz
+? With an RL load, the control range of firing angle in an AC voltage controller is
++ φ ≤ α ≤ π
+- 0 ≤ α ≤ φ
+- 0 ≤ α ≤ π/2
+- π ≤ α ≤ 2π
+? Input pf of an AC voltage controller with R load
++ falls as α increases
+- rises as α increases
+- is always unity
+- is always zero
+? In a circulating-current dual converter
++ α1 + α2 = 180°
+- α1 = α2
+- α1 + α2 = 90°
+- α1 − α2 = 180°
+? A dual converter gives
+- one-quadrant operation
+- two-quadrant operation
++ four-quadrant operation
+- no reversal
+? Integral cycle control is best suited for
++ heaters with large thermal time constant
+- light dimmers
+- motor speed control
+- radio receivers
+
+## Questions
+Q: Explain the single-phase full-wave AC voltage controller with RL load. Why is a train of pulses needed? [7]
+A: Circuit, waveforms with β > π, control range φ to π, the missed-firing problem when α < φ, current expression.
+Q: What is a dual converter? Explain the circulating and non-circulating current modes. [7]
+A: As above, with the four-quadrant diagram.
+Q: Compare phase control and integral-cycle control. [4]
+A: Harmonics, flicker, applications.
+
+## Remember
+**"AC controller: same frequency, less voltage. Cyclo: less frequency. Dual: both directions on DC."**
+
+=== LESSON pe-15 | EE502 | 5 | Switched-mode regulators: buck, boost, buck-boost and Cuk converters
+> SMPS circuits with the ripple formulas: each comes as a 7-mark question, sometimes with a numerical on L and C.
+
+## Concept
+A **switched-mode regulator** (SMPS DC-DC converter) uses a fast switch (MOSFET/IGBT) at tens or hundreds of kHz with an L-C filter and a diode. The output is regulated by **feedback control of the duty ratio**. Compared with linear regulators, it is far more efficient (80–95%), smaller and lighter, but noisier (EMI) and more complex.
+
+**Buck regulator (step-down)**: switch → L → C ∥ load, with a diode from the switch node to ground.
+- ON: the source charges L and feeds the load; the diode is off.
+- OFF: L's current freewheels through the diode.
+- **V_{o} = D V_{s}**.
+
+**Boost regulator (step-up)**: L from the source to the switch node, switch to ground, diode to C ∥ load.
+- ON: L stores energy.
+- OFF: L + V_{s} feed the load through the diode.
+- **V_{o} = V_{s}/(1 − D)**. Input current continuous.
+
+**Buck-boost regulator (inverting)**: switch from the source to L (L to ground), diode reversed to the load.
+- ON: L stores energy from the source.
+- OFF: L dumps energy into the load through the diode with **reversed polarity**.
+- **V_{o} = −D V_{s}/(1 − D)**. Both input and output currents are discontinuous (pulsating).
+
+**Cuk regulator (inverting)**: uses a **capacitor C_{1} as the main energy-transfer element** between two inductors L_{1} (input) and L_{2} (output).
+- **V_{o} = −D V_{s}/(1 − D)**.
+- Advantage: **both input and output currents are continuous** (low ripple, less EMI).
+- Drawback: C_{1} carries high ripple current, and there are more components.
+
+**Continuous conduction mode (CCM)**: the inductor current never falls to zero. The **critical inductance** marks the boundary with discontinuous mode.
+
+## Formulas
+V_{o} = DV_{s}; ΔI_{L} = V_{o}(1 − D)/(fL); ΔV_{c} = V_{o}(1 − D)/(8LCf^{2}) :: buck
+L_{c} = (1 − D)R/(2f) :: buck critical inductance
+V_{o} = V_{s}/(1 − D); ΔI_{L} = V_{s}D/(fL); ΔV_{c} = I_{o}D/(fC) :: boost
+L_{c} = D(1 − D)^{2}R/(2f) :: boost critical inductance
+V_{o} = −DV_{s}/(1 − D); ΔI_{L} = V_{s}D/(fL); ΔV_{c} = I_{o}D/(fC) :: buck-boost
+V_{o} = −DV_{s}/(1 − D) :: Cuk
+I_{s} = I_{o}D/(1 − D) :: input current, buck-boost and Cuk (lossless)
+
+## Diagram: Buck regulator
+<svg viewBox='0 0 320 140'>
+<line x1='30' y1='30' x2='30' y2='56'/><line x1='24' y1='56' x2='36' y2='56' class='b'/><line x1='27' y1='62' x2='33' y2='62'/><line x1='30' y1='62' x2='30' y2='115'/><text x='4' y='66'>V_s</text>
+<line x1='30' y1='30' x2='70' y2='30'/><rect x='70' y='20' width='30' height='20' class='a'/><text x='76' y='16' class='lab'>S</text>
+<line x1='100' y1='30' x2='150' y2='30'/><path d='M150 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0'/><text x='166' y='18'>L</text>
+<line x1='198' y1='30' x2='270' y2='30'/>
+<path d='M130 30 v26 M122 56 h16 l-8 -14 z' /><line x1='130' y1='56' x2='130' y2='115'/><text x='104' y='60'>D</text>
+<line x1='230' y1='30' x2='230' y2='62'/><line x1='218' y1='62' x2='242' y2='62'/><line x1='218' y1='68' x2='242' y2='68'/><line x1='230' y1='68' x2='230' y2='115'/><text x='206' y='84'>C</text>
+<line x1='270' y1='30' x2='270' y2='55'/><rect x='262' y='55' width='16' height='34'/><line x1='270' y1='89' x2='270' y2='115'/><text x='284' y='76'>R</text>
+<line x1='30' y1='115' x2='270' y2='115'/><text x='250' y='24'>+V_o</text>
+</svg>
+tip: Switch in series, diode from switch node to ground, LC low-pass filter. For the boost, swap the positions: L in series at the input, switch to ground, diode in series to the output.
+
+## Diagram: Cuk converter
+<svg viewBox='0 0 330 140'>
+<line x1='20' y1='30' x2='20' y2='56'/><line x1='14' y1='56' x2='26' y2='56' class='b'/><line x1='17' y1='62' x2='23' y2='62'/><line x1='20' y1='62' x2='20' y2='115'/><text x='0' y='80'>V_s</text>
+<line x1='20' y1='30' x2='40' y2='30'/><path d='M40 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' /><text x='50' y='18'>L1</text>
+<line x1='76' y1='30' x2='160' y2='30'/>
+<line x1='100' y1='30' x2='100' y2='56'/><rect x='92' y='56' width='16' height='30' class='a'/><text x='112' y='76' class='lab'>S</text><line x1='100' y1='86' x2='100' y2='115'/>
+<line x1='150' y1='22' x2='150' y2='38' class='a'/><line x1='156' y1='22' x2='156' y2='38' class='a'/><text x='142' y='16' class='lab'>C1</text>
+<line x1='156' y1='30' x2='200' y2='30'/>
+<path d='M180 30 v26 M172 56 h16 l-8 -14 z'/><line x1='180' y1='56' x2='180' y2='115'/><text x='190' y='60'>D</text>
+<line x1='200' y1='30' x2='210' y2='30'/><path d='M210 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' /><text x='220' y='18'>L2</text>
+<line x1='246' y1='30' x2='300' y2='30'/>
+<line x1='264' y1='30' x2='264' y2='62'/><line x1='252' y1='62' x2='276' y2='62'/><line x1='252' y1='68' x2='276' y2='68'/><line x1='264' y1='68' x2='264' y2='115'/><text x='246' y='86'>C2</text>
+<line x1='300' y1='30' x2='300' y2='55'/><rect x='292' y='55' width='16' height='34'/><line x1='300' y1='89' x2='300' y2='115'/><text x='310' y='76'>R</text>
+<line x1='20' y1='115' x2='300' y2='115'/><text x='262' y='134'>V_o negative</text>
+</svg>
+tip: L1 at input, switch to ground, coupling capacitor C1 (energy transfer), diode to ground, L2 and C2 at the output. Output polarity is reversed.
+
+## Answer: Explain the working of a buck-boost regulator and derive its output voltage.
+Circuit: the switch S from V_{s} to node A; L from A to ground; diode D from A (anode towards the load side, so that it conducts when A goes negative) to the output; C ∥ R. **Mode 1 (S on, 0 to DT)**: V_{s} is across L, i_{L} rises by ΔI = V_{s}DT/L; D is reverse biased; C supplies the load. **Mode 2 (S off)**: L reverses its voltage to keep the current flowing; D conducts; L transfers energy to C and the load; i_{L} falls by ΔI = −V_{o}(1 − D)T/L. Steady state: V_{s}D = −V_{o}(1 − D), so **V_{o} = −DV_{s}/(1 − D)**. Step-down for D < 0.5, step-up for D > 0.5. Draw the v_{L}, i_{L}, i_{s}, i_{D} waveforms. Compare with the Cuk converter: the same ratio, but with continuous input and output current.
+
+## Numerical
+Q: A buck regulator has V_{s} = 24 V, V_{o} = 12 V, f = 25 kHz, L = 150 µH, C = 220 µF and R = 6 Ω. Find D, the inductor ripple current and the output ripple voltage.
+S: D = 12/24 = **0.5**; I_{o} = 2 A
+S: ΔI_{L} = 12 × 0.5/(25000 × 150 × 10^{−6}) = 6/3.75 = **1.6 A** (I_{L} swings 1.2–2.8 A, so CCM)
+S: ΔV_{c} = 12 × 0.5/(8 × 150 × 10^{−6} × 220 × 10^{−6} × 25000^{2}) = **36 mV**
+Q: A Cuk converter is fed from 12 V and runs at D = 0.6. Find V_{o}.
+S: V_{o} = −0.6 × 12/0.4 = **−18 V**
+Q: Find the critical inductance for a buck converter with D = 0.5, R = 6 Ω and f = 25 kHz.
+S: L_{c} = (1 − 0.5) × 6/(2 × 25000) = **60 µH**. 150 µH > 60 µH, so the converter is in CCM.
+
+## Quiz
+? Which converter has continuous input and output currents?
+- buck
+- boost
+- buck-boost
++ Cuk
+? Output voltage of a buck-boost regulator is
++ −D V_s/(1 − D)
+- D V_s
+- V_s/(1 − D)
+- (1 − D)V_s
+? In the Cuk converter, energy is transferred mainly by
+- the inductor L1
++ the capacitor C1
+- the diode
+- the switch
+? Compared to linear regulators, SMPS are
++ more efficient but generate EMI
+- less efficient
+- larger
+- simpler
+? Buck-boost acts as step-up when
+- D < 0.5
++ D > 0.5
+- D = 0
+- D = 0.5
+
+## Questions
+Q: Explain the buck regulator with circuit and waveforms. Derive expressions for output voltage, inductor ripple current and capacitor ripple voltage. [7]
+A: Modes, waveforms (v_{L}, i_{L}, i_{c}), V_{o} = DV_{s}, ΔI = V_{o}(1 − D)/(fL), ΔV = ΔI/(8fC).
+Q: Explain the boost regulator and derive its output voltage. [7]
+A: Modes, volt-second balance, ΔI, ΔV_{c} = I_{o}D/(fC).
+Q: Explain the Cuk regulator. State its advantages over the buck-boost regulator. [7]
+A: Circuit, modes, V_{o} = −DV_{s}/(1 − D), continuous currents, less EMI.
+
+## Remember
+**"Buck = Brings down, Boost = Brings up, Buck-Boost & Cuk = Both, and Upside-down (negative)."**

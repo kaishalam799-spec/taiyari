@@ -1,0 +1,673 @@
+=== LESSON pe-05 | EE502 | 2 | Single-phase half-wave controlled rectifier: R, RL, RLE loads and freewheeling diode
+> The half-wave rectifier is the foundation: get its waveforms and the average-voltage derivation right, and the rest of Unit II follows.
+
+## Concept
+A **phase-controlled rectifier** converts AC to **variable DC** by delaying the firing of SCRs by the **firing angle α** (measured from the point where the SCR would start conducting as a diode). Since the supply reverses every half-cycle, the SCRs turn off by **natural (line) commutation**.
+
+**R load**: the SCR conducts from α to π. The output follows the supply in that interval and is zero otherwise. The current has the same shape as the voltage.
+
+**RL load**: the inductor keeps the current flowing **beyond π**, until the **extinction angle β** (> π). During π to β the output voltage is **negative**, which **reduces the average DC voltage**. The conduction angle is γ = β − α.
+
+**RLE load** (e.g. battery charging, DC motor armature): the SCR can only conduct when v_{s} > E. So it is forward biased only from **θ_{1} = sin^{−1}(E/V_{m})** to (π − θ_{1}). The firing angle must be ≥ θ_{1}.
+
+**Freewheeling diode (FWD)**: a diode across the load (reverse biased while the SCR conducts). At π, when v_{s} goes negative, the FWD takes over the inductive load current, so the **output voltage is clamped to ~0 instead of going negative**.
+Effects of the FWD:
+- **Higher average output voltage** (same as with an R load).
+- **The SCR turns off at π**, giving more time for it to recover.
+- The load current becomes **continuous and smoother**.
+- **Input pf improves**, because no energy is fed back to the supply.
+
+## Formulas
+V_{o} = (V_{m}/2π)(1 + cosα) :: average output, R load (also RL with FWD)
+V_{or} = (V_{m}/2)√[(1/π)(π − α + sin2α/2)] :: rms output, R load
+V_{o} = (V_{m}/2π)(cosα − cosβ) :: average output, RL load without FWD
+θ_{1} = sin^{−1}(E/V_{m}) :: earliest firing angle for RLE load
+I_{o} = (V_{o} − E)/R :: average current with RLE load
+V_{m} = √2 V_{s} :: peak of supply (V_{s} rms)
+
+## Diagram: 1-phase half-wave controlled rectifier, R load (α = 60°)
+!graph w=320 h=150 x=0:4*pi ymin=-1.15 ymax=1.15 xl=ωt yl=v
+let a=pi/3
+c sin(x) | d | v_s | 0.88
+c sin(x)*(mod(x,2*pi)>a)*(mod(x,2*pi)<pi) | a | v_o | 0.13
+v pi/3 | α
+v pi | π
+v 2*pi | 2π
+tip: Output is the supply wave from α to π, and zero for the rest. Mark α on the axis. Draw the gate pulses at α, 2π + α below it.
+
+## Diagram: Same rectifier with RL load: negative part until β
+!graph w=320 h=150 x=0:4*pi ymin=-1.15 ymax=1.15 xl=ωt yl=v
+let a=pi/3
+let b=pi+0.7
+c sin(x) | d | v_s | 0.88
+c sin(x)*(mod(x,2*pi)>a)*(mod(x,2*pi)<b) | a | v_o | 0.13
+v pi/3 | α
+v pi+0.7 | β
+tip: The inductor keeps the SCR conducting past π up to β, so v_o goes negative. With a freewheeling diode this negative part disappears.
+
+## Diagram: Circuit with freewheeling diode
+<svg viewBox='0 0 300 140'>
+<circle cx='40' cy='70' r='18'/><path d='M32 70 q4 -8 8 0 q4 8 8 0'/><text x='8' y='74'>v_s</text>
+<line x1='40' y1='52' x2='40' y2='20'/><line x1='40' y1='20' x2='90' y2='20'/>
+<path d='M90 10 v20 l18 -10 z M108 10 v20 M108 20 h52 M104 30 l8 8'/><text x='92' y='46'>T</text>
+<line x1='160' y1='20' x2='220' y2='20'/><line x1='220' y1='20' x2='220' y2='34'/><rect x='212' y='34' width='16' height='26'/><text x='234' y='52'>R</text>
+<path d='M220 60 v4 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v4'/><text x='234' y='84'>L</text>
+<line x1='220' y1='98' x2='220' y2='120'/><line x1='40' y1='88' x2='40' y2='120'/><line x1='40' y1='120' x2='220' y2='120'/>
+<path d='M160 20 v34 M150 74 h20 M150 74 l10 -20 l10 20' class='a'/><line x1='160' y1='74' x2='160' y2='120' class='a'/><text x='120' y='70' class='lab'>FWD</text>
+</svg>
+tip: The FWD is across the load, with its cathode towards the SCR side. It conducts only when v_o tries to go negative.
+
+## Answer: Explain the effect of a freewheeling diode in a half-wave controlled rectifier with RL load.
+Without the FWD the SCR conducts until β > π, and the load sees negative voltage from π to β, so V_{o} = (V_{m}/2π)(cosα − cosβ). With the FWD, at ωt = π the load voltage tends to reverse. The FWD becomes forward biased and carries the load current, so the SCR is reverse biased and turns off. The load voltage is clamped at zero. Therefore: (1) V_{o} rises to (V_{m}/2π)(1 + cosα); (2) the load current is smoother and may become continuous; (3) the SCR gets reverse bias for longer (reliable commutation); (4) the energy stored in L feeds the load instead of returning to the supply, so the **input pf improves**. Draw the waveforms with and without the FWD.
+
+## Numerical
+Q: A 1-phase half-wave controlled rectifier feeds a 10 Ω resistor from 230 V, 50 Hz at α = 60°. Find the average output voltage, the average current and the rms output voltage.
+S: V_{m} = √2 × 230 = 325.3 V
+S: V_{o} = (325.3/2π)(1 + cos60°) = 51.77 × 1.5 = **77.7 V**; I_{o} = **7.77 A**
+S: V_{or} = (325.3/2)√[(1/π)(π − π/3 + sin120°/2)] = 162.6 × √[(1/π)(2.094 + 0.433)] = 162.6 × 0.897 = **145.9 V**
+Q: A battery of 100 V is charged from 230 V AC through a half-wave SCR and a resistor. Find the minimum firing angle.
+S: θ_{1} = sin^{−1}(100/325.3) = **17.9°**. The SCR can't conduct earlier because v_{s} < E.
+
+## Quiz
+? Average output of a 1-phase half-wave controlled rectifier with R load is
++ (V_m/2π)(1 + cosα)
+- (2V_m/π)cosα
+- (V_m/π)(1 + cosα)
+- (V_m/2π)cosα
+? With an RL load (no FWD), output voltage goes negative between
+- 0 and α
++ π and β
+- α and π
+- β and 2π
+? A freewheeling diode
++ improves input pf and raises the average output voltage
+- reduces the average output voltage
+- is placed in series with the SCR
+- is needed only for R loads
+? For an RLE load, the SCR can be fired only after
++ v_s exceeds E
+- v_s reaches its peak
+- the current reverses
+- the supply reaches zero
+
+## Questions
+Q: Explain the working of a single-phase half-wave controlled rectifier with RL load. Derive the expression for average output voltage. [7]
+A: Circuit, waveforms (v_{s}, i_{g}, v_{o}, i_{o}, v_{T}), conduction from α to β, V_{o} = (1/2π)∫_{α}^{β} V_{m} sinωt dωt.
+Q: What is the role of a freewheeling diode? Explain with waveforms. [7]
+A: As in the answer above.
+Q: Explain a half-wave controlled rectifier with RLE load. [4]
+A: θ_{1} = sin^{−1}(E/V_{m}), conduction from α to β, v_{o} = E when the SCR is off, I_{o} = (V_{o} − E)/R.
+
+## Remember
+**Half wave R: "Vm over 2π, times 1 plus cos α"**: it's half of the full-wave semi-converter formula.
+
+=== LESSON pe-06 | EE502 | 2 | Single-phase full-wave converters: midpoint & bridge, full & semi, source inductance
+> The single-phase full converter with highly inductive load gives the most-used formula in the paper: V_o = (2V_m/π)cosα.
+
+## Concept
+**Midpoint (centre-tapped) converter**: two SCRs and a centre-tapped transformer. Each SCR conducts for one half-cycle.
+**Bridge converter**: four SCRs (full converter) or two SCRs + two diodes (semi-converter / half-controlled). No centre tap needed.
+
+**Full converter, highly inductive (continuous current) load**
+- T_{1}, T_{2} fire at α; T_{3}, T_{4} fire at π + α. Each pair conducts for **180°**.
+- From π to π + α the output is **negative** (the inductance keeps the old pair on).
+- **V_{o} = (2V_{m}/π)cosα**. Positive for α < 90° (**rectifier mode**); **negative for α > 90°** (**inverter mode**: power flows from DC to AC, which needs a source E in the load, as in regenerative braking of a DC motor). So the full converter is a **two-quadrant** converter.
+- The input current is a **square wave** displaced by α. Input pf = **0.9 cosα**.
+
+**Semi-converter (half-controlled bridge)**
+- Two SCRs + two diodes, so the diodes give **inherent freewheeling**. The output can't go negative: **one quadrant** only.
+- **V_{o} = (V_{m}/π)(1 + cosα)**.
+- Better input pf than the full converter at the same output, but no inversion.
+
+**Midpoint vs bridge**
+- **SCRs**: midpoint 2, bridge 4.
+- **PIV of SCRs**: midpoint 2V_{m}, bridge V_{m}.
+- **Transformer**: midpoint needs a centre tap (bigger, poor utilisation, TUF lower). Bridge can work without a transformer.
+- **Conduction drops**: midpoint has one SCR drop in the path; bridge has two (worse for low-voltage, high-current loads).
+- **Use**: midpoint for low voltage (< 100 V); bridge for higher voltages.
+
+**Effect of source inductance (L_{s})**: the current can't transfer instantly from one SCR pair to the next. For an **overlap angle μ**, both pairs conduct together (a short circuit of the source through L_{s}), and the output voltage during overlap is **zero**. Effects: **a reduction in V_{o}** (proportional to I_{o}), a voltage notch in the supply, a less-than-180° available inversion range (needs a margin α < 180° − μ − turn-off angle), and a lower input harmonic content.
+
+**Active and reactive power input** (full converter, continuous I_{o}): P = V_{o}I_{o} = (2V_{m}/π)I_{o}cosα; Q = (2V_{m}/π)I_{o}sinα. Plotting P vs Q gives a semicircle; Q is always positive (the converter always draws lagging reactive power).
+
+## Formulas
+V_{o} = (2V_{m}/π)cosα :: 1-phase full converter (midpoint or bridge), continuous current
+V_{o} = (V_{m}/π)(1 + cosα) :: semi-converter, or full converter with R load
+Input pf = (2√2/π)cosα = 0.9 cosα :: full converter, ripple-free I_{o}
+DF = cosα, CDF = I_{s1}/I_{s} = 0.9 :: displacement factor, current distortion factor
+V_{o} = (2V_{m}/π)cosα − (2ωL_{s}/π)I_{o} :: with source inductance (1-phase full)
+cosα − cos(α + μ) = 2ωL_{s}I_{o}/V_{m} :: overlap angle μ
+P = V_{o}I_{o}, Q = (2V_{m}/π)I_{o}sinα :: input active and reactive power
+
+## Diagram: 1-phase full converter output, highly inductive load (α = 60°)
+!graph w=320 h=150 x=0:4*pi ymin=-1.15 ymax=1.15 xl=ωt yl=v_o
+let a=pi/3
+c sin(x) | d | v_s | 0.88
+c sin(x)*sq(x-a) | a | v_o | 0.13
+h 0.32 | V_o avg
+v pi/3 | α
+v pi+pi/3 | π+α
+tip: Each pair conducts for 180°. Output is negative from π to π + α. Draw i_o as a flat line (ripple-free) and i_s as a ±I_o square wave shifted by α.
+
+## Diagram: 1-phase semi-converter output (α = 60°)
+!graph w=320 h=150 x=0:4*pi ymin=-0.3 ymax=1.15 xl=ωt yl=v_o
+let a=pi/3
+c abs(sin(x))*(mod(x,pi)>a) | a | v_o | 0.38
+v pi/3 | α
+v pi+pi/3 | π+α
+tip: No negative part: the diodes freewheel the load current from π to π + α.
+
+## Diagram: 1-phase fully controlled bridge circuit
+<svg viewBox='0 0 300 160'>
+<line x1='100' y1='20' x2='260' y2='20'/><line x1='100' y1='140' x2='260' y2='140'/>
+<line x1='100' y1='20' x2='100' y2='140'/><line x1='180' y1='20' x2='180' y2='140'/>
+<path d='M92 54 h16 l-8 -12 z M92 42 h16' class='a'/><text x='72' y='52'>T1</text>
+<path d='M172 54 h16 l-8 -12 z M172 42 h16' class='a'/><text x='192' y='52'>T3</text>
+<path d='M92 118 h16 l-8 -12 z M92 106 h16' class='a'/><text x='72' y='116'>T4</text>
+<path d='M172 118 h16 l-8 -12 z M172 106 h16' class='a'/><text x='192' y='116'>T2</text>
+<line x1='100' y1='80' x2='124' y2='80'/><circle cx='140' cy='80' r='16'/><path d='M132 80 q4 -8 8 0 q4 8 8 0'/><line x1='156' y1='80' x2='180' y2='80'/><text x='130' y='72' dy='-14'>v_s</text>
+<rect x='252' y='34' width='16' height='34'/><text x='274' y='56'>R</text><path d='M260 68 v6 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v6'/><text x='274' y='98'>L</text>
+<line x1='260' y1='20' x2='260' y2='34'/><line x1='260' y1='110' x2='260' y2='140'/>
+<text x='236' y='14'>+ v_o</text><text x='240' y='154'>−</text>
+</svg>
+tip: T1, T2 fire at α; T3, T4 at π + α. For a semi-converter, replace T3/T4 (one leg) with diodes.
+
+## Answer: Derive the average output voltage of a single-phase full converter with highly inductive load, and explain its two modes.
+Because the current is continuous, each pair conducts from α to π + α. V_{o} = (1/π)∫_{α}^{π+α} V_{m} sinωt d(ωt) = (V_{m}/π)[−cosωt]_{α}^{π+α} = (V_{m}/π)[cosα + cosα] = **(2V_{m}/π)cosα**. For 0 < α < 90°, V_{o} > 0 and I_{o} > 0: **rectification** (power from AC to DC). For 90° < α < 180°, V_{o} < 0 with I_{o} still > 0, so power flows from DC to AC: **line-commutated inversion**. This needs a DC source in the load (e.g. a motor's back EMF reversed). Draw waveforms for α = 60° and α = 120°.
+
+## Numerical
+Q: A 1-phase full converter feeds a highly inductive load of R = 10 Ω from 230 V, 50 Hz at α = 30°. Find V_{o}, I_{o} and the input pf.
+S: V_{m} = 325.3 V; V_{o} = (2 × 325.3/π) cos30° = 207.1 × 0.866 = **179.3 V**
+S: I_{o} = 179.3/10 = **17.93 A**
+S: pf = 0.9 × cos30° = **0.78 lagging**
+Q: The same converter has a source inductance of 2 mH. Find the new output voltage at I_{o} = 10 A and the overlap angle.
+S: Drop = (2ωL_{s}/π)I_{o} = 2 × 314.16 × 0.002 × 10/π = **4 V**, so V_{o} = 179.3 − 4 = **175.3 V**
+S: cos(α + μ) = cos30° − 2ωL_{s}I_{o}/V_{m} = 0.866 − 12.57/325.3 = 0.8274, so α + μ = 34.17°, giving μ = **4.17°**
+Q: A semi-converter on 230 V feeds a load at α = 90°. Find V_{o}.
+S: V_{o} = (325.3/π)(1 + 0) = **103.5 V**
+
+## Quiz
+? Average output of a 1-phase full converter with continuous current is
+- (V_m/π)(1 + cosα)
++ (2V_m/π)cosα
+- (V_m/2π)(1 + cosα)
+- (3V_m/π)cosα
+? A full converter works as an inverter when
+- α < 90°
++ α > 90° and a DC source is in the load
+- α = 0
+- a FWD is used
+? PIV of SCRs in a midpoint converter is
+- V_m
++ 2V_m
+- V_m/2
+- √2 V_m
+? Source inductance causes
++ a reduction in average output voltage (overlap)
+- a rise in output voltage
+- no change
+- discontinuous current always
+? A semi-converter can operate in
++ one quadrant only
+- two quadrants
+- four quadrants
+- inversion mode
+
+## Questions
+Q: Explain the operation of a single-phase fully controlled bridge with RLE load (continuous conduction). Derive V_{o} and the input pf. [7]
+A: Circuit; waveforms; V_{o} = (2V_{m}/π)cosα; I_{o} = (V_{o} − E)/R; Fourier of i_{s}: I_{s1} = (2√2/π)I_{o}, so pf = 0.9cosα.
+Q: Compare the midpoint and bridge configurations of a single-phase full converter. [4]
+A: Comparison points above.
+Q: Discuss the effect of source inductance on the performance of a single-phase full converter. Derive the voltage drop. [7]
+A: Overlap; output = 0 during μ; V_{o} = (V_{m}/π)[cosα + cos(α + μ)]; cosα − cos(α + μ) = 2ωL_{s}I_{o}/V_{m}, so ΔV = 2ωL_{s}I_{o}/π.
+Q: Compare the semi-converter and the full converter. [4]
+A: Quadrants, formula, pf, cost, freewheeling.
+
+## Remember
+**"Full = 2Vm/π cos α (can go negative). Semi = Vm/π (1 + cos α) (never negative)."**
+
+=== LESSON pe-07 | EE502 | 2 | Three-phase controlled rectifiers: half-wave, full converter and semi-converter
+> The 3-phase full converter (6-pulse) is used in every big DC drive. Its formula 1.35 V_L cos α is an easy numerical.
+
+## Concept
+**3-phase half-wave (3-pulse) converter**: three SCRs, one per phase, with a common cathode feeding the load, and the return through the **neutral**. Each SCR conducts for **120°** (continuous current). α is measured from the **natural commutation point**, i.e. **30° after the phase-voltage zero crossing** (where two phase voltages are equal). Output ripple frequency = 3f. Its drawback is a **DC component in the transformer secondary** (DC magnetisation), so it is rarely used alone.
+
+**3-phase full converter (6-pulse bridge)**: six SCRs. T_{1}, T_{3}, T_{5} in the positive group and T_{4}, T_{6}, T_{2} in the negative group. **Firing sequence T_{1}–T_{2}–T_{3}–T_{4}–T_{5}–T_{6}, 60° apart**. Each SCR conducts for 120°, and **two SCRs** (one from each group) conduct at any time. The output is made of segments of the **line voltages**: 6 pulses per cycle, ripple at **6f** (300 Hz), so smaller filters are needed. **Double pulsing** (or a 120° wide pulse) is needed at starting, so that both SCRs of a pair get a gate pulse together.
+- **V_{o} = (3V_{ml}/π)cosα = 1.35 V_{L}cosα**.
+- Rectifier for α < 90°, inverter for α > 90° (two quadrants).
+- Input pf = (3/π)cosα = 0.955 cosα.
+
+**3-phase semi-converter**: three SCRs + three diodes. V_{o} = (3V_{ml}/2π)(1 + cosα). One quadrant. It behaves as 6-pulse for α < 60° and as 3-pulse for larger α.
+
+## Formulas
+V_{o} = (3√3V_{mp}/2π)cosα = 0.827V_{mp}cosα :: 3-phase half-wave, continuous (V_{mp} = phase peak)
+V_{o} = (3V_{mp}/2π)[1 + cos(α + 30°)] :: 3-phase half-wave, R load, α > 30°
+V_{o} = (3V_{ml}/π)cosα = 1.35V_{L}cosα :: 3-phase full converter (V_{ml} = line peak, V_{L} = line rms)
+V_{o} = (3V_{ml}/2π)(1 + cosα) :: 3-phase semi-converter
+pf = (3/π)cosα :: full converter input pf (ripple-free I_{o})
+V_{o} = (3V_{ml}/π)cosα − (3ωL_{s}/π)I_{o} :: with source inductance
+f_{ripple} = 6f :: full converter output ripple
+
+## Diagram: 3-phase full converter output (α = 30°)
+!graph w=330 h=170 x=0:2*pi ymin=0 ymax=1.85 xl=ωt yl=v_o
+let a=pi/6
+c sqrt(3)*sin(x) | thin
+c sqrt(3)*sin(x-pi/3) | thin
+c sqrt(3)*sin(x-2*pi/3) | thin
+c sqrt(3)*sin(x-pi) | thin
+c sqrt(3)*sin(x-4*pi/3) | thin
+c sqrt(3)*sin(x-5*pi/3) | thin
+c sqrt(3)*sin(x-rnd((x-a-pi/2)/(pi/3))*pi/3) | a | v_o | 0.5
+tip: Thin curves are the six line voltages (v_ab, v_ac, v_bc, v_ba, v_ca, v_cb). The output follows each line voltage for 60°, starting α after the natural commutation point (where two line voltages cross). Six pulses per cycle.
+
+## Diagram: 3-phase full converter (6-pulse bridge) circuit
+<svg viewBox='0 0 320 170'>
+<text x='4' y='54'>a</text><text x='4' y='84'>b</text><text x='4' y='114'>c</text>
+<line x1='14' y1='50' x2='80' y2='50'/><line x1='14' y1='80' x2='140' y2='80'/><line x1='14' y1='110' x2='200' y2='110'/>
+<line x1='80' y1='20' x2='80' y2='150'/><line x1='140' y1='20' x2='140' y2='150'/><line x1='200' y1='20' x2='200' y2='150'/>
+<line x1='80' y1='20' x2='260' y2='20'/><line x1='80' y1='150' x2='260' y2='150'/>
+<path d='M72 40 h16 l-8 -12 z M72 28 h16' class='a'/><text x='58' y='36'>T1</text>
+<path d='M132 40 h16 l-8 -12 z M132 28 h16' class='a'/><text x='118' y='36'>T3</text>
+<path d='M192 40 h16 l-8 -12 z M192 28 h16' class='a'/><text x='178' y='36'>T5</text>
+<path d='M72 140 h16 l-8 -12 z M72 128 h16' class='a'/><text x='58' y='136'>T4</text>
+<path d='M132 140 h16 l-8 -12 z M132 128 h16' class='a'/><text x='118' y='136'>T6</text>
+<path d='M192 140 h16 l-8 -12 z M192 128 h16' class='a'/><text x='178' y='136'>T2</text>
+<rect x='252' y='50' width='16' height='70'/><text x='274' y='90'>load</text>
+<line x1='260' y1='20' x2='260' y2='50'/><line x1='260' y1='120' x2='260' y2='150'/>
+<text x='212' y='14'>+</text><text x='212' y='164'>−</text>
+</svg>
+tip: Numbering trick: firing order 1-2-3-4-5-6 alternates between the top and bottom groups. Odd numbers on top (a, b, c), T4-T6-T2 below.
+
+## Answer: Explain the working of a three-phase fully controlled bridge converter with waveforms.
+Draw the circuit. At any time one SCR from the top group (connected to the most positive phase) and one from the bottom group (most negative) conduct. The SCRs fire in sequence T_{1}…T_{6} at 60° intervals. Each conducts for 120°; the conducting pairs are (T_{6}T_{1}), (T_{1}T_{2}), (T_{2}T_{3}), (T_{3}T_{4}), (T_{4}T_{5}), (T_{5}T_{6}). The output follows the line voltages: v_{ab}, v_{ac}, v_{bc}, v_{ba}, v_{ca}, v_{cb}. Derivation: V_{o} = (3/π)∫_{π/6+α}^{π/2+α} √3V_{mp} sin(ωt + π/6) dωt = (3√3V_{mp}/π)cosα = (3V_{ml}/π)cosα. Rectifier mode below 90°, inverter mode above. Ripple frequency 6f.
+
+## Numerical
+Q: A 3-phase full converter is fed from 415 V, 50 Hz and works at α = 45° with a ripple-free load current of 20 A. Find V_{o}, the output power and the input pf.
+S: V_{o} = 1.35 × 415 × cos45° = **396.2 V**
+S: P = 396.2 × 20 = **7.92 kW**
+S: pf = (3/π) × 0.707 = **0.675 lagging**
+Q: Find the firing angle at which the same converter gives −200 V (inverting).
+S: cosα = −200/(1.35 × 415) = −0.357, so α = **110.9°**
+
+## Quiz
+? Output ripple frequency of a 3-phase full converter on 50 Hz is
+- 50 Hz
+- 150 Hz
++ 300 Hz
+- 100 Hz
+? In a 3-phase full converter each SCR conducts for
+- 60°
++ 120°
+- 180°
+- 360°
+? In 3-phase converters, α is measured from
+- the zero crossing of phase voltage
++ the natural commutation point (30° after phase zero crossing)
+- the peak of phase voltage
+- the gate pulse
+? Average output of a 3-phase full converter is
++ 1.35 V_L cosα
+- 0.9 V_L cosα
+- 2.34 V_L cosα
+- 1.17 V_L cosα
+? Double pulsing is needed in a 3-phase full converter to
++ fire two SCRs together at start-up/discontinuous current
+- reduce ripple
+- improve pf
+- protect the gate
+
+## Questions
+Q: Explain the three-phase half-wave controlled rectifier with R and RL loads. Derive the output voltage expression. [7]
+A: Circuit (3 SCRs + neutral), conduction 120°, α from the crossing point, V_{o} = 0.827V_{mp}cosα (continuous), R-load expression for α > 30°.
+Q: Explain the three-phase full converter with highly inductive load. Draw waveforms for α = 30° and 60°. [7]
+A: As in the answer above.
+Q: Compare single-phase and three-phase converters. [4]
+A: Ripple frequency (2f vs 6f), filter size, pf, supply loading balance, power range.
+
+## Remember
+**"Three-phase full: 1.35 (V_L) cos α. Single-phase full: 0.9 (V_s) cos α."** (0.9 = 2√2/π; 1.35 = 3√2/π)
+
+=== LESSON pe-08 | EE502 | 3 | Inverters: series, parallel, VSI vs CSI, single-phase bridge inverter
+> Series and parallel inverters are classic RGPV questions; the VSI vs CSI comparison is a sure 4–7 marks.
+
+## Concept
+An **inverter** converts **DC to AC** of the desired voltage and frequency. Uses: UPS, AC motor drives (VFD), induction heating, solar PV, HVDC.
+
+**Series inverter** (load-commutated, Class A)
+- The load R is in **series with L and C** to form an **underdamped** circuit (R^{2} < 4L/C).
+- T_{1} fires: a half-sine current flows, charges C, and the SCR turns off naturally as the current falls to zero. T_{2} then fires and discharges C through the load in the opposite direction.
+- Output is near-sinusoidal, but the **output frequency must be less than the resonant frequency** (with a dead time to let the SCR turn off).
+- Poor at heavy loads and variable loads. Used in **induction heating, ultrasonic generators, fluorescent lighting**.
+
+**Parallel inverter** (Class C)
+- A **centre-tapped transformer**, two SCRs, a **commutating capacitor C** across the primary (i.e. in **parallel with the load** via the transformer), and a large **inductor L** in the DC supply line.
+- Firing T_{1} applies V_{s} to one half of the primary, and C charges to 2V_{s}. Firing T_{2} places this charged C across T_{1}, so T_{1} turns off (complementary commutation). The output is a square-ish wave.
+- L keeps the source current nearly constant (so it behaves like a current source) and limits the capacitor charging current.
+
+**VSI vs CSI**
+- **VSI (voltage source inverter)**: fed from a **stiff DC voltage** (a large capacitor across the DC link). **The output voltage waveform is fixed** (square/PWM) and the current depends on the load. Needs **freewheeling (feedback) diodes** across each switch to carry the reactive current back. Not short-circuit proof.
+- **CSI (current source inverter)**: fed from a **stiff DC current** (a large inductor in series). **The output current waveform is fixed** and the voltage depends on the load. **No feedback diodes**, but the switches must block reverse voltage (SCRs or GTOs with series diodes). **Inherently short-circuit protected**; regeneration is easy; but the response is slow. Used in large induction and synchronous motor drives.
+
+**Single-phase bridge inverter (VSI)**
+- **Half bridge**: two switches and a split DC supply (two capacitors). Output **±V_{dc}/2**.
+- **Full bridge**: four switches. S_{1}S_{2} on gives +V_{dc}; S_{3}S_{4} on gives −V_{dc}. The output is a **square wave of ±V_{dc}**. With an RL load, the feedback diodes conduct at the start of each half-cycle, returning stored energy to the source.
+
+**Fourier series of a square wave** (full bridge): v_{o} = Σ (4V_{dc}/nπ) sin nωt, for n = 1, 3, 5… The fundamental rms = 0.9 V_{dc}. There are no even harmonics, and the 3rd harmonic is 1/3 of the fundamental.
+
+## Formulas
+v_{o} = Σ_{n=1,3,5} (4V_{dc}/nπ) sin nωt :: full-bridge square-wave output
+V_{o1}(rms) = 4V_{dc}/(√2π) = 0.9V_{dc} :: fundamental rms (full bridge)
+V_{on}(rms) = 0.9V_{dc}/n :: nth harmonic rms
+V_{o}(rms) = V_{dc} (full bridge), V_{dc}/2 (half bridge) :: total rms of square wave
+ω_{r} = √(1/LC − R^{2}/4L^{2}) :: series-inverter ringing frequency; f_{o} < f_{r}
+THD = √(V_{o}^{2} − V_{o1}^{2})/V_{o1} = 48.3% :: THD of a square wave
+
+## Diagram: Single-phase full-bridge VSI and output
+<svg viewBox='0 0 320 160'>
+<line x1='20' y1='20' x2='200' y2='20'/><line x1='20' y1='140' x2='200' y2='140'/>
+<line x1='14' y1='70' x2='26' y2='70' class='b'/><line x1='17' y1='76' x2='23' y2='76'/><line x1='20' y1='20' x2='20' y2='70'/><line x1='20' y1='76' x2='20' y2='140'/><text x='26' y='84'>V_dc</text>
+<line x1='80' y1='20' x2='80' y2='140'/><line x1='170' y1='20' x2='170' y2='140'/>
+<rect x='70' y='34' width='20' height='22' class='a'/><text x='54' y='48'>S1</text>
+<rect x='160' y='34' width='20' height='22' class='a'/><text x='184' y='48'>S3</text>
+<rect x='70' y='104' width='20' height='22' class='a'/><text x='54' y='118'>S4</text>
+<rect x='160' y='104' width='20' height='22' class='a'/><text x='184' y='118'>S2</text>
+<rect x='105' y='74' width='40' height='14'/><text x='108' y='70'>load</text>
+<line x1='80' y1='81' x2='105' y2='81'/><line x1='145' y1='81' x2='170' y2='81'/>
+<text x='92' y='100'>v_o</text>
+<path d='M220 80 h22 v-40 h40 v80 h40' class='a'/><line x1='220' y1='80' x2='320' y2='80' class='thin'/>
+<text x='240' y='34'>+V_dc</text><text x='286' y='134'>−V_dc</text><text x='222' y='150'>S1S2 on | S3S4 on</text>
+</svg>
+tip: Each switch has an antiparallel (feedback) diode in a real VSI: draw it for full marks. S1, S2 conduct for one half-cycle; S3, S4 for the other.
+
+## Diagram: Square wave and its fundamental
+!graph w=320 h=140 x=0:4*pi ymin=-1.5 ymax=1.5 xl=ωt yl=v_o
+c sq(x) | a | square (±V_dc) | 0.2
+c 4/pi*sin(x) | d | fundamental 4V_dc/π | 0.9
+tip: The fundamental's peak (4/π = 1.27 V_dc) is larger than the square wave's height. Harmonics: 3rd, 5th, 7th… with amplitudes 1/n.
+
+## Diagram: Parallel inverter
+<svg viewBox='0 0 320 160'>
+<line x1='30' y1='20' x2='60' y2='20'/><path d='M60 20 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' /><text x='62' y='10'>L</text>
+<line x1='96' y1='20' x2='160' y2='20'/><line x1='160' y1='20' x2='160' y2='50'/>
+<path d='M110 50 h100' /><path d='M110 50 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 M164 50 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0 a6 6 0 0 0 12 0' class='thin'/>
+<text x='134' y='44'>centre tap</text>
+<line x1='110' y1='50' x2='110' y2='100'/><line x1='210' y1='50' x2='210' y2='100'/>
+<line x1='110' y1='70' x2='145' y2='70'/><line x1='175' y1='70' x2='210' y2='70'/><line x1='152' y1='60' x2='152' y2='80' class='a'/><line x1='160' y1='60' x2='160' y2='80' class='a'/><text x='150' y='94' class='lab'>C</text>
+<path d='M102 100 h16 l-8 12 z M102 112 h16 M110 112 v28'/><text x='84' y='110'>T1</text>
+<path d='M202 100 h16 l-8 12 z M202 112 h16 M210 112 v28'/><text x='224' y='110'>T2</text>
+<line x1='30' y1='140' x2='210' y2='140'/><line x1='30' y1='20' x2='30' y2='60'/><line x1='24' y1='60' x2='36' y2='60' class='b'/><line x1='27' y1='66' x2='33' y2='66'/><line x1='30' y1='66' x2='30' y2='140'/><text x='38' y='70'>V_s</text>
+<path d='M120 36 h80' class='thin'/><text x='230' y='30'>secondary → load</text>
+</svg>
+tip: L in the DC line, C across the primary ends (parallel with load), T1 and T2 to the two ends of the centre-tapped primary. Firing one SCR turns off the other via C (Class C).
+
+## Answer: Compare voltage source and current source inverters.
+- **Input**: VSI stiff voltage (large C); CSI stiff current (large series L).
+- **Output**: VSI voltage waveform independent of load; CSI current waveform independent of load.
+- **Feedback diodes**: VSI needs them; CSI doesn't.
+- **Switch**: VSI needs no reverse blocking (MOSFET/IGBT); CSI needs reverse-voltage-blocking switches.
+- **Short circuit**: dangerous in VSI (fast protection needed); CSI is inherently protected (current limited).
+- **Regeneration**: VSI needs an extra converter; CSI is easy (reverse the DC voltage).
+- **Applications**: VSI for UPS, VFDs, solar; CSI for large motor drives and induction heating.
+
+## Numerical
+Q: A single-phase full-bridge inverter has V_{dc} = 220 V. Find the rms output voltage, the fundamental rms, and the rms of the 3rd and 5th harmonics.
+S: V_{o} = **220 V** (square wave)
+S: V_{o1} = 0.9 × 220 = **198 V**
+S: V_{o3} = 198/3 = **66 V**; V_{o5} = 198/5 = **39.6 V**
+Q: A half-bridge inverter has V_{dc} = 48 V and feeds a 2.4 Ω resistive load. Find the output power.
+S: Output = ±24 V square wave, V_{o} = 24 V rms
+S: P = 24^{2}/2.4 = **240 W**
+
+## Quiz
+? A CSI does not need
++ feedback diodes
+- a DC link inductor
+- switches
+- a gate drive
+? In a series inverter, output frequency must be
++ less than the resonant frequency
+- greater than the resonant frequency
+- equal to supply frequency
+- zero
+? In a parallel inverter, the commutating capacitor is
++ in parallel with the load (across the primary)
+- in series with the load
+- in the DC line
+- across the inductor
+? Fundamental rms of a full-bridge square-wave output is
+- V_dc
++ 0.9 V_dc
+- 0.45 V_dc
+- 1.27 V_dc
+? A square-wave inverter output contains
+- only even harmonics
++ only odd harmonics
+- all harmonics
+- no harmonics
+
+## Questions
+Q: Explain the working of a basic series inverter with circuit and waveforms. What are its limitations? [7]
+A: RLC underdamped, alternate firing, current and capacitor-voltage waveforms, f < f_{r}, dead time, load sensitivity.
+Q: Explain the parallel inverter with circuit and waveforms. [7]
+A: As in the diagram + commutation sequence + role of L and C.
+Q: Distinguish between VSI and CSI. [7]
+A: Comparison above.
+Q: Explain a single-phase bridge inverter with RL load. Derive the Fourier series of the output. [7]
+A: Modes with feedback diodes; b_{n} = (4V_{dc}/nπ) for odd n; harmonic table.
+
+## Remember
+**"VSI: Voltage fixed, Very needs diodes. CSI: Current fixed, Can't be short-circuited."**
+
+=== LESSON pe-09 | EE502 | 3 | Three-phase bridge inverter (180° & 120°), McMurray and McMurray-Bedford inverters
+> The 180° mode stepped waveform is a must-draw. McMurray inverters come as 7-mark circuit questions.
+
+## Concept
+**Three-phase bridge inverter**: six switches S_{1}–S_{6} in three legs (a, b, c). Gating is sequenced every **60°** in the order S_{1}, S_{2}, S_{3}, S_{4}, S_{5}, S_{6}.
+
+**180° conduction mode**
+- Each switch conducts for **180°**. **Three switches conduct at any time** (e.g. S_{5}S_{6}S_{1}, then S_{6}S_{1}S_{2}…).
+- The load (star) sees two phases in parallel and one in series, so the **phase voltage is a 6-step wave**: ±V_{dc}/3 and ±2V_{dc}/3.
+- The **line voltage is a quasi-square wave** of ±V_{dc}, 120° wide.
+- Risk: a **shoot-through** of a leg (upper and lower switch on together) if the turn-off is delayed, so a small dead time is needed.
+
+**120° conduction mode**
+- Each switch conducts for **120°**. **Two switches conduct at any time**.
+- The phase voltage is a quasi-square wave (±V_{dc}/2, 120° wide). The line voltage is a 6-step wave.
+- Safer against shoot-through (60° gap between the switches of a leg), but a lower output voltage, and one terminal floats.
+
+**McMurray inverter (auxiliary-commutated, Class D-type)**
+- Each main SCR (T_{1}, T_{2}) has an **auxiliary SCR** (T_{a1}, T_{a2}) and a common **LC resonant commutating circuit**, plus feedback diodes.
+- To turn off T_{1}, fire T_{a1}. The LC circuit rings a current pulse through T_{1} in the reverse direction. When it exceeds the load current, T_{1} turns off and the excess flows through D_{1}, reverse-biasing T_{1} for t_{c}.
+- Commutation is independent of the load and works at all loads; widely used in early SCR inverters.
+
+**McMurray-Bedford inverter (complementary-commutated)**
+- Each leg has two SCRs, two **magnetically coupled inductors** (L_{1}, L_{2}) and two capacitors (C_{1}, C_{2}), plus feedback diodes.
+- **Firing the complementary SCR turns off the conducting one** (e.g. firing T_{2} turns off T_{1}). This happens through the capacitor voltage transferred via the coupled inductor. **No auxiliary SCRs** are needed.
+- Simpler, but commutation energy is trapped and must be dissipated (some use a feedback transformer).
+
+## Formulas
+V_{ph}(rms) = (√2/3)V_{dc} = 0.471V_{dc} :: 180° mode, phase voltage
+V_{L}(rms) = √(2/3)V_{dc} = 0.816V_{dc} :: 180° mode, line voltage
+V_{L1}(rms) = (√6/π)V_{dc} = 0.78V_{dc} :: 180° mode, fundamental line voltage
+V_{ph}(rms) = V_{dc}/√6 = 0.408V_{dc} :: 120° mode, phase voltage
+V_{L}(rms) = V_{dc}/√2 = 0.707V_{dc} :: 120° mode, line voltage
+
+## Diagram: 180° mode: phase voltage v_an (6-step) and line voltage v_ab
+!graph w=320 h=160 x=0:2*pi ymin=-1.15 ymax=1.15 xl=ωt yl=v
+let st=[1/3,2/3,1/3,-1/3,-2/3,-1/3]
+let lt=[1,1,0,-1,-1,0]
+c lt[int(mod(x,2*pi)//(pi/3))] | thin | v_ab (±V_dc) | 0.25
+c st[int(mod(x,2*pi)//(pi/3))] | a | v_an | 0.45
+h 2/3 | 2V/3
+h 1/3 | V/3
+tip: Phase voltage steps: V/3, 2V/3, V/3, −V/3, −2V/3, −V/3 (60° each). Line voltage: +V for 120°, 0 for 60°, −V for 120°, 0 for 60°. Write the switch combination under each 60° interval.
+
+## Diagram: McMurray inverter (one leg / half bridge)
+<svg viewBox='0 0 320 170'>
+<line x1='20' y1='20' x2='240' y2='20'/><line x1='20' y1='150' x2='240' y2='150'/><text x='4' y='24'>+</text><text x='4' y='154'>−</text>
+<path d='M80 20 v20 M72 40 h16 l-8 12 z M72 52 h16 M80 52 v28'/><text x='56' y='50'>T1</text>
+<path d='M80 80 v20 M72 100 h16 l-8 12 z M72 112 h16 M80 112 v38'/><text x='56' y='110'>T2</text>
+<path d='M110 52 v-12 M102 40 h16 M102 52 h16 l-8 -12 z' class='thin'/><line x1='80' y1='30' x2='110' y2='30' class='thin'/><line x1='110' y1='30' x2='110' y2='40' class='thin'/><line x1='110' y1='52' x2='110' y2='70' class='thin'/><line x1='110' y1='70' x2='80' y2='70' class='thin'/><text x='120' y='50'>D1</text>
+<path d='M170 20 v20 M162 40 h16 l-8 12 z M162 52 h16 M170 52 v28' class='a'/><text x='184' y='50' class='lab'>Ta1</text>
+<path d='M170 80 v20 M162 100 h16 l-8 12 z M162 112 h16 M170 112 v38' class='a'/><text x='184' y='110' class='lab'>Ta2</text>
+<path d='M170 80 h-14 a5 5 0 0 0 -10 0 a5 5 0 0 0 -10 0 h-6' class='a'/><text x='134' y='70' class='lab'>L</text>
+<line x1='128' y1='74' x2='128' y2='86' class='a'/><line x1='122' y1='74' x2='122' y2='86' class='a'/><text x='112' y='100' class='lab'>C</text>
+<line x1='80' y1='80' x2='122' y2='80'/>
+<line x1='80' y1='80' x2='40' y2='80'/><rect x='26' y='86' width='16' height='30'/><text x='4' y='104'>load</text>
+</svg>
+tip: Main SCRs T1, T2 with feedback diodes; auxiliary SCRs Ta1, Ta2 with series LC between leg midpoint and auxiliary midpoint. Firing Ta1 makes a resonant reverse pulse that turns off T1.
+
+## Answer: Explain the three-phase bridge inverter in 180° conduction mode.
+Circuit with six switches and a star load. Firing sequence 1-2-3-4-5-6, 60° apart; each switch conducts 180°, three at a time. Make a table of the six modes, e.g. mode I (0–60°): S_{5}, S_{6}, S_{1} on, so a and c connect to +, b to −. Then R_{a} ∥ R_{c} is in series with R_{b}: v_{an} = v_{cn} = V_{dc}/3, v_{bn} = −2V_{dc}/3. Repeat for each mode to get the six-step phase voltage and the 120° quasi-square line voltage. Give the rms values 0.471V_{dc} and 0.816V_{dc}. Note: harmonics of order 3n are absent in the line voltage, and the lowest harmonics are the 5th and 7th.
+
+## Numerical
+Q: A 3-phase bridge inverter in 180° mode is fed from 400 V DC with a star resistive load of 10 Ω/phase. Find the rms phase and line voltages and the load power.
+S: V_{ph} = 0.471 × 400 = **188.6 V**; V_{L} = 0.816 × 400 = **326.6 V**
+S: P = 3 × 188.6^{2}/10 = **10.67 kW**
+Q: Repeat for 120° mode.
+S: V_{ph} = 0.408 × 400 = **163.3 V**; V_{L} = 0.707 × 400 = **282.8 V**
+S: In 120° mode two phases are always in series across V_{dc}: I = 400/(2 × 10) = 20 A, so P = V_{dc}I = **8 kW**
+
+## Quiz
+? In 180° mode, the number of switches conducting at a time is
+- 2
++ 3
+- 4
+- 6
+? The phase voltage in 180° mode has levels
++ ±V/3 and ±2V/3
+- ±V/2 only
+- ±V only
+- 0 and V
+? Main advantage of 120° mode over 180° mode
++ less risk of shoot-through (60° gap between switches of a leg)
+- higher output voltage
+- no harmonics
+- three switches conduct
+? The McMurray-Bedford inverter is
+- auxiliary commutated
++ complementary commutated
+- load commutated
+- line commutated
+? In a McMurray inverter, the main SCR is turned off by firing
+- the complementary main SCR
++ its auxiliary SCR
+- the feedback diode
+- nothing; it is natural
+
+## Questions
+Q: Explain the three-phase bridge inverter with 180° conduction mode. Draw the phase and line voltage waveforms for a star-connected resistive load. [7]
+A: As in the answer above.
+Q: Compare 180° and 120° conduction modes. [4]
+A: Switches on at a time, voltage levels, rms values, shoot-through, utilisation.
+Q: Explain the McMurray (auxiliary-commutated) inverter with circuit and waveforms. [7]
+A: Circuit; commutation intervals; reverse pulse; t_{c}; feedback diodes.
+Q: Explain the McMurray-Bedford inverter. [7]
+A: Coupled inductors, complementary commutation, energy trapping.
+
+## Remember
+**"180° → 3 on, 6 steps. 120° → 2 on, quasi-square."**
+
+=== LESSON pe-10 | EE502 | 3 | Inverter voltage control (PWM) and harmonic reduction
+> "Explain PWM techniques" and "methods of harmonic reduction" are standard 7-markers. Draw the SPWM waveform neatly.
+
+## Concept
+**Why control the inverter output voltage?** To make up for DC input variations and load regulation, and to keep **V/f constant** in motor drives.
+
+**Methods**
+1. **External control of the AC output**: an AC voltage controller or a transformer at the output. Adds harmonics and cost.
+2. **External control of the DC input**: a controlled rectifier or chopper ahead of the inverter (variable DC link). Slow; the pf falls at low voltage.
+3. **Internal control: Pulse Width Modulation (PWM)**: vary the switch timing inside the inverter. Most popular.
+
+**PWM techniques**
+- **Single-pulse modulation (SPM)**: one pulse per half-cycle, of width 2d centred at 90°. A rectangular reference compared with a triangular carrier. V_{o} = V_{dc}√(2d/π). Choosing **2d = 120°** eliminates the 3rd harmonic. High harmonic content at low output.
+- **Multiple-pulse (uniform) modulation (MPM)**: several equal pulses per half-cycle (the carrier frequency is a multiple of the output frequency). Lower harmonics than SPM, but higher switching loss.
+- **Sinusoidal PWM (SPWM)**: a **sine reference** (output frequency f) is compared with a **triangular carrier** (f_{c}). The switch is ON when the sine > triangle. Pulse widths vary sinusoidally. Low-order harmonics are almost removed; harmonics appear around the carrier frequency and its multiples (easy to filter).
+- **Modulation index** m = A_{r}/A_{c}. For m ≤ 1 (linear region): **V_{o1(peak)} = m V_{dc}** (full bridge, bipolar). m > 1 is **over-modulation** (more low-order harmonics).
+- **Frequency modulation ratio** m_{f} = f_{c}/f (should be an odd integer, multiple of 3 for 3-phase).
+- **Other PWM types**: modified/trapezoidal PWM, space-vector PWM (better DC utilisation, 15% more), selective harmonic elimination.
+
+**Harmonic reduction techniques**
+1. **PWM** (above): pushes harmonics to high frequency.
+2. **Transformer connections / multi-pulse**: combining outputs of several inverters through phase-shifted transformers cancels harmonics (e.g. 12-pulse removes 5th and 7th).
+3. **Stepped-wave (multilevel) inverters**: synthesise a staircase close to a sine.
+4. **Selective harmonic elimination**: choose switching angles (notches) so that particular harmonics are zero.
+5. **Filters**: LC low-pass (series L, shunt C) or tuned filters. Easier when harmonics are of high order.
+
+## Formulas
+V_{o} = V_{dc}√(2d/π) :: single-pulse modulation, rms output (pulse width 2d)
+b_{n} = (4V_{dc}/nπ) sin(nd) :: nth harmonic amplitude, SPM (pulse centred at π/2, n odd)
+2d = 2π/n :: pulse width eliminating nth harmonic (e.g. 120° for n = 3)
+m = A_{r}/A_{c} :: amplitude modulation index
+V_{o1,peak} = m V_{dc} :: SPWM, full bridge, m ≤ 1
+m_{f} = f_{c}/f_{r} :: frequency modulation ratio
+V_{o} = V_{dc}√(pδ/π) :: multiple-pulse, p pulses each of width δ per half-cycle
+
+## Diagram: Sinusoidal PWM: reference vs carrier
+!graph w=320 h=150 x=0:2*pi ymin=-1.15 ymax=1.15 xl=ωt yl=v
+c 0.8*sin(x) | a | reference (m = 0.8) | 0.35
+c tri(9*x) | thin
+tip: Triangular carrier (thin) at 9 times the output frequency; sine reference. Switch on when sine > carrier.
+
+## Diagram: Resulting SPWM output (bipolar)
+!graph w=320 h=120 x=0:2*pi ymin=-1.25 ymax=1.25 xl=ωt yl=v_o
+c sign(0.8*sin(x)-tri(9*x)) | a
+c 0.8*sin(x) | d | fundamental | 0.25
+tip: Pulse widths are widest near the sine peak and narrowest near zero. The fundamental of this pulse train is the dashed sine (peak = m·V_dc).
+
+## Diagram: Single-pulse modulation (2d = 120°)
+!graph w=320 h=120 x=0:2*pi ymin=-1.25 ymax=1.25 xl=ωt yl=v_o
+c (abs(mod(x,pi)-pi/2)<pi/3)*sign(sin(x)) | a
+v pi/6 | 30°
+v 5*pi/6 | 150°
+tip: One pulse per half-cycle, symmetric about 90°. Width 2d = 120° gives zero 3rd harmonic.
+
+## Answer: Explain the sinusoidal pulse width modulation technique for single-phase inverters.
+Generate a sinusoidal reference v_{r} (amplitude A_{r}, output frequency f) and a triangular carrier v_{c} (A_{c}, f_{c} ≫ f). A comparator gives the gate signals: when v_{r} > v_{c}, S_{1}S_{2} turn on (+V_{dc}); otherwise S_{3}S_{4} turn on (−V_{dc}). (The unipolar variant uses two references, giving 0 and ±V_{dc}.) The pulse widths are proportional to the sine at each instant. Output voltage control: by **m = A_{r}/A_{c}**. Frequency control: by the reference frequency. **Advantages**: low-order harmonics greatly reduced, harmonics clustered at m_{f} and its multiples (easily filtered), and voltage and frequency controlled together. **Disadvantages**: higher switching losses, and the fundamental is limited to mV_{dc} (needs over-modulation for more). Draw both diagrams.
+
+## Numerical
+Q: A single-phase full-bridge inverter uses single-pulse modulation with V_{dc} = 200 V. Find the pulse width to eliminate the 3rd harmonic, and the rms output voltage.
+S: 2d = 2π/3 = **120°**, so d = 60°
+S: V_{o} = 200 × √(120/180) = 200 × 0.816 = **163.3 V**
+S: Fundamental peak b_{1} = (4 × 200/π) sin60° = **220.5 V** (rms 155.9 V)
+Q: An SPWM full-bridge inverter has V_{dc} = 400 V, m = 0.8, f = 50 Hz, f_{c} = 1 kHz. Find the fundamental output and m_{f}.
+S: V_{o1,peak} = 0.8 × 400 = 320 V, rms = **226.3 V**
+S: m_{f} = 1000/50 = **20**, so the dominant harmonics are near 20f = 1 kHz
+
+## Quiz
+? In SPWM, output voltage is controlled by varying
++ the amplitude modulation index
+- the DC link capacitor
+- the dead time only
+- the load
+? To eliminate the 3rd harmonic with single-pulse modulation, pulse width should be
+- 60°
++ 120°
+- 90°
+- 180°
+? Harmonics in SPWM output are concentrated around
+- the 3rd harmonic
++ the carrier frequency and its multiples
+- DC
+- the 5th and 7th only
+? Which method of voltage control has the best harmonic performance?
+- external AC control
+- variable DC link
++ sinusoidal PWM
+- single-pulse modulation
+? m > 1 in SPWM is called
++ over-modulation
+- under-modulation
+- linear region
+- dead band
+
+## Questions
+Q: Discuss the various methods of voltage control of single-phase inverters. [7]
+A: External AC, external DC, internal PWM (SPM, MPM, SPWM) with waveforms.
+Q: Explain single-pulse and multiple-pulse modulation. Derive the expression for rms output voltage. [7]
+A: Waveforms; V_{o} = V_{dc}√(2d/π); Fourier b_{n}; harmonic elimination condition.
+Q: What are the methods of harmonic reduction in inverters? [7]
+A: PWM, transformer connections, stepped wave, selective elimination, filters: explain each in 3–4 lines.
+
+## Remember
+**"Sine sets the Shape and Size; Triangle sets the Speed of switching."**

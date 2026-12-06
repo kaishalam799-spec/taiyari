@@ -1,0 +1,434 @@
+=== LESSON pe-01 | EE502 | 1 | Power semiconductor devices: symbols, characteristics and uses
+> A comparison table of devices plus their symbols is an easy 7 marks. Learn the symbols by drawing them.
+
+## Concept
+**Power electronics** = control and conversion of electric power using semiconductor switches. **Advantages**: high efficiency (switches have very low loss), small size and weight, fast response, no moving parts, low maintenance, precise control. **Disadvantages**: they generate **harmonics** (poor pf, interference), have low overload capacity, and need protection and cooling. **Applications**: drives, UPS, SMPS, HVDC, induction heating, battery chargers, EVs, solar inverters.
+
+**The devices** (think of each as "who turns it on, who turns it off"):
+- **Power diode**: uncontrolled, conducts when forward biased. Large junction area, lightly doped n^{−} drift layer for high reverse voltage.
+- **Fast-recovery diode**: reverse recovery time t_{rr} < 5 µs (by gold/platinum doping). Used in choppers and inverters as freewheeling diodes.
+- **Schottky diode**: metal–semiconductor junction, **no minority carriers**, so practically **no reverse recovery**. Low forward drop (0.3–0.5 V). But low reverse voltage (< 100–200 V) and higher leakage. Used in low-voltage, high-frequency SMPS.
+- **Power BJT**: **current-controlled** (base current). Low on-state drop, but needs continuous base drive, has second breakdown, and is slower.
+- **Power MOSFET**: **voltage-controlled** (gate), very fast (switching above 100 kHz), negligible gate power, **positive temperature coefficient** (easy paralleling), but higher conduction loss at high voltages. Has an intrinsic body diode.
+- **IGBT**: MOSFET input + BJT output: **voltage-controlled** with a **low on-state drop**. Medium-high power (up to a few kV, kA), up to ~20–50 kHz. The workhorse of inverters and drives.
+- **SCR (thyristor)**: four-layer PNPN. Turned **ON by a gate pulse**, but **can't be turned off by the gate**. Needs commutation. Highest ratings (kV, kA).
+- **GTO**: a thyristor that can be **turned OFF by a negative gate current** (turn-off gain 3–5). Used in high-power inverters/traction.
+- **TRIAC**: two antiparallel SCRs with one gate. **Bidirectional**, AC control (fan regulators, light dimmers). Four triggering modes; the most sensitive are I+ and III−.
+- **DIAC**: bidirectional diode with no gate. Conducts when the voltage in either direction exceeds the **breakover voltage** (about 30 V). Used to **trigger TRIACs**.
+- **LASCR**: light-activated SCR; triggered by light through a fibre. Gives **electrical isolation**; used in HVDC valves.
+- **MCT**: MOS-controlled thyristor. Thyristor power section, with MOSFETs to turn it on and off: voltage-controlled turn-on and turn-off, low drop.
+
+## Key points
+- **Uncontrolled**: diode. **Semi-controlled** (on only): SCR, TRIAC, LASCR. **Fully controlled**: BJT, MOSFET, IGBT, GTO, MCT.
+- **Current-driven**: BJT, SCR, GTO. **Voltage-driven**: MOSFET, IGBT, MCT.
+- **Bidirectional**: TRIAC, DIAC.
+- **Speed ranking** (fastest first): MOSFET > IGBT > BJT > GTO > SCR.
+- **Power ranking** (highest first): SCR > GTO > IGBT > BJT > MOSFET.
+
+## Diagram: Symbols of power devices
+<svg viewBox='0 0 330 204'>
+<path d='M20 40 h14 M34 30 v20 l16 -10 z M50 30 v20 M50 40 h14'/><text x='20' y='66'>Diode</text>
+<path d='M90 40 h14 M104 30 v20 l16 -10 z M120 30 v20 M120 40 h14 M120 50 l10 10' class='a'/><text x='92' y='70'>SCR (gate)</text>
+<path d='M170 30 h14 M184 22 v16 l16 -8 z M200 22 v16 M184 42 v16 M200 42 v16 l-16 -8 z M184 30 v20 M200 30 v20 M200 50 h14 M200 56 l10 10'/><text x='170' y='76'>TRIAC</text>
+<path d='M250 30 h14 M264 22 v16 l16 -8 z M280 22 v16 M264 42 v16 M280 42 v16 l-16 -8 z M264 30 v20 M280 30 v20 M280 50 h14'/><text x='250' y='76'>DIAC</text>
+<path d='M30 110 v40 M30 130 h-14 M30 120 l20 -12 v-8 M30 140 l20 12 v8 M44 148 l6 4 l-7 1'/><text x='18' y='176'>BJT (npn)</text>
+<path d='M100 115 v30 M106 112 v10 M106 125 v10 M106 138 v10 M106 117 h18 v-12 M106 143 h18 v12 M106 130 h18 v13 M100 130 h-12 M112 130 l6 -3 v6 z'/><text x='86' y='176'>MOSFET (n)</text>
+<path d='M170 115 v30 M176 115 v30 M176 120 l18 -10 v-6 M176 140 l18 10 v6 M188 146 l6 4 l-7 1 M170 130 h-12' class='a'/><text x='160' y='176'>IGBT</text>
+<path d='M240 140 h14 M254 130 v20 l16 -10 z M270 130 v20 M270 140 h14 M270 150 l8 8 M270 156 l8 8' /><text x='232' y='176'>GTO (gate both ways)</text>
+<text x='120' y='196'>LASCR = SCR symbol + light arrows on gate</text>
+</svg>
+tip: Practise: Diode, SCR, TRIAC, DIAC, BJT, MOSFET, IGBT, GTO. Mark A/K, G, C/E, D/S on each in the exam.
+
+## Diagram: IGBT output characteristics (I_C vs V_CE for different V_GE)
+!graph w=320 h=160 x=0:1 ymin=0 ymax=1.1 xl=V_CE yl=I_C
+c 0.9*tanh(12*x) | a | V_GE3 | 0.95
+c 0.6*tanh(12*x) | thin | V_GE2 | 0.95
+c 0.3*tanh(12*x) | thin | V_GE1 | 0.95
+tip: Like a BJT's output curves, but the parameter is the gate voltage V_GE (V_GE3 > V_GE2 > V_GE1). The transfer characteristic (I_C vs V_GE) starts at the threshold voltage V_GE(th).
+
+## Answer: Compare power MOSFET, BJT and IGBT
+- **Control**: MOSFET voltage, BJT current, IGBT voltage.
+- **Gate/base drive**: MOSFET and IGBT need only a simple, low-power drive; BJT needs a large, continuous base current.
+- **Switching speed**: MOSFET highest (> 100 kHz); IGBT medium (20–50 kHz); BJT lowest (~10 kHz).
+- **On-state drop/loss**: MOSFET high at high voltage (R_{DS(on)}); BJT and IGBT low.
+- **Temperature coefficient**: MOSFET positive (easy paralleling); BJT negative; IGBT positive at high current.
+- **Second breakdown**: BJT yes; MOSFET and IGBT no.
+- **Ratings**: MOSFET low–medium voltage; BJT medium; IGBT high (up to 6.5 kV).
+- **Applications**: MOSFET in SMPS and low-voltage high-frequency circuits; BJT now mostly obsolete in power; IGBT in drives, UPS, EV inverters and induction heating.
+
+## Quiz
+? Which device is voltage controlled and has a low on-state drop?
+- BJT
+- SCR
++ IGBT
+- DIAC
+? A Schottky diode has negligible reverse-recovery time because
++ it has no minority-carrier storage (metal–semiconductor junction)
+- it is made of germanium
+- it is heavily doped
+- it has a gate
+? A DIAC is mainly used to
+- rectify AC
++ trigger a TRIAC
+- turn off an SCR
+- amplify current
+? Which device can be turned off by a negative gate current?
+- SCR
++ GTO
+- TRIAC
+- LASCR
+? LASCRs are preferred in HVDC valves because they
++ give electrical isolation between gate circuit and power circuit
+- are cheaper
+- need no cooling
+- conduct both ways
+
+## Questions
+Q: State the advantages, disadvantages and applications of power electronic converters. [4]
+A: As in the concept section.
+Q: Draw the symbols and V-I characteristics of power diode, TRIAC, DIAC and GTO, and give their applications. [7]
+A: Symbol + characteristic for each; TRIAC/DIAC symmetrical curves in quadrants I and III.
+Q: Compare power MOSFET, BJT and IGBT. [7]
+A: Comparison table above.
+Q: Write short notes on MCT and LASCR. [4]
+A: MCT: thyristor with MOS turn-on/turn-off FETs, voltage controlled, low loss. LASCR: light triggered, isolation, HVDC.
+
+## Remember
+**"MOSFET = Most Speed, SCR = Supreme power, IGBT = In between, best of both"**.
+
+=== LESSON pe-02 | EE502 | 1 | SCR: construction, two-transistor analogy, V-I and gate characteristics, turn-on methods
+> The SCR V-I characteristic and the two-transistor analogy derivation are asked every single year.
+
+## Concept
+**Construction**: four layers **P-N-P-N** with three junctions J_{1}, J_{2}, J_{3} and three terminals: **Anode** (outer P), **Cathode** (outer N), **Gate** (inner P). The gate is near the cathode.
+
+**Three modes (static V-I characteristic)**
+1. **Reverse blocking**: anode negative. J_{1} and J_{3} reverse biased, so only a small leakage current flows. Breaks down at the reverse breakdown voltage V_{BR}.
+2. **Forward blocking**: anode positive, gate open. J_{2} reverse biased, so only a small forward leakage flows. If V_{AK} reaches the **forward breakover voltage V_{BO}**, J_{2} breaks down by avalanche and the SCR switches on.
+3. **Forward conduction (ON)**: the voltage drop falls to 1–2 V and the current is limited by the load. It stays on even when the gate is removed, as long as the current is above the **holding current I_{H}**.
+
+**Gate current lowers the breakover voltage**: the larger I_{g}, the earlier the SCR turns on. That's normal **gate triggering**.
+
+- **Latching current I_{L}**: the minimum anode current that must flow **just after turn-on** (while the gate pulse is still present) for the SCR to stay on when the gate pulse is removed.
+- **Holding current I_{H}**: the minimum anode current to **keep** the SCR on; below it the SCR turns off. **I_{L} > I_{H}** (typically 2–3 times).
+
+**Two-transistor analogy**: split the PNPN into a PNP (Q_{1}: P_{1}N_{1}P_{2}) and an NPN (Q_{2}: N_{1}P_{2}N_{2}) transistor. The collector of each feeds the base of the other, which is **regenerative feedback**. With I_{C} = αI_{E} + I_{CBO}:
+**I_{A} = (α_{2}I_{g} + I_{CBO1} + I_{CBO2}) / [1 − (α_{1} + α_{2})]**
+When **α_{1} + α_{2} → 1**, the denominator goes to zero and I_{A} rises steeply (limited only by the load): the SCR turns on. α rises with current, so a small gate current starts this regenerative action.
+
+**Turn-on methods**: (1) forward voltage triggering (V > V_{BO}, not used deliberately, can damage), (2) **gate triggering** (normal), (3) **dv/dt triggering**: the junction capacitance charging current i = C_{j} dv/dt acts like a gate current, so it is unwanted and prevented by snubbers, (4) **thermal triggering**: temperature raises leakage and α (unwanted), (5) **light triggering** (LASCR).
+
+**Gate characteristic**: a plot of V_{g} vs I_{g} bounded by the **minimum and maximum** gate V-I curves (spread between devices), the **maximum gate voltage, current and average power** P_{gav} (a hyperbola V_{g}I_{g} = constant), and the **minimum gate voltage/current to trigger** (V_{gt}, I_{gt}). The **non-triggering voltage** V_{gnt} is the level below which noise won't trigger it. The gate-source load line must cut within the safe area.
+
+## Formulas
+I_{A} = (α_{2}I_{g} + I_{CBO1} + I_{CBO2}) / (1 − α_{1} − α_{2}) :: two-transistor analogy
+V_{g} = E_{s} − I_{g}R_{s} :: gate source load line
+P_{gav} = V_{g}I_{g} × duty :: average gate power with pulse firing (duty = T_{on}/T)
+f_{max} = 1/T, with T_{on} ≥ turn-on time :: pulse gating limit
+i_{c} = C_{j} dv/dt :: capacitive current causing dv/dt turn-on
+
+## Diagram: SCR static V-I characteristic
+<svg viewBox='0 0 330 220'>
+<line x1='20' y1='140' x2='320' y2='140'/><line x1='170' y1='212' x2='170' y2='8'/>
+<text x='290' y='156'>V_AK</text><text x='176' y='14'>I_A</text>
+<path d='M170 140 Q230 138 282 128' class='a'/><path d='M282 128 L184 74' class='d'/>
+<path d='M170 140 Q205 139 236 132' class='thin'/><path d='M236 132 L184 74' class='d'/>
+<path d='M184 74 L190 12' class='b'/>
+<path d='M170 140 L50 143 Q40 145 37 160 L33 206' class='a'/>
+<text x='270' y='120'>V_BO</text><text x='206' y='154'>I_g &gt; 0 lowers V_BO</text>
+<line x1='164' y1='98' x2='200' y2='98' class='d'/><text x='204' y='101'>I_H holding</text>
+<line x1='164' y1='86' x2='200' y2='86' class='d'/><text x='204' y='87'>I_L latching</text>
+<text x='196' y='30'>forward conduction</text><text x='206' y='170'>forward blocking</text>
+<text x='54' y='132'>reverse blocking</text><text x='4' y='204'>V_BR</text><text x='40' y='190'>reverse breakdown</text>
+</svg>
+tip: Label five things: reverse blocking, reverse breakdown, forward blocking, V_BO (with the negative-resistance jump), forward conduction. Mark I_L above I_H, and show that a larger gate current lowers the breakover voltage.
+
+## Diagram: Two-transistor analogy
+<svg viewBox='0 0 320 200'>
+<rect x='20' y='30' width='40' height='140'/><line x1='20' y1='65' x2='60' y2='65'/><line x1='20' y1='100' x2='60' y2='100'/><line x1='20' y1='135' x2='60' y2='135'/>
+<text x='35' y='52'>P</text><text x='35' y='87'>N</text><text x='35' y='122'>P</text><text x='35' y='157'>N</text>
+<text x='64' y='68'>J1</text><text x='64' y='103'>J2</text><text x='64' y='138'>J3</text>
+<line x1='40' y1='30' x2='40' y2='14'/><text x='46' y='18'>A</text><line x1='40' y1='170' x2='40' y2='186'/><text x='46' y='190'>K</text><line x1='60' y1='120' x2='84' y2='120'/><text x='76' y='114'>G</text>
+<line x1='190' y1='20' x2='190' y2='50'/><text x='196' y='22'>A</text>
+<line x1='190' y1='50' x2='170' y2='62' class='a'/><line x1='170' y1='55' x2='170' y2='85' class='a'/><line x1='170' y1='78' x2='190' y2='90' class='a'/><text x='196' y='70' class='lab'>Q1 (PNP)</text>
+<line x1='170' y1='70' x2='150' y2='70'/><line x1='150' y1='70' x2='150' y2='130'/>
+<line x1='190' y1='90' x2='190' y2='115'/><line x1='190' y1='115' x2='170' y2='115'/>
+<line x1='150' y1='130' x2='170' y2='130'/><line x1='170' y1='120' x2='170' y2='150'/><line x1='170' y1='124' x2='150' y2='112' class='thin'/>
+<line x1='170' y1='140' x2='190' y2='152'/><line x1='190' y1='152' x2='190' y2='186'/><text x='196' y='186'>K</text><text x='196' y='140'>Q2 (NPN)</text>
+<line x1='170' y1='135' x2='120' y2='135'/><text x='110' y='150'>G</text>
+<text x='220' y='96'>I_C1 = I_B2</text><text x='220' y='110'>I_C2 = I_B1</text><text x='220' y='124'>(regenerative)</text>
+</svg>
+tip: Left: four layers with J1–J3. Right: Q1 (P1N1P2) and Q2 (N1P2N2), collector of each feeding the base of the other. Then write the derivation.
+
+## Diagram: Gate characteristic
+!graph w=320 h=170 x=0.02:1 ymin=0 ymax=1.2 xl=I_g yl=V_g
+c 0.18/x | a | P_gav (hyperbola) | 0.25
+c 1.1*tanh(6*x) | b | max V-I curve | 0.7
+c 0.5*tanh(3*x) | thin | min V-I curve | 0.95
+c 1.0-1.1*x | d | load line | 0.85
+h 0.12 | V_gnt
+v 0.08 | I_gt
+tip: The safe triggering region lies between the min and max curves, above V_gt and I_gt and below the P_gav hyperbola. The load line V_g = E_s − I_{g}R_{s} must cross inside it.
+
+## Answer: Explain the two-transistor model of an SCR and derive the anode current.
+Draw both diagrams. For Q_{1}: I_{C1} = α_{1}I_{A} + I_{CBO1}. For Q_{2}: I_{C2} = α_{2}I_{K} + I_{CBO2}. KCL: I_{A} = I_{C1} + I_{C2} (anode current = base of Q_{1} + collector of Q_{1}), and I_{K} = I_{A} + I_{g}. Substituting: I_{A} = α_{1}I_{A} + I_{CBO1} + α_{2}(I_{A} + I_{g}) + I_{CBO2}, which gives **I_{A} = (α_{2}I_{g} + I_{CBO1} + I_{CBO2})/(1 − (α_{1} + α_{2}))**. Conclusion: when α_{1} + α_{2} → 1, I_{A} → ∞ (limited by the external circuit) and the SCR latches. The gate current raises α_{2}, which starts the regenerative action.
+
+## Numerical
+Q: An SCR has α_{1} = 0.45, α_{2} = 0.50, I_{CBO1} = I_{CBO2} = 0.1 mA and gate current 2 mA. Find the anode current.
+S: Denominator: 1 − (0.45 + 0.5) = 0.05
+S: Numerator: 0.5 × 2 + 0.1 + 0.1 = 1.2 mA
+S: I_{A} = 1.2/0.05 = **24 mA**. As α_{1} + α_{2} approaches 1, it rises sharply.
+Q: The gate circuit has E_{s} = 10 V and the gate characteristic is V_{g} = 1 + 10I_{g}. P_{gav} = 0.5 W. Find R_{s} for operation at the maximum gate power (DC triggering).
+S: V_{g}I_{g} = 0.5, so (1 + 10I_{g})I_{g} = 0.5, giving 10I_{g}^{2} + I_{g} − 0.5 = 0 and I_{g} = 0.179 A
+S: V_{g} = 1 + 1.79 = 2.79 V
+S: R_{s} = (10 − 2.79)/0.179 = **40.3 Ω**
+
+## Quiz
+? The latching current of an SCR is
++ greater than the holding current
+- less than the holding current
+- equal to the holding current
+- zero
+? In the forward blocking state, which junction is reverse biased?
+- J1
++ J2
+- J3
+- all
+? dv/dt triggering is caused by
++ junction capacitance charging current
+- gate current
+- heating
+- light
+? The SCR turns on when (two-transistor model)
+- α1 + α2 → 0
++ α1 + α2 → 1
+- α1 = α2
+- I_g = 0
+? Once an SCR is on, removing the gate signal
++ does not turn it off
+- turns it off
+- reverses it
+- damages it
+
+## Questions
+Q: Draw and explain the static V-I characteristic of an SCR. Define latching and holding current. [7]
+A: Diagram + three modes + V_{BO} + I_{L}, I_{H} definitions (I_{L} > I_{H}).
+Q: Explain the two-transistor analogy of an SCR and derive the expression for anode current. [7]
+A: As in the answer above.
+Q: What are the various methods of turning on an SCR? Explain gate triggering. [7]
+A: Five methods; gate characteristic with load line; pulse vs DC vs AC gating.
+
+## Remember
+**"Latch to Lift, Hold to Hang on"**: I_{L} is needed to get on; I_{H} to stay on; I_{L} > I_{H}.
+
+=== LESSON pe-03 | EE502 | 1 | Turn-off and commutation techniques: Class A to F
+> "Explain any two classes of commutation" comes up repeatedly. Learn one circuit and one line per class.
+
+## Concept
+**Turning off an SCR** means bringing the anode current **below the holding current** and then applying a **reverse voltage for at least the turn-off time t_{q}**, so the junctions recover their blocking ability. The circuit must give a reverse-bias time **t_{c} > t_{q}** (circuit turn-off time > device turn-off time).
+
+**Natural (line) commutation**: in AC circuits the current naturally goes through zero, and the reverse half-cycle turns the SCR off. **Forced commutation**: in DC circuits an extra circuit (L, C, auxiliary SCR) forces the current to zero.
+
+**The six classes**
+- **Class A (self commutation by resonating the load)**: L and C in series with the load form an **underdamped** circuit. The current oscillates and naturally falls to zero, which turns the SCR off. Used in **series inverters**. Condition: R^{2} < 4L/C.
+- **Class B (self commutation by an LC circuit / resonant pulse)**: an LC circuit is connected across the SCR. The capacitor charges before the gate pulse. When the SCR fires, the LC resonance drives a reverse current that turns the SCR off. Used in choppers (Morgan, Jones-type).
+- **Class C (complementary commutation)**: two SCRs (main and complementary) with a capacitor between them. **Firing one turns off the other**. Used in parallel inverters and McMurray-Bedford inverters.
+- **Class D (impulse / auxiliary commutation)**: a charged capacitor is switched across the main SCR by an **auxiliary SCR**, applying a reverse voltage. Used in **choppers** and the McMurray inverter.
+- **Class E (external pulse commutation)**: the reverse voltage comes from an **external pulse source** (pulse transformer).
+- **Class F (line / natural commutation)**: the AC supply reverses and turns the SCR off. Used in **controlled rectifiers, AC voltage controllers and cycloconverters**.
+
+## Formulas
+t_{c} > t_{q} :: circuit turn-off time must exceed device turn-off time
+ω_{r} = √(1/LC − R^{2}/4L^{2}) :: ringing frequency (Class A)
+t_{c} = C V_{s}/I_{0} :: Class D, capacitor discharge at constant load current I_{0}
+t_{c} = R C ln 2 :: Class C with resistive load R (capacitor voltage goes from −V_{s} to 0)
+C ≥ t_{q}/(R ln 2) :: design of commutating capacitor for Class C
+
+## Diagram: Class C (complementary) commutation circuit
+<svg viewBox='0 0 320 170'>
+<line x1='20' y1='20' x2='300' y2='20'/><line x1='20' y1='150' x2='300' y2='150'/><text x='4' y='24'>+</text><text x='4' y='154'>−</text><text x='4' y='90'>V_s</text>
+<rect x='70' y='20' width='20' height='40'/><text x='96' y='44'>R1</text>
+<rect x='220' y='20' width='20' height='40'/><text x='246' y='44'>R2 (load)</text>
+<line x1='80' y1='60' x2='80' y2='90'/><line x1='230' y1='60' x2='230' y2='90'/>
+<line x1='80' y1='90' x2='230' y2='90' class='thin'/>
+<line x1='140' y1='80' x2='140' y2='100' class='a'/><line x1='150' y1='80' x2='150' y2='100' class='a'/><text x='136' y='76' class='lab'>C</text>
+<line x1='80' y1='90' x2='80' y2='110'/><path d='M70 110 h20 l-10 14 z M70 124 h20 M80 124 v26 M84 124 l8 8'/><text x='54' y='122'>T1</text>
+<line x1='230' y1='90' x2='230' y2='110'/><path d='M220 110 h20 l-10 14 z M220 124 h20 M230 124 v26 M234 124 l8 8' class='a'/><text x='246' y='122'>T2</text>
+</svg>
+tip: Firing T2 puts the charged capacitor (right plate negative earlier) across T1, reverse-biasing it so it turns off, and vice versa. Each SCR is turned off by firing the other.
+
+## Diagram: Class D (impulse) commutation circuit
+<svg viewBox='0 0 320 170'>
+<line x1='20' y1='20' x2='300' y2='20'/><line x1='20' y1='150' x2='300' y2='150'/><text x='4' y='24'>+</text><text x='4' y='154'>−</text>
+<path d='M60 20 v20 M50 40 h20 l-10 14 z M50 54 h20 M60 54 v26 M64 54 l8 8'/><text x='76' y='50'>T1 main</text>
+<path d='M160 20 v20 M150 40 h20 l-10 14 z M150 54 h20 M160 54 v26 M164 54 l8 8' class='a'/><text x='176' y='50' class='lab'>TA aux</text>
+<line x1='60' y1='80' x2='160' y2='80'/>
+<line x1='100' y1='70' x2='100' y2='90' class='a'/><line x1='110' y1='70' x2='110' y2='90' class='a'/><text x='98' y='66' class='lab'>C</text>
+<line x1='60' y1='80' x2='60' y2='100'/><rect x='50' y='100' width='20' height='30'/><text x='76' y='120'>load</text><line x1='60' y1='130' x2='60' y2='150'/>
+<path d='M240 20 v34 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v10 M232 84 h16 l-8 -12 z' /><text x='250' y='60'>L, D</text><line x1='240' y1='84' x2='240' y2='150'/>
+</svg>
+tip: TA puts the charged capacitor across T1 (reverse polarity), turning T1 off. L and D then reverse the capacitor's charge, ready for the next cycle.
+
+## Answer: Explain Class A and Class B commutation with circuits and waveforms.
+**Class A**: the SCR feeds an R-L-C series circuit (C in series or across the load). The circuit is underdamped (R^{2} < 4L/C), so after firing the current rises and falls sinusoidally. When the current tries to reverse, it falls below I_{H}, and the capacitor voltage (> V_{s}) reverse-biases the SCR for t_{c}, which turns it off. Waveforms: i (half-sine), v_{c} (rises to ~2V_{s}), v_{T} (negative after turn-off). Used in series inverters.
+**Class B**: an L-C circuit sits across the SCR, and C charges to V_{s} through the supply. When the SCR fires, the load current flows, and simultaneously C rings through L and the SCR. After half a resonant cycle the ringing current opposes the load current in the SCR. When it exceeds the load current, the SCR current reaches zero and it turns off. Used in DC choppers.
+
+## Numerical
+Q: In a Class C circuit, both resistances are 10 Ω, V_{s} = 100 V, and the SCR turn-off time is 20 µs. Find the minimum value of C, allowing a safety factor of 2.
+S: t_{c} = RC ln 2 ≥ 2 × 20 = 40 µs
+S: C ≥ 40 × 10^{−6}/(10 × 0.693) = **5.77 µF**
+Q: In a Class D chopper, V_{s} = 200 V, load current 50 A, C = 10 µF. Find the circuit turn-off time.
+S: t_{c} = CV_{s}/I_{0} = 10 × 10^{−6} × 200/50 = **40 µs**
+
+## Quiz
+? Commutation in controlled rectifiers is
+- Class A
+- Class C
+- Class D
++ Class F (line/natural)
+? In complementary (Class C) commutation, an SCR is turned off by
++ firing the other SCR
+- removing its gate pulse
+- an external pulse source
+- line voltage reversal
+? Class A commutation requires the load circuit to be
+- overdamped
++ underdamped
+- critically damped
+- purely resistive
+? For reliable turn-off
++ t_c > t_q
+- t_c < t_q
+- t_c = 0
+- t_q = 0
+? An auxiliary SCR switching a charged capacitor across the main SCR is
+- Class B
++ Class D (impulse)
+- Class E
+- Class F
+
+## Questions
+Q: What is commutation? Classify commutation methods and explain any two with circuits and waveforms. [7]
+A: Definition, t_{c} > t_{q}, six classes in one line each, two detailed with waveforms.
+Q: Explain complementary (Class C) commutation and derive the circuit turn-off time. [7]
+A: Circuit; capacitor goes from −V_{s} towards +V_{s} through R: v_{c} = V_{s}(1 − 2e^{−t/RC}) = 0 at t_{c} = RC ln2.
+Q: Distinguish between natural and forced commutation. [3]
+A: AC supply reversal vs an extra L-C/auxiliary circuit; rectifiers vs choppers and inverters.
+
+## Remember
+Classes in one sentence: **"A-Load rings, B-LC rings, C-Complement fires, D-Driven by aux, E-External pulse, F-Line (AC) does it"**.
+
+=== LESSON pe-04 | EE502 | 1 | Firing circuits, protection, snubber, series & parallel operation of SCRs
+> UJT firing circuit + snubber design + string efficiency: three topics that repeat. Each makes a full 7-mark answer.
+
+## Concept
+**Firing circuits** produce gate pulses synchronised with the supply, at a controllable delay α.
+- **R firing circuit**: a resistance (variable R) from the anode supply to the gate, with a diode. The gate current rises with the sinusoidal supply and fires when I_{g} = I_{gt}. **α is limited to 0–90°** (the peak). Simple and cheap, but temperature-dependent and imprecise.
+- **RC firing circuit**: a capacitor charged through R delays the gate voltage. α can be **0–180°**. In the full-wave version, a diode bridge charges C from 0 every half-cycle.
+- **UJT relaxation oscillator**: C charges through R. When v_{c} reaches the **peak voltage V_{p} = ηV_{BB} + V_{D}**, the UJT turns on and discharges C through R_{1}, producing a **sharp pulse**. Period **T = RC ln[1/(1 − η)]**. For synchronisation, the UJT is fed from a clipped (zener) version of the line voltage, so C resets every half-cycle. Gives sharp pulses, low power, and is reliable.
+- **Ramp (and ramp-pedestal) triggering**: a ramp synchronised with the supply is compared with a DC control voltage; the crossing fires the SCR. α varies **linearly** with the control voltage. Used in ICs (TCA 785).
+- **Firing for 3-phase circuits**: six pulses 60° apart, from three synchronised ramp comparators (or a digital controller), fed through **pulse transformers / opto-isolators** for isolation. A full converter needs **double pulses or wide pulses** so that two SCRs fire together.
+
+**Protection of SCRs**
+- **di/dt protection**: a small **series inductor**. Current must spread over the whole junction; a high di/dt makes local hot spots.
+- **dv/dt protection**: an **RC snubber** across the SCR. It slows the voltage rise (stopping false triggering). R limits the capacitor discharge current at turn-on.
+- **Overvoltage** (switching, lightning, commutation spikes): snubbers, **MOVs/selenium suppressors**, choosing V_{rating} = 2–2.5 × the peak working voltage.
+- **Overcurrent**: fast-acting **semiconductor fuses** (I^{2}t of fuse < I^{2}t of SCR), circuit breakers, current-limiting reactors, electronic crowbar.
+- **Gate protection**: a resistor and capacitor across gate-cathode (noise), a diode against negative gate voltage, a zener against overvoltage, and pulse-transformer/opto isolation.
+
+**Heating, cooling and mounting**: losses (conduction, switching, gate, leakage) produce heat. The junction temperature must stay below T_{jmax} (~125 °C). **Heat sinks** (aluminium, finned) are used; stud mounting (small) or press-pack/hockey-puck (large, cooled from both sides). Cooling: natural air, forced air, liquid (oil/water), heat pipes. Thermal path: **T_{j} − T_{a} = P_{av}(θ_{jc} + θ_{cs} + θ_{sa})**.
+
+**Series and parallel operation**
+- **Series** (for high voltage): SCRs have unequal leakage (static) and unequal recovery charge (dynamic), so voltages don't share equally. **Static equalising**: a resistor R across each SCR. **Dynamic equalising**: an RC (C_{s} with R_{c}) across each SCR. All gates must fire together.
+- **Parallel** (for high current): unequal forward drops make the currents share unequally. Remedies: **series resistance** (lossy) or **magnetically coupled reactors (current-sharing reactors)**, matched devices, a common heat sink, and simultaneous firing.
+- **String efficiency** = actual voltage (or current) rating of the string ÷ (number of SCRs × rating of one SCR). It is below 100% because of unequal sharing. **Derating factor** = 1 − string efficiency.
+- **Problems**: unequal voltage/current sharing, thermal runaway in parallel, simultaneous triggering, more cost.
+
+## Formulas
+T = RC ln[1/(1 − η)] :: UJT oscillator period
+V_{p} = ηV_{BB} + V_{D} :: UJT peak point voltage
+R_{min} = (V_{BB} − V_{v})/I_{v}, R_{max} = (V_{BB} − V_{p})/I_{p} :: limits on R for oscillation
+String efficiency = V_{s}/(n V_{rating}) or I/(n I_{rating}) :: series or parallel string
+DRF = 1 − string efficiency :: derating factor
+R ≤ (nV_{bm} − V_{s}) / ((n − 1)ΔI_{b}) :: static equalising resistor
+C ≥ (n − 1)ΔQ / (nV_{bm} − V_{s}) :: dynamic equalising capacitor
+dv/dt = 0.632 V_{s}/(R_{s}C_{s}) :: snubber limits voltage rise (time constant method)
+
+## Diagram: UJT triggering circuit and waveforms
+<svg viewBox='0 0 320 150'>
+<line x1='20' y1='20' x2='180' y2='20'/><line x1='20' y1='130' x2='180' y2='130'/><text x='4' y='24'>+V</text>
+<rect x='40' y='20' width='14' height='40'/><text x='58' y='44'>R</text>
+<line x1='47' y1='60' x2='47' y2='80'/><line x1='37' y1='80' x2='57' y2='80' class='a'/><line x1='37' y1='86' x2='57' y2='86' class='a'/><line x1='47' y1='86' x2='47' y2='130'/><text x='60' y='86' class='lab'>C</text>
+<line x1='47' y1='70' x2='100' y2='70'/><line x1='100' y1='70' x2='112' y2='76'/>
+<rect x='112' y='50' width='8' height='54'/><text x='126' y='66'>UJT</text>
+<line x1='116' y1='50' x2='116' y2='40'/><rect x='109' y='30' width='14' height='12'/><line x1='116' y1='30' x2='116' y2='20'/><text x='126' y='40'>R2</text>
+<line x1='116' y1='104' x2='116' y2='106'/><rect x='109' y='106' width='14' height='18' class='a'/><line x1='116' y1='124' x2='116' y2='130'/><text x='126' y='120'>R1 → gate</text>
+<path d='M190 120 l30 -60 l2 60 l30 -60 l2 60 l30 -60 l2 60' class='a'/><text x='200' y='50' class='lab'>v_C (saw)</text>
+<path d='M190 140 h31 v-12 v12 h31 v-12 v12 h31 v-12 v12'/><text x='240' y='148'>pulses (v_R1)</text>
+</svg>
+tip: C charges through R to V_p, the UJT fires and C discharges through R1, giving a gate pulse. Draw the sawtooth and the pulse train below it.
+
+## Diagram: RC snubber and di/dt inductor
+<svg viewBox='0 0 300 150'>
+<line x1='20' y1='30' x2='60' y2='30'/><path d='M60 30 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' class='a'/><text x='62' y='18' class='lab'>L (di/dt)</text>
+<line x1='96' y1='30' x2='150' y2='30'/>
+<path d='M150 30 v30 M140 60 h20 l-10 14 z M140 74 h20 M150 74 v46'/><text x='112' y='72'>SCR</text>
+<line x1='150' y1='30' x2='210' y2='30'/><line x1='210' y1='30' x2='210' y2='45'/><rect x='203' y='45' width='14' height='26' class='a'/><text x='222' y='62' class='lab'>R_s</text>
+<line x1='210' y1='71' x2='210' y2='86'/><line x1='198' y1='86' x2='222' y2='86' class='a'/><line x1='198' y1='92' x2='222' y2='92' class='a'/><text x='226' y='92' class='lab'>C_s</text>
+<line x1='210' y1='92' x2='210' y2='120'/><line x1='150' y1='120' x2='210' y2='120'/><line x1='150' y1='120' x2='150' y2='140'/>
+<text x='100' y='146'>snubber across SCR (dv/dt)</text>
+</svg>
+tip: Series L limits di/dt at turn-on; RC across the SCR limits dv/dt. A diode across R_s (polarised snubber) is an optional extra.
+
+## Answer: Why do SCRs need to be operated in series and parallel? Explain equalising networks.
+**Series**: to handle voltages above one SCR's rating. Because of the spread in leakage currents, the SCR with the lowest leakage takes the most voltage in the blocking state. **Static equalising resistors** across each SCR fix the steady sharing: R ≤ (nV_{bm} − V_{s})/((n − 1)ΔI_{b}). During turn-off, the differences in recovery charge make the transient voltages unequal; **RC dynamic equalising circuits** handle this: C ≥ (n − 1)ΔQ/(nV_{bm} − V_{s}). **Parallel**: for currents above one SCR's rating. Unequal on-state drops make the currents unequal. Use **series resistors** or **coupled reactors**, matched SCRs and a common heat sink. **String efficiency** and the derating factor show how much rating is lost. Draw both equalising circuits.
+
+## Numerical
+Q: A UJT has η = 0.6, V_{BB} = 20 V, V_{D} = 0.7 V. With R = 10 kΩ and C = 0.1 µF, find V_{p} and the frequency.
+S: V_{p} = 0.6 × 20 + 0.7 = **12.7 V**
+S: T = RC ln[1/(1 − 0.6)] = 10^{4} × 10^{−7} × ln 2.5 = 10^{−3} × 0.916 = 0.916 ms
+S: f = **1.09 kHz**
+Q: A string of SCRs must withstand 11 kV and carry 4 kA. Each SCR is rated 1.8 kV and 1 kA. With a derating factor of 0.15, find the number of SCRs in series and parallel.
+S: String efficiency = 1 − 0.15 = 0.85
+S: Series: n_{s} = 11000/(0.85 × 1800) = 7.19, so **8 SCRs**
+S: Parallel: n_{p} = 4000/(0.85 × 1000) = 4.7, so **5 SCRs**
+
+## Quiz
+? An R firing circuit can give a firing angle up to
++ 90°
+- 180°
+- 360°
+- 45°
+? Static equalising resistors in a series string compensate for
++ unequal leakage currents
+- unequal recovery charge
+- unequal forward drops
+- gate current spread
+? dv/dt protection is provided by
+- a series inductor
++ an RC snubber across the SCR
+- a fuse
+- a heat sink
+? The period of a UJT relaxation oscillator is
++ RC ln[1/(1 − η)]
+- RC ln(1 − η)
+- 0.693 RC always
+- η RC
+? For fuse coordination, the fuse I²t must be
++ less than the SCR's I²t
+- greater than the SCR's I²t
+- equal to zero
+- unrelated
+
+## Questions
+Q: Explain the UJT firing circuit for an SCR with waveforms. How is synchronisation achieved? [7]
+A: Circuit, sawtooth/pulse waveforms, V_{p}, T formula; zener-clipped supply resets C each half-cycle.
+Q: Explain the various protections of an SCR. Design an RC snubber. [7]
+A: di/dt, dv/dt, overvoltage, overcurrent, gate protection; snubber equations.
+Q: What is string efficiency? Explain the problems of series and parallel operation of SCRs and their remedies. [7]
+A: As in the answer above.
+Q: Write a note on heating, cooling and mounting of SCRs. [4]
+A: Losses, thermal resistance chain, heat sinks, stud/press-pack, cooling media.
+
+## Remember
+**"Series → Share Voltage (R + RC). Parallel → Pull equal current (reactor)."**

@@ -1,0 +1,484 @@
+=== LESSON em2-07 | EE501 | 3 | Alternator construction, prime movers and excitation systems
+> Salient vs cylindrical rotor and the brushless excitation system are the starters of Unit III.
+
+## Concept
+An **alternator (synchronous generator)** has a **stationary armature** and a **rotating field**. Why this way round?
+- The armature carries high voltage and current. Stationary armature windings are easier to **insulate** and need no sliding contacts for the large current.
+- The field needs only low-voltage DC (110–250 V), fed through two **slip rings** (or no rings at all in brushless systems).
+- The rotor is lighter and can be built for **high speeds**, and the stator can be cooled better.
+
+The rotor runs at the **synchronous speed** N_{s} = 120f/P. For 50 Hz: 2 poles → 3000 rpm, 4 poles → 1500 rpm.
+
+**Stator**: frame (cast iron/welded steel), laminated silicon-steel core with slots, a three-phase **distributed** winding (usually double layer, short pitched, star connected).
+
+**Rotor types**
+- **Salient pole (projecting pole)**: poles bolted on a spider; **large diameter, short axial length**; many poles; low speed (100–1000 rpm); driven by **hydraulic turbines** and diesel engines. Non-uniform air gap. Has **damper windings** in the pole faces.
+- **Cylindrical (non-salient, smooth rotor)**: solid forged steel with slots for the field winding; **small diameter, long axial length**; 2 or 4 poles; high speed (1500/3000 rpm); driven by **steam and gas turbines** (turbo-alternators). Uniform air gap, better mechanical balance, less windage loss and noise, more sinusoidal EMF.
+
+## Key points
+**Prime movers**
+- **Pelton wheel** (high head, low speed), **Francis** (medium head), **Kaplan** (low head). All slow, so salient-pole machines.
+- **Steam turbine**: high speed, so 2-pole cylindrical rotor (turbo-alternator).
+- **Gas turbine**: high speed, cylindrical rotor.
+- **Diesel engine**: medium/low speed, salient pole (standby sets).
+- **Wind turbine**: very slow; induction or PM synchronous generators with gearbox or converter.
+
+**Excitation systems**
+- **DC exciter**: a DC shunt generator (main exciter), often with a **pilot exciter**, on the alternator shaft. Feeds the field through slip rings. Old; the commutator needs maintenance.
+- **Static excitation**: a transformer from the generator terminals feeds a **thyristor rectifier**, which feeds the field through slip rings. Very fast response; used in large units.
+- **Brushless excitation**: the exciter is an **inverted AC generator**. Its field is stationary and its armature rotates on the main shaft. A **rotating diode (or thyristor) rectifier** on the shaft converts the exciter output to DC and feeds the main field **directly**. **No brushes, no slip rings, no commutator.** The AVR controls the small stationary exciter field. A shaft-mounted **permanent-magnet pilot exciter** often feeds the AVR.
+- **Brushless merits**: no brush/slip-ring maintenance or sparking (safe in hazardous areas), carbon dust avoided, reliable.
+- **Brushless demerits**: field current and voltage can't be measured directly; slower de-excitation (the field can't be shorted quickly in a fault); the diodes rotate under centrifugal stress.
+
+## Formulas
+N_{s} = 120 f / P :: synchronous speed (rpm)
+f = P N_{s} / 120 :: frequency of generated EMF
+
+## Diagram: Salient pole vs cylindrical rotor
+<svg viewBox='0 0 320 170'>
+<circle cx='80' cy='80' r='62'/>
+<path d='M70 30 h20 v14 h10 q-20 -6 -40 0 h10 z'/>
+<rect x='70' y='26' width='20' height='22' class='a'/>
+<rect x='70' y='112' width='20' height='22' class='a'/>
+<rect x='26' y='70' width='22' height='20' class='a'/>
+<rect x='112' y='70' width='22' height='20' class='a'/>
+<circle cx='80' cy='80' r='30'/><circle cx='80' cy='80' r='5' class='f'/>
+<text x='76' y='24'>N</text><text x='76' y='148'>N</text><text x='14' y='84'>S</text><text x='138' y='84'>S</text>
+<text x='16' y='164'>Salient pole (4-pole)</text>
+<circle cx='240' cy='80' r='62'/><circle cx='240' cy='80' r='54' class='a'/>
+<line x1='240' y1='26' x2='240' y2='36'/><line x1='224' y1='28' x2='227' y2='38'/><line x1='256' y1='28' x2='253' y2='38'/>
+<line x1='240' y1='134' x2='240' y2='124'/><line x1='224' y1='132' x2='227' y2='122'/><line x1='256' y1='132' x2='253' y2='122'/>
+<line x1='186' y1='80' x2='196' y2='80'/><line x1='294' y1='80' x2='284' y2='80'/>
+<circle cx='240' cy='80' r='5' class='f'/>
+<text x='182' y='164'>Cylindrical (smooth) rotor</text>
+<text x='206' y='60'>slots for field</text><text x='214' y='106'>uniform gap</text>
+</svg>
+tip: Salient: projecting poles with field coils, wide body. Cylindrical: smooth drum with radial slots, drawn long and thin in side view. Add a comparison table below the drawing.
+
+## Diagram: Brushless excitation system
+<svg viewBox='0 0 340 172'>
+<rect x='10' y='20' width='60' height='34'/><text x='18' y='36'>PMG pilot</text><text x='22' y='48'>exciter</text>
+<rect x='10' y='100' width='60' height='34'/><text x='28' y='121'>AVR</text>
+<line x1='40' y1='54' x2='40' y2='100'/><path d='M40 100 l-4 -8 h8 z' class='f'/>
+<line x1='70' y1='117' x2='96' y2='117'/><path d='M96 117 l-8 -4 v8 z' class='f'/>
+<rect x='96' y='100' width='60' height='34' class='a'/><text x='100' y='114'>exciter field</text><text x='104' y='126'>(stationary)</text>
+<rect x='96' y='20' width='60' height='34'/><text x='100' y='34'>exciter arm.</text><text x='108' y='46'>(rotating)</text>
+<line x1='126' y1='100' x2='126' y2='54' class='d'/>
+<line x1='156' y1='37' x2='180' y2='37'/><path d='M180 37 l-8 -4 v8 z' class='f'/>
+<rect x='180' y='20' width='64' height='34'/><text x='184' y='34'>rotating diode</text><text x='192' y='46'>rectifier</text>
+<line x1='244' y1='37' x2='266' y2='37'/><path d='M266 37 l-8 -4 v8 z' class='f'/>
+<rect x='266' y='20' width='64' height='34' class='a'/><text x='272' y='34'>main field</text><text x='276' y='46'>(rotor)</text>
+<line x1='298' y1='54' x2='298' y2='100' class='d'/>
+<rect x='266' y='100' width='64' height='34'/><text x='270' y='114'>main armature</text><text x='274' y='126'>(stator) → bus</text>
+<line x1='90' y1='14' x2='330' y2='14' class='d'/><text x='150' y='11' class='lab'>all on the rotating shaft</text>
+<line x1='298' y1='134' x2='298' y2='154'/><line x1='298' y1='154' x2='40' y2='154' class='thin'/><line x1='40' y1='154' x2='40' y2='134' class='thin'/><text x='120' y='166'>voltage feedback (PT) to AVR</text>
+</svg>
+tip: The key point is that the exciter armature, the diode rectifier and the main field all rotate together, so no brushes are needed. Show the AVR controlling the stationary exciter field.
+
+## Answer: Compare salient-pole and cylindrical-rotor alternators
+- **Shape**: salient: large diameter, small length. Cylindrical: small diameter, large length.
+- **Speed**: salient low (hydro, diesel). Cylindrical high (steam, gas).
+- **Poles**: salient many (6 to 60+). Cylindrical 2 or 4.
+- **Air gap**: salient non-uniform (X_{d} ≠ X_{q}). Cylindrical uniform (X_{d} = X_{q} = X_{s}).
+- **Damper winding**: needed in salient. In cylindrical the solid rotor acts as a damper.
+- **Windage loss, noise**: salient more. Cylindrical less.
+- **Mechanical strength**: salient poles can fly off at high speed. Cylindrical is robust at high speed.
+- **EMF waveform**: cylindrical is better (more sinusoidal).
+
+## Numerical
+Q: Find the number of poles of an alternator driven by a Kaplan turbine at 214.3 rpm for 50 Hz. Also find the speed of a 2-pole turbo-alternator.
+S: P = 120f/N = 120 × 50/214.3 = **28 poles** (salient, as expected for a hydro unit)
+S: 2-pole: N_{s} = 120 × 50/2 = **3000 rpm**
+
+## Quiz
+? A turbo-alternator usually has
+- many salient poles
++ 2 or 4 poles with a cylindrical rotor
+- 24 poles
+- no field winding
+? In a brushless excitation system the rectifier is
+- on the stator frame
++ mounted on the rotating shaft
+- in the AVR panel
+- outside the station
+? Why is the armature of an alternator kept stationary?
+- it is lighter
++ it is easier to insulate for high voltage and needs no sliding contacts for heavy current
+- it reduces windage
+- it improves pf
+? Hydro-alternators use salient-pole rotors because hydraulic turbines run at
++ low speed
+- high speed
+- variable frequency
+- constant torque
+? Synchronous speed of a 6-pole, 50 Hz alternator is
+- 1500 rpm
++ 1000 rpm
+- 3000 rpm
+- 750 rpm
+
+## Questions
+Q: With neat sketches explain the construction of an alternator. Why is the field rotating and the armature stationary? [7]
+A: Stator + rotor types diagram, 5 advantages of the rotating field.
+Q: Compare salient and non-salient pole alternators. [7]
+A: Comparison table + sketches.
+Q: Explain the brushless excitation system with a block diagram. State its advantages. [7]
+A: Block diagram + working + merits and demerits.
+
+## Remember
+**"Hydro = Huge diameter, Hardly any speed (salient). Steam = Slim and Speedy (cylindrical)."**
+
+=== LESSON em2-08 | EE501 | 3 | Armature windings, EMF equation, pitch & distribution factor, harmonics
+> The EMF equation with K_p and K_d is a 7-mark derivation plus a guaranteed numerical.
+
+## Concept
+**Distributed winding**: the coils of each phase are spread over several slots under each pole instead of being bunched in one slot. The EMFs of these coils are **out of phase** by the slot angle β, so their **phasor sum** is a little less than their arithmetic sum. The ratio is the **distribution factor K_{d}**.
+
+**Short-pitched (chorded) coil**: the coil span is less than a full pole pitch (180° electrical) by an angle α. The EMFs of the two coil sides are then not exactly in phase, and the ratio of phasor sum to arithmetic sum is the **pitch factor K_{p} = cos(α/2)**.
+
+Why short-pitch and distribute when both reduce the EMF a little?
+- They **reduce harmonics** greatly, giving a more sinusoidal EMF.
+- Short pitching saves copper in the end connections.
+- Distribution uses the whole core periphery and cools better.
+
+**Integral-slot winding**: slots per pole per phase (m) is a whole number. **Fractional-slot winding**: m is a fraction (e.g. 2½). It reduces tooth (slot) harmonics and lets one stamping serve machines with different pole numbers. Used in large hydro alternators.
+
+**EMF equation derivation**: in one revolution a conductor cuts Pφ webers in 60/N_{s} s, so the average EMF per conductor = PφN_{s}/60 = **2fφ** (using N_{s} = 120f/P). A turn has 2 conductors: 4fφ. RMS = form factor (1.11) × average = **4.44fφ per turn**. For T turns per phase with winding factors: **E_{ph} = 4.44 K_{p} K_{d} f φ T_{ph}**.
+
+## Key points
+**Causes of harmonics**: non-sinusoidal air-gap flux distribution, slotting (**tooth/slot ripples**), armature reaction and saturation.
+**Methods of eliminating or reducing harmonics**
+- **Short pitching**: to remove the nth harmonic, short-pitch by **1/n of a pole pitch** (α = 180°/n). E.g. 5/6 pitch (α = 30°) greatly reduces both 5th and 7th.
+- **Distribution** of the winding (more slots per pole per phase).
+- **Star connection**: triplen (3rd, 9th…) harmonics cancel in the **line** voltage.
+- **Skewing** the slots by one slot pitch: removes slot harmonics.
+- **Fractional-slot winding**.
+- **Shaping the pole face** (graded air gap) in salient machines, so the flux is sinusoidal.
+- **Damper windings** reduce harmonics due to armature reaction.
+
+## Formulas
+E_{ph} = 4.44 K_{p} K_{d} f φ T_{ph} :: EMF per phase (V)
+K_{p} = cos(α/2) :: pitch factor; α = angle by which the coil is short of 180° (elec.)
+K_{d} = sin(mβ/2) / (m sin(β/2)) :: distribution factor
+β = 180° × P / S :: slot angle (electrical), S = total slots
+m = S / (P × phases) :: slots per pole per phase
+K_{pn} = cos(nα/2), K_{dn} = sin(nmβ/2)/(m sin(nβ/2)) :: factors for nth harmonic
+f_{n} = n f :: frequency of nth harmonic
+E_{line} = √3 E_{ph} :: for a star-connected winding (fundamental)
+
+## Diagram: Distribution factor: phasor addition of coil EMFs
+<svg viewBox='0 0 320 170'>
+<line x1='30' y1='140' x2='100' y2='140' class='a'/><path d='M100 140 l-8 -4 v8 z' class='af'/>
+<line x1='100' y1='140' x2='160' y2='105' class='a'/><path d='M160 105 l-9 1 l4 7 z' class='af'/>
+<line x1='160' y1='105' x2='197' y2='48' class='a'/><path d='M197 48 l-7 5 l7 4 z' class='af'/>
+<line x1='30' y1='140' x2='197' y2='48' class='b'/><text x='86' y='84'>E_r (phasor sum)</text>
+<text x='60' y='156'>E_c</text><text x='132' y='134'>E_c</text><text x='182' y='84'>E_c</text>
+<text x='106' y='128'>β</text><text x='166' y='96'>β</text>
+<path d='M100 140 h30' class='d'/><path d='M160 105 l26 -15' class='d'/>
+<text x='222' y='40'>K_d = E_r / (m·E_c)</text><text x='222' y='60'>m = 3 coils here</text><text x='222' y='80'>each shifted by β</text>
+</svg>
+tip: Coil EMF phasors placed head to tail, each turned by β; the closing chord is the resultant. Arithmetic sum would be m·E_c in a straight line.
+
+## Diagram: Full-pitch vs short-pitch coil
+<svg viewBox='0 0 320 140'>
+<path d='M20 100 q60 -80 120 0' class='thin'/><path d='M20 100 q60 -80 120 0' class='d'/>
+<line x1='20' y1='100' x2='20' y2='120'/><line x1='140' y1='100' x2='140' y2='120'/>
+<text x='30' y='134'>full pitch = 180° el.</text>
+<path d='M180 100 q50 -70 100 0' class='a'/>
+<line x1='180' y1='100' x2='180' y2='120'/><line x1='280' y1='100' x2='280' y2='120'/>
+<line x1='300' y1='100' x2='300' y2='120' class='d'/><text x='284' y='92'>α</text>
+<text x='176' y='134'>short pitch = 180° − α</text>
+<text x='112' y='20'>K_p = cos(α/2)</text>
+</svg>
+tip: Draw a coil spanning a full pole pitch and one short by α. Mark α in electrical degrees.
+
+## Answer: Derive the EMF equation of an alternator.
+Let φ = flux/pole (Wb), P = poles, N_{s} = speed (rpm), T_{ph} = turns per phase.
+1. Flux cut per conductor in one revolution = Pφ.
+2. Time for one revolution = 60/N_{s} s.
+3. Average EMF per conductor = Pφ/(60/N_{s}) = PφN_{s}/60. With N_{s} = 120f/P, this is **2fφ**.
+4. Per turn (2 conductors) = 4fφ; per phase = 4fφT_{ph}.
+5. RMS = 1.11 × average, so E_{ph} = 4.44 fφT_{ph} (full-pitch, concentrated winding).
+6. Allowing for short pitching and distribution: **E_{ph} = 4.44 K_{p}K_{d} fφT_{ph}**.
+Then define K_{p} and K_{d} with their formulas and diagrams.
+
+## Numerical
+Q: A 3-phase, 4-pole, 50 Hz alternator has 36 slots with 10 conductors per slot, star connected. The coil span is 8 slots. Flux per pole = 0.05 Wb. Find the phase and line EMF.
+S: Slots per pole = 36/4 = 9, so a full pitch = 9 slots. β = 180°/9 = **20°**
+S: m = 36/(4 × 3) = 3
+S: Coil short by 1 slot, so α = 20°; K_{p} = cos 10° = **0.9848**
+S: K_{d} = sin(3 × 20/2)/(3 sin 10°) = 0.5/(3 × 0.17365) = **0.9598**
+S: Conductors per phase = 36 × 10/3 = 120, so T_{ph} = 60
+S: E_{ph} = 4.44 × 0.9848 × 0.9598 × 50 × 0.05 × 60 = **629.5 V**
+S: E_{L} = √3 × 629.5 = **1090 V**
+Q: What coil span (as a fraction of the pole pitch) eliminates the 5th harmonic?
+S: α = 180°/5 = 36°, so the coil span = 180° − 36° = 144° = **4/5 of the pole pitch**
+S: Check: K_{p5} = cos(5 × 36/2) = cos 90° = 0
+
+## Quiz
+? Pitch factor for a coil short-pitched by 30° electrical is
+- cos 30°
++ cos 15°
+- sin 15°
+- 1
+? To eliminate the 7th harmonic the coil should be short-pitched by
+- 1/5 of pole pitch
++ 1/7 of pole pitch
+- 7 slots
+- 1/3 of pole pitch
+? Third harmonics are absent from line voltages because
++ the winding is star connected
+- the winding is short pitched
+- slots are skewed
+- of the damper winding
+? Distribution factor is always
+- greater than 1
++ less than or equal to 1
+- zero
+- negative
+? Skewing of slots mainly removes
+- 3rd harmonic
++ slot (tooth) harmonics
+- fundamental
+- DC component
+
+## Questions
+Q: Derive the EMF equation of an alternator including pitch and distribution factors. [7]
+A: As in the answer above, with K_{p} and K_{d} definitions and phasor diagram.
+Q: What are harmonics in alternator EMF? What causes them, and how are they eliminated? [7]
+A: Causes (flux shape, slotting, saturation); methods (short pitch 1/n, distribution, star, skew, fractional slot, pole shaping). Formulas K_{pn}, K_{dn}.
+Q: Distinguish between integral-slot and fractional-slot windings. [4]
+A: m integer vs fraction; fractional: fewer harmonics, flexible stampings, used in hydro machines.
+
+## Remember
+**"4.44 – Kp – Kd – f – φ – T"**: say it like a phone number: four-four-four, K-K, f-φ-T.
+
+=== LESSON em2-09 | EE501 | 3 | Armature reaction, synchronous reactance, equivalent circuit and phasor diagrams
+> Phasor diagrams at lagging, unity and leading pf are the backbone of every regulation question.
+
+## Concept
+**Armature reaction in an alternator** depends on the **power factor of the load**:
+- **Unity pf**: armature flux is at 90° to the main flux: **cross-magnetising** (distorting).
+- **Zero pf lagging**: armature flux directly **opposes** the main flux: **demagnetising**, so the terminal voltage falls a lot.
+- **Zero pf leading**: armature flux **aids** the main flux: **magnetising**, so the terminal voltage can rise above E_{0}.
+- **Intermediate pf**: partly cross-magnetising and partly de- or magnetising.
+
+The effect of armature reaction is modelled as a voltage drop across a fictitious reactance **X_{ar}**. With the leakage reactance X_{L}: **synchronous reactance X_{s} = X_{L} + X_{ar}**, and **synchronous impedance Z_{s} = R_{a} + jX_{s}**.
+
+**Equivalent circuit (per phase)**: the EMF E_{0} in series with R_{a} and jX_{s}, giving terminal voltage V.
+**E_{0} = V + I_{a}(R_{a} + jX_{s})**
+
+**Generated vs terminal voltage**: at lagging and unity pf, E_{0} > V. At a sufficiently **leading** pf, E_{0} < V and the **regulation is negative**.
+
+## Formulas
+X_{s} = X_{L} + X_{ar} :: synchronous reactance
+Z_{s} = √(R_{a}^{2} + X_{s}^{2}) :: synchronous impedance
+E_{0} = √[(V cosφ + I R_{a})^{2} + (V sinφ + I X_{s})^{2}] :: lagging pf
+E_{0} = √[(V cosφ + I R_{a})^{2} + (V sinφ − I X_{s})^{2}] :: leading pf
+E_{0} = √[(V + I R_{a})^{2} + (I X_{s})^{2}] :: unity pf
+% regulation = (E_{0} − V)/V × 100 :: voltage regulation (V = rated)
+
+## Diagram: Per-phase equivalent circuit of an alternator
+<svg viewBox='0 0 320 130'>
+<circle cx='40' cy='65' r='18'/><text x='30' y='70'>E₀</text><path d='M34 65 q3 -6 6 0 q3 6 6 0'/>
+<line x1='40' y1='47' x2='40' y2='25'/><line x1='40' y1='25' x2='80' y2='25'/>
+<rect x='80' y='19' width='40' height='12' class='a'/><text x='92' y='15'>R_a</text>
+<line x1='120' y1='25' x2='145' y2='25'/>
+<path d='M145 25 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0 a6 6 0 0 1 12 0' class='a'/><text x='158' y='13'>jX_s</text>
+<line x1='193' y1='25' x2='260' y2='25'/><circle cx='260' cy='25' r='3' class='f'/>
+<line x1='40' y1='83' x2='40' y2='110'/><line x1='40' y1='110' x2='260' y2='110'/><circle cx='260' cy='110' r='3' class='f'/>
+<rect x='280' y='45' width='24' height='44'/><text x='278' y='40'>load</text>
+<line x1='260' y1='25' x2='292' y2='25'/><line x1='292' y1='25' x2='292' y2='45'/><line x1='260' y1='110' x2='292' y2='110'/><line x1='292' y1='110' x2='292' y2='89'/>
+<text x='248' y='72'>V</text><text x='210' y='20'>I_a →</text>
+</svg>
+tip: X_s = X_L + X_ar can be drawn as two reactances in series to show where it comes from.
+
+## Diagram: Phasor diagram, lagging pf (generator)
+<svg viewBox='0 0 320 220'>
+<line x1='30' y1='150' x2='210' y2='150' class='b'/><path d='M210 150 l-9 -4 v8 z' class='f'/><text x='120' y='166'>V</text>
+<line x1='30' y1='150' x2='102' y2='204' class='a'/><path d='M102 204 l-5 -8 l-4 6 z' class='af'/><text x='96' y='218' class='lab'>I_a</text>
+<line x1='210' y1='150' x2='226' y2='162'/><text x='222' y='176'>I R_a</text>
+<line x1='226' y1='162' x2='292' y2='74'/><path d='M292 74 l-8 4 l5 5 z' class='f'/><text x='268' y='130'>j I X_s</text>
+<line x1='30' y1='150' x2='292' y2='74' class='b'/><path d='M292 74 l-10 1 l3 7 z' class='f'/><text x='150' y='100'>E₀</text>
+<text x='60' y='164'>φ</text><text x='86' y='145'>δ</text>
+<path d='M58 150 a28 28 0 0 0 -5 17' /><path d='M84 150 a54 54 0 0 0 -2 -16' />
+</svg>
+tip: V on the reference axis; I lags by φ; IR_a parallel to I at the tip of V; IX_s perpendicular to I (leading I by 90°); E₀ closes the polygon. δ = load (power) angle between E₀ and V.
+
+## Diagram: Phasor diagram, leading pf: E₀ can be less than V
+<svg viewBox='0 0 320 180'>
+<line x1='30' y1='120' x2='230' y2='120' class='b'/><path d='M230 120 l-9 -4 v8 z' class='f'/><text x='130' y='136'>V</text>
+<line x1='30' y1='120' x2='102' y2='66' class='a'/><path d='M102 66 l-9 2 l4 6 z' class='af'/><text x='86' y='60' class='lab'>I_a</text>
+<line x1='230' y1='120' x2='242' y2='111'/>
+<line x1='242' y1='111' x2='185' y2='35'/><text x='214' y='64'>j I X_s</text>
+<line x1='30' y1='120' x2='185' y2='35' class='b'/><text x='86' y='96'>E₀</text>
+<text x='250' y='126'>I R_a</text>
+</svg>
+tip: The IX_s drop now points back towards the origin side, so |E₀| can be smaller than |V| and the regulation is negative.
+
+## Answer: Explain armature reaction in an alternator at different power factors.
+Draw three small sketches (main flux F_{f} and armature flux F_{a}) for **UPF** (F_{a} ⟂ F_{f}: cross-magnetising), **ZPF lag** (F_{a} opposite F_{f}: demagnetising) and **ZPF lead** (F_{a} along F_{f}: magnetising). For a general pf, resolve F_{a} into a cross component (I cosφ) and a direct component (I sinφ). Conclude: the voltage falls with lagging load and rises with leading load. Armature reaction is represented by X_{ar}, and X_{s} = X_{L} + X_{ar}.
+
+## Numerical
+Q: A 3-phase star-connected alternator gives 100 A per phase at 1100 V line voltage. R_{a} = 0.2 Ω and Z_{s} = 2 Ω per phase. Find E_{0} and the regulation at 0.8 lagging pf.
+S: V_{ph} = 1100/√3 = 635.1 V; X_{s} = √(2^{2} − 0.2^{2}) = 1.99 Ω
+S: V cosφ + IR_{a} = 508.1 + 20 = 528.1; V sinφ + IX_{s} = 381.1 + 199 = 580.1
+S: E_{0} = √(528.1^{2} + 580.1^{2}) = **784.5 V/phase**
+S: Regulation = (784.5 − 635.1)/635.1 × 100 = **23.5%**
+Q: For the same machine at 0.8 leading pf:
+S: V sinφ − IX_{s} = 381.1 − 199 = 182.1
+S: E_{0} = √(528.1^{2} + 182.1^{2}) = 558.6 V; regulation = (558.6 − 635.1)/635.1 = **−12.0%** (negative)
+
+## Quiz
+? At zero pf lagging, armature reaction in an alternator is
+- cross-magnetising
++ demagnetising
+- magnetising
+- zero
+? Synchronous reactance is
+- X_L − X_ar
++ X_L + X_ar
+- X_L × X_ar
+- R_a + X_L
+? Voltage regulation of an alternator can be negative at
+- lagging pf
+- unity pf
++ leading pf
+- zero load
+? In the phasor diagram the I·X_s drop is drawn
+- parallel to I
++ perpendicular to I (leading it by 90°)
+- parallel to V
+- opposite to V
+
+## Questions
+Q: What is synchronous reactance? Draw the equivalent circuit and phasor diagrams of an alternator at lagging, unity and leading pf. [7]
+A: X_{s} = X_{L} + X_{ar}; circuit; three phasors with E_{0} expressions.
+Q: Explain why the terminal voltage of an alternator falls with lagging load and may rise with leading load. [4]
+A: Armature reaction demagnetising vs magnetising + the phasor diagram of the IX_{s} drop.
+
+## Remember
+**"Lag Lowers, Lead Lifts"**: a lagging load lowers V, a leading load lifts it.
+
+=== LESSON em2-10 | EE501 | 3 | Voltage regulation: EMF, MMF, ZPF (Potier) and ASA methods
+> One of the most-asked 14-mark questions of the whole paper. Know all four methods and which is optimistic or pessimistic.
+
+## Concept
+**Voltage regulation** = rise in terminal voltage when full load is thrown off, with field current and speed constant: **(E_{0} − V)/V × 100%**. Large alternators can't be loaded directly to measure it, so it is **predetermined** from tests:
+- **Open-circuit test (OCC)**: run at rated speed, no load, and record E_{0} vs I_{f}.
+- **Short-circuit test (SCC)**: short the terminals through ammeters, and record I_{sc} vs I_{f}. The SCC is a **straight line**, because the armature reaction at zero pf lagging keeps the iron unsaturated.
+- **Zero power factor (ZPF) test**: load with a pure inductor (or an under-excited motor) at rated current, and record V vs I_{f}.
+- **Resistance test**: DC resistance of the armature, multiplied by 1.2–1.6 for skin effect, gives R_{a}.
+
+**1. EMF (synchronous impedance) method**
+- Z_{s} = (open-circuit voltage) / (short-circuit current) at the **same field current**.
+- E_{0} is computed from the phasor relation.
+- It treats the whole armature reaction as a reactance with **unsaturated** values, so Z_{s} comes out too high and the regulation is **higher than actual: PESSIMISTIC**.
+
+**2. MMF (ampere-turn) method**
+- All effects (leakage reactance too) are treated as armature-reaction MMF.
+- I_{f1} = field current for V (+IR_{a}) from the OCC; I_{f2} = field current for rated current from the SCC.
+- They are added **vectorially** at angle (90° + φ) for lagging pf: I_{f} = √(I_{f1}^{2} + I_{f2}^{2} + 2I_{f1}I_{f2} sinφ).
+- Read E_{0} for this I_{f} from the OCC.
+- Gives a value **lower than actual: OPTIMISTIC**.
+
+**3. ZPF (Potier triangle) method**
+- Separates the **leakage reactance drop (I X_{L})** from the **armature-reaction MMF (F_{a})** using the OCC and the ZPF curve.
+- **Most accurate** of the classical methods, valid for salient and non-salient machines.
+
+**4. ASA (American Standards Association) method**
+- A modified MMF method that allows for **saturation**.
+- Find I_{f} as in the MMF method using the **air-gap line** (unsaturated).
+- Then add the **saturation increment**, read from the OCC at the voltage E_{L} = V + I(R_{a} + jX_{L}) (X_{L} from the Potier triangle).
+- Gives results close to the actual value.
+
+## Key points
+**Potier triangle construction**
+1. Draw the OCC and the ZPF curve on the same axes (V vs I_{f}).
+2. Point A on the ZPF curve at rated voltage. Point O' on the x-axis = field current for rated current at short circuit (ZPF at V = 0).
+3. From A draw AD horizontally to the left, with AD = OO'.
+4. From D draw a line **parallel to the air-gap line**, cutting the OCC at C.
+5. Drop the perpendicular CF onto AD. Triangle ACF is the **Potier triangle**.
+6. **CF = I X_{L}** (leakage drop), so X_{L} = CF/I. **FA = field current equivalent of the armature reaction**.
+7. Then E = V + I(R_{a} + jX_{L}); read the field current for E from the OCC, add F_{a} vectorially, and read E_{0} from the OCC.
+
+## Formulas
+Z_{s} = E_{oc} / I_{sc} (same I_{f}) :: synchronous impedance
+I_{f} = √(I_{f1}^{2} + I_{f2}^{2} + 2 I_{f1} I_{f2} sinφ) :: MMF method, lagging pf
+X_{L} = CF / I :: Potier reactance from the triangle
+SCR = I_{f}(rated V on OC) / I_{f}(rated I on SC) :: short-circuit ratio (Unit IV)
+
+## Diagram: OCC and SCC (EMF method)
+!graph w=320 h=170 x=0:1.4 ymin=0 ymax=1.4 xl=I_f yl=E₀,I_sc
+c 1.3*tanh(1.5*x) | a | OCC (E₀) | 0.62
+c 0.95*x | b | SCC (I_sc) | 0.97
+c 1.95*x | d | air-gap line | 0.4
+v 0.7 | I_f
+tip: At one field current I_f, read E_oc from the OCC and I_sc from the SCC: Z_s = E_oc/I_sc. The SCC is straight because the iron stays unsaturated.
+
+## Diagram: Potier triangle (ZPF method)
+!graph w=320 h=180 x=0:1.8 ymin=0 ymax=1.4 xl=I_f yl=V
+c 1.3*tanh(1.5*x) | a | OCC | 0.8
+c 1.3*tanh(1.5*(x-0.5))-0.15 | b | ZPF | 0.97
+c 1.95*x | d | air-gap | 0.3
+l 0.854 1.0 1.431 1.0 | thin
+l 0.854 1.0 0.931 1.15 | a
+l 0.931 1.15 1.431 1.0 | a
+l 0.931 1.15 0.931 1.0 | d
+t 1.44 0.96 | A
+t 0.80 0.96 | D
+t 0.90 1.2 | C
+t 0.94 0.93 | F
+t 0.56 0.03 | O'
+tip: AD = OO'. DC parallel to the air-gap line. CF = I·X_L (leakage drop); FA = armature-reaction field current. Triangle ACF is the Potier triangle.
+
+## Answer: Why is the synchronous impedance method called pessimistic and the MMF method optimistic?
+In the **EMF method**, Z_{s} is found from the OC and SC tests at the same field current. On short circuit the flux is small (unsaturated), but the OC voltage used may be from the saturated region. Z_{s} is therefore larger than its saturated working value, and the whole armature reaction is treated as a voltage drop (reactance), giving a **higher E_{0} and higher regulation than actual: pessimistic**. In the **MMF method** the leakage reactance drop is also treated as an MMF and added at the field side, where the OCC flattens because of saturation. This gives a **lower E_{0} and lower regulation than actual: optimistic**. The **ZPF method** treats the leakage drop as a voltage and the armature reaction as an MMF, so it is the most accurate.
+
+## Numerical
+Q: In the OC test of a 3-phase star alternator, a field current of 10 A gives 400 V (line). On short circuit, the same field current gives 200 A. R_{a} = 0.1 Ω/phase. Find Z_{s} and X_{s}.
+S: E_{oc}(ph) = 400/√3 = 230.9 V
+S: Z_{s} = 230.9/200 = **1.155 Ω**
+S: X_{s} = √(1.155^{2} − 0.1^{2}) = **1.15 Ω**
+Q: By the MMF method, the field current needed for rated voltage (from the OCC) is 25 A and for rated current on SC is 20 A. Find the total field current at 0.8 pf lagging.
+S: sinφ = 0.6
+S: I_{f} = √(25^{2} + 20^{2} + 2 × 25 × 20 × 0.6) = √(625 + 400 + 600) = √1625 = **40.3 A**
+S: Read E_{0} for 40.3 A from the OCC, then regulation = (E_{0} − V)/V.
+
+## Quiz
+? The synchronous impedance method of finding regulation gives
+- the exact value
++ a value higher than actual (pessimistic)
+- a value lower than actual (optimistic)
+- negative values always
+? The SCC of an alternator is a straight line because
+- R_a is small
++ the iron stays unsaturated due to demagnetising armature reaction
+- speed is constant
+- the field is weak
+? In the Potier triangle, the vertical side CF represents
++ leakage reactance drop I·X_L
+- armature reaction
+- I·R_a
+- synchronous reactance drop
+? Which method allows for saturation by adding a saturation increment?
+- EMF
+- MMF
+- ZPF
++ ASA
+? The ZPF test is performed by loading the alternator with
+- a resistive load
++ a purely inductive load (or an under-excited synchronous motor)
+- a capacitor bank only
+- a short circuit
+
+## Questions
+Q: Explain the synchronous impedance method of determining voltage regulation. Why is it called the pessimistic method? [7]
+A: OC + SC tests, Z_{s} = E_{oc}/I_{sc}, X_{s}, E_{0} formula, steps, OCC/SCC graph, reason for pessimism.
+Q: Explain the Potier (ZPF) method of finding regulation with the construction of the Potier triangle. [7]
+A: Tests; Potier triangle steps; X_{L}; E = V + I(R_{a} + jX_{L}); field current addition; E_{0} from OCC.
+Q: Compare the EMF, MMF, ZPF and ASA methods of finding regulation. [7]
+A: Basis, assumptions, accuracy (pessimistic/optimistic/accurate), tests needed.
+
+## Remember
+**"EMF = Exaggerates (pessimistic), MMF = Minimises (optimistic), ZPF = Zero-error (accurate), ASA = Adds Saturation"**.

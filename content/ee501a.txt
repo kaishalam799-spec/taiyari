@@ -1,0 +1,346 @@
+=== LESSON em2-01 | EE501 | 1 | DC machine: construction, excitation types, lap & wave winding
+> Every Unit-I/II answer starts from this picture. Learn the parts once, reuse them all semester.
+
+## Concept
+A DC machine converts mechanical energy to DC electrical energy (generator) or the reverse (motor). The **same machine** does both: only the direction of power flow changes.
+
+It has two magnetic circuits that meet across a small **air gap**: the **field system** (stationary, makes the flux) and the **armature** (rotating, carries the conductors in which EMF is induced). The **commutator** with **brushes** is a mechanical rectifier: the EMF in each conductor is alternating, but the brushes always pick it off with the same polarity, so the output is DC.
+
+## Key points
+- **Yoke**: outer frame of cast iron/steel. Gives mechanical support and carries half the pole flux (return path).
+- **Poles + pole shoes**: laminated. Pole shoe spreads flux over the air gap and holds the field coil.
+- **Field winding**: copper coils on the poles; DC through them makes N and S poles alternately.
+- **Armature core**: cylindrical, made of 0.35–0.5 mm **silicon-steel laminations** to cut eddy-current and hysteresis loss. Slots on its surface hold the conductors.
+- **Armature winding**: lap or wave (see below).
+- **Commutator**: hard-drawn copper segments insulated from each other by **mica**. Converts alternating EMF to unidirectional.
+- **Brushes**: carbon/graphite, held by brush holders with springs; collect current from the commutator.
+- **Bearings, shaft, end covers**: ball/roller bearings for small machines.
+
+**Methods of excitation**
+- **Separately excited**: field fed from an independent DC source.
+- **Self excited – shunt**: field across the armature (many turns, thin wire, high resistance).
+- **Self excited – series**: field in series with armature (few turns, thick wire, low resistance).
+- **Compound**: both shunt and series fields. **Long shunt** (shunt across armature + series field) or **short shunt** (shunt across armature only). **Cumulative** (fluxes aid) or **differential** (fluxes oppose).
+
+## Formulas
+A = P :: number of parallel paths, **lap** winding
+A = 2 :: number of parallel paths, **wave** winding (any number of poles)
+Y_{B} − Y_{F} = ±2 :: lap winding (back pitch − front pitch); + progressive, − retrogressive
+Y_{A} = (Y_{B} + Y_{F})/2 = (Z ± 2)/P :: wave winding average pitch (must be a whole number)
+Y_{C} = ±1 (lap), Y_{C} = (C ± 1)/(P/2) (wave) :: commutator pitch, C = number of segments
+
+## Diagram: Construction of a 2-pole DC machine (cross-section)
+<svg viewBox='0 0 320 240'>
+<circle cx='130' cy='120' r='100'/><circle cx='130' cy='120' r='86'/>
+<path d='M110 34 L110 62 L92 70 Q130 64 168 70 L150 62 L150 34'/>
+<path d='M110 206 L110 178 L92 170 Q130 176 168 170 L150 178 L150 206'/>
+<rect x='100' y='40' width='10' height='18' class='a'/><rect x='150' y='40' width='10' height='18' class='a'/>
+<rect x='100' y='182' width='10' height='18' class='a'/><rect x='150' y='182' width='10' height='18' class='a'/>
+<circle cx='130' cy='120' r='44'/><circle cx='130' cy='120' r='18'/><circle cx='130' cy='120' r='4' class='f'/>
+<circle cx='96' cy='104' r='3' class='f'/><circle cx='164' cy='104' r='3' class='f'/><circle cx='96' cy='136' r='3'/><circle cx='164' cy='136' r='3'/>
+<rect x='104' y='116' width='9' height='8' class='a'/><rect x='147' y='116' width='9' height='8' class='a'/>
+<text x='124' y='54'>N</text><text x='125' y='196'>S</text>
+<line x1='215' y1='48' x2='236' y2='40'/><text x='240' y='42'>Yoke</text>
+<line x1='160' y1='66' x2='236' y2='64'/><text x='240' y='67'>Pole shoe</text>
+<line x1='160' y1='50' x2='236' y2='88'/><text x='240' y='92'>Field coil</text>
+<line x1='170' y1='108' x2='236' y2='114'/><text x='240' y='117'>Armature</text>
+<line x1='156' y1='122' x2='236' y2='140'/><text x='240' y='143'>Brush</text>
+<line x1='146' y1='128' x2='236' y2='166'/><text x='240' y='169'>Commutator</text>
+<line x1='134' y1='122' x2='236' y2='192'/><text x='240' y='195'>Shaft</text>
+<line x1='152' y1='88' x2='236' y2='216'/><text x='240' y='219'>Air gap</text>
+</svg>
+tip: Draw the yoke as two circles, the poles top and bottom, the armature in the middle. Label at least 8 parts with straight leader lines on one side. Neat labels earn the marks.
+
+## Diagram: Excitation: shunt, series and compound connections
+<svg viewBox='0 0 330 150'>
+<circle cx='40' cy='60' r='16'/><text x='35' y='64'>A</text>
+<line x1='40' y1='44' x2='40' y2='20'/><line x1='40' y1='76' x2='40' y2='100'/>
+<line x1='40' y1='20' x2='90' y2='20'/><line x1='40' y1='100' x2='90' y2='100'/>
+<path d='M80 20 v10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v30' class='a'/>
+<text x='14' y='132'>Shunt</text><text x='86' y='64'>R_sh</text>
+<circle cx='150' cy='60' r='16'/><text x='145' y='64'>A</text>
+<line x1='150' y1='76' x2='150' y2='100'/><line x1='150' y1='100' x2='205' y2='100'/>
+<line x1='150' y1='44' x2='150' y2='20'/>
+<path d='M150 20 h8 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 h7' class='a'/>
+<text x='128' y='132'>Series</text>
+<circle cx='255' cy='60' r='16'/><text x='250' y='64'>A</text>
+<line x1='255' y1='76' x2='255' y2='100'/><line x1='255' y1='100' x2='320' y2='100'/>
+<line x1='255' y1='44' x2='255' y2='20'/>
+<path d='M255 20 h8 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 h7 h20' class='a'/>
+<path d='M300 20 v10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 a5 5 0 0 1 0 10 v20' class='a'/>
+<text x='226' y='132'>Long-shunt compound</text>
+</svg>
+tip: Shunt field drawn with many loops (many turns, thin wire); series field with few loops. In long shunt the shunt field is across armature + series field.
+
+## Answer: Compare lap and wave winding
+- **Parallel paths**: lap A = P; wave A = 2 always.
+- **Current & voltage**: lap suits **high current, low voltage** machines; wave suits **high voltage, low current**.
+- **Brushes**: lap needs as many brushes as poles; wave needs only two (more may be used).
+- **Pitch rule**: lap Y_{B} − Y_{F} = ±2; wave Y_{A} = (Z ± 2)/P.
+- **Extra parts**: lap needs **equalizer rings** (to equalize unequal path EMFs and prevent circulating current through brushes); wave may need **dummy coils** when the pitch rule is not met.
+- **Cost**: wave uses fewer conductors for the same voltage, so it is cheaper for small machines.
+
+## Quiz
+? Number of parallel paths in a 6-pole wave-wound DC machine is
+- 6
++ 2
+- 3
+- 12
+= Wave winding always has A = 2, whatever the number of poles.
+? The armature core is laminated mainly to reduce
+- copper loss
++ eddy-current loss
+- friction loss
+- hysteresis loss only
+= Thin insulated laminations break eddy-current paths. Silicon steel cuts hysteresis loss.
+? Commutator segments are insulated from each other by
+- paper
++ mica
+- rubber
+- PVC
+? Equalizer rings are used in
++ lap winding
+- wave winding
+- both
+- neither
+= Unequal flux under poles makes lap paths have unequal EMFs; equalizers carry the circulating current instead of the brushes.
+? In a short-shunt compound machine, the shunt field is connected across
++ the armature only
+- the armature and series field together
+- the load only
+- the series field only
+
+## Questions
+Q: With a neat sketch explain the construction of a DC machine. State the function and material of each part. [7]
+A: Cross-section diagram + yoke, poles/shoes, field winding, armature core (laminated Si-steel), armature winding, commutator (Cu + mica), brushes (carbon), bearings. One line of function and material for each.
+Q: Classify DC generators by method of excitation, with circuit diagrams. [7]
+A: Separately excited, and self excited: shunt, series, compound (long/short shunt, cumulative/differential). Draw each circuit and write the current relations, e.g. shunt I_{a} = I_{L} + I_{sh}.
+Q: Differentiate between lap and wave winding. Why are equalizer rings and dummy coils needed? [7]
+A: Use the comparison table above, then 2 lines each on equalizer rings and dummy coils.
+
+## Remember
+**"Lap = Lots of paths, Low voltage. Wave = Way fewer paths (2), high voltage."**
+
+=== LESSON em2-02 | EE501 | 1 | EMF equation, armature reaction and commutation
+> The EMF equation is in almost every numerical. Armature reaction and commutation make a 14-mark question.
+
+## Concept
+**EMF equation.** Each conductor cuts a flux of Pφ in one revolution. With N rpm, one revolution takes 60/N seconds, so the average EMF per conductor is PφN/60. The Z conductors are split into A parallel paths, so each path has Z/A conductors in series: **E = PφZN/(60A)**.
+
+**Armature reaction** is the effect of the armature's own magnetic field on the main field. When load current flows in the armature, the armature MMF acts at 90° (electrical) to the main field. This has two effects:
+- **Cross-magnetising**: distorts the flux, weakening one pole tip and strengthening the other. The **magnetic neutral axis (MNA)** shifts in the direction of rotation for a generator (against rotation for a motor).
+- **Demagnetising**: if the brushes are shifted to the new MNA, part of the armature MMF directly opposes the main field and reduces the flux, so the EMF falls.
+
+**Commutation** is the reversal of current in a coil while it is short-circuited by a brush. The current must go from +I to −I in the very short commutation time T_{c}. The coil's self-inductance opposes this change and induces a **reactance voltage** L·2I/T_{c}. If the reversal is not finished in time, the leftover current jumps as a spark at the brush trailing edge: **sparking**.
+
+## Key points
+**Limiting armature reaction**
+- **Compensating winding** in slots on the pole faces, in series with the armature, with opposite current: cancels cross-magnetisation under the poles. Used in large machines and fast load changes.
+- **Interpoles** (commutating poles) between main poles, in series with the armature: neutralise armature reaction in the commutating zone.
+- High reluctance at **pole tips**: chamfered pole shoes, or laminations with alternate projections, so the cross flux meets more reluctance.
+- Strong main field relative to armature MMF.
+
+**Improving commutation**
+- **Resistance commutation**: high-resistance **carbon brushes**; the contact resistance forces the current to reverse.
+- **EMF (voltage) commutation**: inject an EMF that opposes the reactance voltage, by **interpoles** (best method, polarity: in a generator an interpole has the polarity of the **next main pole ahead** in the direction of rotation; in a motor, of the main pole just behind) or by **brush shift** to the MNA (only good for a fixed load).
+
+## Formulas
+E = PφZN / (60A) :: generated EMF (V); φ in Wb, N in rpm
+E ∝ φN :: for a given machine
+AT_{d} per pole = Z I_{c} θ_{m}/360 :: demagnetising ampere-turns (θ_{m} = brush shift in mechanical degrees, I_{c} = I_{a}/A)
+AT_{c} per pole = Z I_{c} (1/(2P) − θ_{m}/360) :: cross-magnetising ampere-turns
+E_{r} = L · 2I_{c} / T_{c} :: reactance voltage (linear commutation)
+T_{c} = W_{b} / v_{c} :: commutation time = brush width / commutator peripheral speed
+
+## Diagram: Armature reaction: shift of MNA from GNA
+<svg viewBox='0 0 320 200'>
+<circle cx='110' cy='100' r='60'/>
+<line x1='110' y1='30' x2='110' y2='170' class='d'/><text x='96' y='24'>GNA</text>
+<line x1='140' y1='38' x2='80' y2='162' class='a'/><text x='142' y='34' class='lab'>MNA</text>
+<text x='30' y='104'>N</text><text x='182' y='104'>S</text>
+<line x1='40' y1='100' x2='180' y2='100'/><path d='M180 100 l-8 -4 v8 z' class='f'/>
+<path d='M150 60 a50 50 0 0 1 16 30' /><path d='M166 90 l-1 -9 l-6 5 z' class='f'/>
+<text x='168' y='68'>rotation</text><text x='116' y='96'>θ</text>
+<line x1='220' y1='150' x2='300' y2='150'/><path d='M300 150 l-8 -4 v8 z' class='f'/><text x='270' y='166'>F_m</text>
+<line x1='220' y1='150' x2='220' y2='80'/><path d='M220 80 l-4 8 h8 z' class='f'/><text x='196' y='96'>F_A</text>
+<line x1='220' y1='150' x2='300' y2='80' class='a'/><path d='M300 80 l-9 2 l5 6 z' class='af'/><text x='276' y='74' class='lab'>F_r</text>
+</svg>
+tip: Left: GNA (vertical, dashed) and MNA shifted by θ in the direction of rotation (generator). Right: main field F_m, armature field F_A at 90°, resultant F_r. The MNA is always perpendicular to F_r.
+
+## Diagram: Commutation: current reversal in a coil
+!graph w=320 h=150 x=0:1 ymin=-1.15 ymax=1.15 xl=t→T_c yl=i
+c 1-2*x | a | linear (ideal) | 0.42
+c 1-2*x**2.2 | d | delayed (under) | 0.75
+c 1-2*x**0.55 | thin | over | 0.12
+h 1 | +I
+h -1 | −I
+tip: Linear = ideal. Delayed (under-commutation) leaves current unreversed at the end, which causes sparking at the trailing brush edge. Over-commutation reverses too early.
+
+## Answer: What is armature reaction? Explain its effects and the methods to reduce them.
+**Definition**: the effect of the magnetic field set up by the armature current on the distribution of the main-field flux.
+**Effects**: (1) cross-magnetising: flux distortion and MNA shift; (2) demagnetising: net flux falls, so the terminal voltage falls (generator) or the speed rises (motor); (3) higher flux density at one pole tip, so iron loss rises; (4) sparking at the brushes, because the coil under commutation now cuts flux.
+**Draw** the GNA/MNA diagram and the mmf vector diagram.
+**Remedies**: compensating winding, interpoles, high-reluctance pole tips, brush shift (small machines only).
+Write the AT_{d} and AT_{c} formulas to get full marks.
+
+## Numerical
+Q: A 4-pole, lap-wound DC generator has 500 conductors and a flux of 0.02 Wb per pole. Find the EMF at 1000 rpm. What would it be if the winding were wave?
+S: Lap: A = P = 4. E = PφZN/(60A) = 4 × 0.02 × 500 × 1000 / (60 × 4)
+S: E = 40000/240 = **166.7 V**
+S: Wave: A = 2, so E = 40000/120 = **333.3 V** (double, since there are half as many paths).
+Q: A 4-pole wave-wound generator has 480 conductors and an armature current of 100 A. The brushes are shifted 10° (mechanical). Find the demagnetising and cross-magnetising AT per pole.
+S: Wave: A = 2, so I_{c} = 100/2 = 50 A.
+S: AT_{d} = Z I_{c} θ_{m}/360 = 480 × 50 × 10/360 = **666.7 AT**
+S: AT_{c} = Z I_{c}(1/(2P) − θ_{m}/360) = 480 × 50 × (1/8 − 10/360) = 24000 × (0.125 − 0.0278) = **2333.3 AT**
+
+## Quiz
+? Armature reaction in a DC generator shifts the MNA
++ in the direction of rotation
+- against the direction of rotation
+- it does not shift
+- by 90° always
+= Generator: forward. Motor: backward.
+? Interpoles are connected
+- in parallel with the armature
++ in series with the armature
+- in series with the shunt field
+- across the supply
+= They must carry armature current so that their strength follows the load.
+? Compensating windings are placed
+- on the interpoles
++ in slots on the main pole faces
+- on the yoke
+- on the commutator
+? The voltage that opposes current reversal during commutation is called
+- back EMF
++ reactance voltage
+- residual voltage
+- brush drop
+? Carbon brushes help commutation mainly because of their
+- low cost
++ high contact resistance
+- low friction only
+- magnetic property
+
+## Questions
+Q: Derive the EMF equation of a DC machine. [7]
+A: Flux cut per revolution = Pφ; time per revolution = 60/N; average EMF per conductor = PφN/60; conductors in series per path = Z/A; so E = PφZN/(60A). State lap and wave values of A.
+Q: Explain the process of commutation. What are the causes of bad commutation and how is it improved? [7]
+A: Coil short-circuited by the brush, current reverses from +I to −I in T_{c}; reactance voltage opposes it and causes sparking. Remedies: resistance commutation (carbon brushes), EMF commutation (interpoles, brush shift). Draw the current-time curve.
+Q: Why are interpoles preferred to brush shifting? State the polarity of interpoles for a generator. [4]
+A: Interpole strength follows the load automatically (series connection), brush shift is right for one load only. Generator: same polarity as the next main pole in the direction of rotation.
+
+## Remember
+EMF: **"P-Phi-Z-N over 60-A"**. Interpole polarity, generator: **"next pole ahead"**; motor: **"pole behind"**.
+
+=== LESSON em2-03 | EE501 | 1 | DC generator characteristics, Metadyne & Amplidyne, PMDC and BLDC motors
+> Characteristic curves are guaranteed diagrams. Amplidyne and BLDC come as short notes.
+
+## Concept
+Three curves describe a DC generator:
+- **OCC / magnetisation curve**: E_{0} vs I_{f} at no load and constant speed. It starts from the **residual voltage**, rises linearly, then bends over as the iron **saturates**.
+- **Internal characteristic**: E (generated EMF) vs I_{a}. It is lower than the no-load EMF because of armature reaction.
+- **External characteristic**: terminal V vs load current I_{L}. It is lower again by the I_{a}R_{a} drop (and brush drop).
+
+**Voltage build-up of a shunt generator**: residual flux gives a small EMF, which sends current through the field, which raises the flux, and so on. Build-up stops where the **field-resistance line** (V = I_{f}R_{f}) cuts the OCC.
+**Conditions for build-up**: (1) residual magnetism must exist; (2) field current must **aid** the residual flux (correct field connection); (3) field resistance must be **less than the critical resistance**; (4) speed must be **above the critical speed**.
+
+**Critical field resistance** = slope of the tangent to the OCC at its linear part. Above it the generator does not build up.
+
+## Key points
+- **Separately excited**: V falls slightly with load (armature reaction + I_{a}R_{a}).
+- **Shunt**: V falls more, because a lower V means a lower I_{f}. Past a maximum load the curve **turns back**, and the short-circuit current is small.
+- **Series**: V rises with load (the field current is the load current). Used as a **booster** in DC lines.
+- **Cumulative compound**: over-, flat- or under-compounded depending on series turns. Flat compound gives the same V at no load and full load.
+- **Differential compound**: V falls steeply. Used for **arc welding** (near constant current).
+- **Amplidyne**: a **cross-field** DC generator with its quadrature brushes **short-circuited**. A tiny control-field current makes a large quadrature flux, which induces the output across the direct-axis brushes. A **compensating winding** cancels the direct-axis armature reaction. Power gain of 10,000 to 100,000. Used in position control, gun control, ship steering, and voltage regulation of big generators.
+- **Metadyne**: a cross-field machine with two pairs of brushes, where the armature itself gives most of the excitation. The basic metadyne (metadyne transformer) gives a **constant-current** output. The amplidyne is a special metadyne.
+- **PMDC motor**: **permanent-magnet poles** (ferrite, Alnico, rare-earth) replace the field winding. No field copper loss, small size, linear speed-torque curve, high efficiency. But the flux is fixed, so speed control is by armature voltage only, and too much armature current can demagnetise the poles. Used in toys, wipers, car blowers and computer drives.
+- **BLDC motor**: an "inside-out" DC motor. **PM rotor**, three-phase winding on the **stator**, with **electronic commutation** (an inverter switched from **Hall sensors** or back-EMF sensing) in place of brushes. No sparking and little maintenance. It has high efficiency and a high power-to-weight ratio, and its back EMF is trapezoidal. Used in fans, drones, EVs, HDDs and pumps.
+
+## Formulas
+V = E − I_{a}R_{a} − brush drop :: generator terminal voltage
+I_{a} = I_{L} + I_{sh} :: shunt generator
+R_{c} = slope of OCC tangent :: critical field resistance
+N_{c} = N × (R_{f}/R_{c}) :: critical speed for a given field resistance
+
+## Diagram: OCC with field-resistance line and critical resistance
+!graph w=320 h=170 x=0:1.2 ymin=0 ymax=1.25 xl=I_f yl=E₀
+c 0.06+1.05*tanh(2.2*x) | a | OCC | 0.9
+c 0.75*x | thin | R_f line
+c 0.06+2.31*x | d | R_c (tangent) | 0.35
+t 0.02 0.16 | residual
+tip: OCC starts at residual voltage (not zero). The point where the R_f line cuts the OCC gives the no-load voltage. The tangent at the origin is R_c.
+
+## Diagram: External characteristics of DC generators
+!graph w=320 h=170 x=0:1 ymin=0 ymax=1.3 xl=I_L yl=V
+c 1+0.18*x | b | over-compound
+c 1+0.06*x-0.06*x*x | thin | flat | 0.5
+c 1-0.08*x | thin | sep. excited
+c 1-0.25*x-0.1*x*x | a | shunt
+c 1-0.75*x | d | differential
+c 0.1+1.2*x-0.4*x*x | d | series | 0.25
+tip: Five or six curves on one graph is the classic answer. Mark the rated load line; flat compound gives equal V at no load and full load.
+
+## Diagram: Amplidyne principle
+<svg viewBox='0 0 320 180'>
+<circle cx='170' cy='90' r='38'/><text x='158' y='94'>Arm</text>
+<rect x='164' y='44' width='12' height='8' class='a'/><rect x='164' y='128' width='12' height='8' class='a'/>
+<path d='M170 44 v-24 h80 v140 h-80 v-24' class='a'/><text x='254' y='94' class='lab'>q-axis</text><text x='254' y='106' class='lab'>shorted</text>
+<rect x='124' y='84' width='8' height='12'/><rect x='208' y='84' width='8' height='12'/>
+<line x1='124' y1='90' x2='96' y2='90'/>
+<path d='M96 90 v-10 a5 5 0 0 0 0 -10 a5 5 0 0 0 0 -10 v-10 h-56' class='d'/><text x='60' y='72'>comp.</text>
+<line x1='216' y1='90' x2='232' y2='90'/><path d='M232 90 v40 h-192'/>
+<path d='M40 50 v20'/><path d='M40 110 v20'/><rect x='30' y='70' width='20' height='40'/><text x='34' y='94'>Load</text>
+<path d='M110 170 h8 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 a5 5 0 0 1 10 0 h8'/><text x='184' y='172'>control field (d-axis)</text>
+<text x='56' y='146'>output (d-axis brushes)</text>
+</svg>
+tip: Small control field on d-axis; q-axis brushes shorted, giving a big q-axis flux; output taken from d-axis brushes; compensating winding in series with output.
+
+## Answer: Write short notes on the Amplidyne.
+An amplidyne is a **rotating DC power amplifier** (a special cross-field metadyne). **Construction**: an ordinary DC armature, a commutator with two pairs of brushes at 90°, a small control field winding and a compensating winding. **Working**: a small control current I_{c} produces a d-axis flux φ_{c}. Rotation induces a small EMF across the q-axis brushes, which are short-circuited, so a large q-axis current flows. This current produces a strong q-axis flux φ_{q}, and rotation in φ_{q} induces the output EMF across the d-axis brushes. The output current's armature reaction opposes φ_{c}, so a **compensating winding** in series with the load cancels it. **Gain**: 10^{4}–10^{5}. **Uses**: closed-loop speed/position control, voltage regulators, and gun-turret, radar and elevator control.
+
+## Numerical
+Q: A shunt generator gives 250 V on open circuit at 1000 rpm with a field resistance of 100 Ω. From the OCC, the critical resistance at 1000 rpm is 150 Ω. Find the critical speed when the field resistance is 100 Ω.
+S: The critical resistance is proportional to speed, so R_{c} at N = 150 × N/1000.
+S: Build-up just fails when R_{f} = R_{c}: 100 = 150 × N_{c}/1000
+S: N_{c} = **666.7 rpm**. Below this speed the generator will not build up.
+
+## Quiz
+? A DC shunt generator fails to build up. Which is NOT a likely reason?
+- no residual magnetism
+- field resistance above critical
+- reversed field connection
++ load connected is very light
+= A heavy load (low R) can stop build-up; a very light load does not.
+? Which generator is used as a booster?
+- shunt
++ series
+- differential compound
+- separately excited
+? An amplidyne's quadrature-axis brushes are
+- open circuited
++ short circuited
+- connected to load
+- connected to control field
+? In a BLDC motor, commutation is done by
+- carbon brushes
++ electronic switches controlled by rotor-position sensors
+- slip rings
+- centrifugal switch
+? Differentially compound generators are suitable for
+- lighting
++ arc welding
+- battery charging
+- boosters
+
+## Questions
+Q: Explain the process of voltage build-up in a DC shunt generator. Define critical field resistance and critical speed. [7]
+A: Residual flux, then small EMF, then field current aids the flux, then cumulative rise until the R_{f} line meets the OCC. Four conditions. R_{c} = slope of the tangent; N_{c} = speed at which the given R_{f} becomes critical. Draw OCC with lines.
+Q: Draw and explain the external characteristics of shunt, series and compound generators. [7]
+A: One graph with all curves; reasons: shunt falls (I_{a}R_{a}, armature reaction, reduced I_{f}); series rises; compound depends on series turns.
+Q: Write short notes on (a) Metadyne (b) BLDC motor (c) PMDC motor. [7]
+A: 3–4 lines each with a key diagram (BLDC block: DC supply, inverter, stator, PM rotor, Hall sensor feedback).
+
+## Remember
+Build-up conditions: **"R-R-R-S"**: Residual flux, Right connection, Resistance below critical, Speed above critical.

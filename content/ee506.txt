@@ -1,0 +1,353 @@
+=== LESSON ml-01 | EE506 | 1 | MATLAB basics: desktop, files, operators, variables, arrays, built-in functions, control structures, I/O
+> For the MATLAB lab/viva: know the desktop, array operations (the dot operators!) and loops. Type each example once on a PC or MATLAB Online.
+
+## Concept
+**MATLAB** (MATrix LABoratory) is a numerical computing environment where **every variable is a matrix**. It's used for simulation, data analysis, plotting, control systems and (with Simulink) block-diagram modelling.
+
+**Basic simulation mechanism**: build a mathematical model (equations), solve it numerically (step by step in time, or algebraically), then visualise the results. **Simulation tools**: MATLAB (scripts, functions), **Simulink** (graphical block diagrams), and toolboxes (Control System, Signal Processing, Simscape Electrical).
+
+**Starting and ending**: double-click the icon (or `matlab` in a terminal); type `quit` or `exit` to close.
+
+**MATLAB desktop windows**
+- **Command Window**: type commands at the `>>` prompt.
+- **Workspace**: the variables currently in memory (name, value, size).
+- **Current Folder**: the files in the working directory.
+- **Command History**: previous commands.
+- **Editor**: write and debug scripts and functions.
+- **Help Browser**: `help sin` (short help), `doc sin` (full page), `lookfor keyword`.
+
+**Types of files**
+- **.m**: script or function files.
+- **.mat**: binary data files (`save`, `load`).
+- **.fig**: figure files.
+- **.slx/.mdl**: Simulink models.
+- **.mlx**: live scripts.
+
+**Command input assistance**: Tab completion, ↑ arrow to recall previous commands, function hints, `;` at the end to suppress output, `%` for comments, `...` to continue a line, `clc` (clear screen), `clear` (clear variables), `who/whos` (list variables).
+
+**Operators and special characters**
+- Arithmetic: `+ - * / \ ^`. **Element-wise**: `.* ./ .^` (use them for arrays!).
+- Relational: `== ~= < > <= >=`. Logical: `& | ~ && ||`.
+- Special: `:` (colon, ranges), `'` (transpose), `[ ]` (build matrices), `;` (new row / suppress), `,` (separate), `pi`, `i/j` (√−1), `Inf`, `NaN`, `eps`, `ans`.
+
+**Variables and arrays**: names start with a letter and are case-sensitive; no declaration needed.
+- Row vector: `x = [1 2 3]`. Column: `y = [1; 2; 3]`.
+- Range: `t = 0:0.1:1` (start:step:end). `linspace(0, 1, 11)`.
+- Matrix: `A = [1 2; 3 4]`. Element: `A(2,1)`. Row: `A(1,:)`. Column: `A(:,2)`.
+- Special matrices: `zeros(m,n)`, `ones`, `eye(n)`, `rand`, `magic(n)`.
+
+**Handling arrays**: `size`, `length`, `numel`, `reshape`, concatenation `[A B]`, deleting `A(:,1) = []`, `sum`, `prod`, `max`, `min`, `sort`, `find`, `mean`, `cumsum`.
+
+**Useful built-in functions**: `sqrt, exp, log, log10, abs, angle, real, imag, conj, round, floor, ceil, rem, mod, sin, cos, tan, asin, det, inv, rank, eig, trace, transpose, roots, poly, polyval, conv, deconv`.
+
+**Control structures**
+| if x > 0
+|     disp('positive')
+| elseif x == 0
+|     disp('zero')
+| else
+|     disp('negative')
+| end
+|
+| for k = 1:5
+|     s(k) = k^2;
+| end
+|
+| while err > 1e-6
+|     ...
+| end
+|
+| switch day
+|     case 1, disp('Mon')
+|     otherwise, disp('other')
+| end
+`break` exits a loop; `continue` skips to the next iteration.
+
+**Input/output commands**: `x = input('Enter R: ')`, `disp(x)`, `fprintf('V = %.2f V\n', V)`, `num2str`, `sprintf`.
+
+**File handling**: `save data.mat A B`, `load data.mat`, `fid = fopen('out.txt','w'); fprintf(fid, ...); fclose(fid);`, `fscanf`, `xlsread/readmatrix`, `writematrix`, `csvread`.
+
+## Formulas
+A*B :: matrix multiplication (inner dimensions must match)
+A.*B :: element-by-element multiplication
+A\b :: solve A x = b (preferred over inv(A)*b)
+x = start:step:end :: colon range
+
+## Diagram: MATLAB desktop layout
+<svg viewBox='0 0 320 180'>
+<rect x='10' y='10' width='300' height='160'/>
+<rect x='10' y='10' width='300' height='18' class='thin'/><text x='16' y='23'>Toolstrip: HOME · PLOTS · APPS · EDITOR</text>
+<rect x='10' y='28' width='70' height='142' class='a'/><text x='14' y='44' class='lab'>Current</text><text x='14' y='56' class='lab'>Folder</text>
+<rect x='80' y='28' width='160' height='142'/><text x='112' y='90'>Command Window</text><text x='112' y='106'>&gt;&gt; x = 5;</text>
+<rect x='240' y='28' width='70' height='80' class='a'/><text x='244' y='44' class='lab'>Workspace</text><text x='244' y='60'>x  5</text>
+<rect x='240' y='108' width='70' height='62'/><text x='244' y='124'>Command</text><text x='244' y='136'>History</text>
+</svg>
+tip: In the viva, name the windows and say what each does. The Editor opens as a separate tab or window for .m files.
+
+## Answer: Explain the difference between matrix and array (element-wise) operations in MATLAB, with examples.
+**Matrix operations** follow linear algebra rules: `A*B` is matrix multiplication (columns of A must equal rows of B); `A^2` = A*A (A must be square); `A/B` = A*inv(B); `A\b` solves the linear system Ax = b. **Array operations** act **element by element** on arrays of the **same size**, written with a dot: `A.*B`, `A./B`, `A.^2`. Example: `x = [1 2 3]; x.^2` gives `[1 4 9]`, while `x^2` gives an error (x is not square). In electrical work, use `.^` and `.*` when computing over a time vector, e.g. `v = Vm*sin(w*t); p = v.*i;`. Addition/subtraction is the same for both.
+
+## Numerical
+Q: Write MATLAB commands to solve 2x + y = 5, x − 3y = −1.
+S: `A = [2 1; 1 -3]; b = [5; -1]; x = A\b`
+S: Result: x = **2**, y = **1** (check: 4 + 1 = 5, 2 − 3 = −1 ✓)
+Q: Find the sum of the squares of 1 to 10 using a for loop and in one line.
+S: Loop: `s = 0; for k = 1:10, s = s + k^2; end`
+S: One line: `s = sum((1:10).^2)` gives **385**
+
+## Quiz
+? Element-wise multiplication of arrays A and B is written as
+- A*B
++ A.*B
+- A x B
+- mult(A,B)
+? A semicolon at the end of a MATLAB statement
++ suppresses the output display
+- ends the program
+- starts a comment
+- creates a new matrix
+? Which command clears the Command Window?
+- clear
++ clc
+- close all
+- delete
+? t = 0:0.5:2 creates
++ [0 0.5 1 1.5 2]
+- [0 2]
+- [0.5 1 1.5]
+- 2 elements
+? The preferred way to solve A x = b is
++ x = A\b
+- x = b/A
+- x = A*b
+- x = b.*A
+
+## Questions
+Q: Explain the MATLAB desktop and the different types of files used in MATLAB. [7]
+A: Windows and their roles; .m, .mat, .fig, .slx, .mlx.
+Q: Explain the control structures available in MATLAB with examples. [7]
+A: if-elseif-else, for, while, switch, break/continue with code.
+Q: Write short notes on arrays and built-in functions in MATLAB. [4]
+A: Creation, indexing, colon, special matrices; common functions.
+
+## Remember
+**"Dot before the operator when you mean element-by-element: .* ./ .^"**
+
+=== LESSON ml-02 | EE506 | 2 | Plotting in MATLAB: plot, labels, multiple plots, legend, subplots, complex data, 2-D and 3-D plots
+> Every MATLAB experiment ends in a graph. Learn the plot-format-label pattern once.
+
+## Concept
+**The plot command**: `plot(x, y)` draws y against x (vectors of equal length). `plot(y)` plots against the index.
+
+**Formatting and labelling**
+- Line spec string: colour (`r g b k m c y`), marker (`o * + x s d`), line style (`- -- : -.`). Example: `plot(t, v, 'r--o')`.
+- `'LineWidth', 2`, `'MarkerSize', 6`.
+- `xlabel('Time (s)')`, `ylabel('Voltage (V)')`, `title('Half-wave output')`, `grid on`, `axis([0 0.04 -400 400])`, `text(x, y, 'label')`, `gtext`.
+
+**Multiple plots**
+- In one call: `plot(t, v, t, i)`.
+- `hold on` … `hold off` to add curves to the same axes.
+- `figure` opens a new window; `close all` closes them.
+- **`yyaxis left/right`** for two y-scales (e.g. voltage and current).
+
+**Legend**: `legend('v_s', 'v_o', 'Location', 'best')`.
+
+**Subplots**: `subplot(m, n, p)` divides the figure into an m × n grid and selects pane p. Example: `subplot(2,1,1); plot(t,v); subplot(2,1,2); plot(t,i);`.
+
+**Plotting complex data**: `plot(z)` for a complex vector plots imag vs real (useful for phasor diagrams and Nyquist plots). `compass(z)` and `feather` draw phasor arrows. `plot(real(z), imag(z))` does the same.
+
+**2-D plot types**: `plot`, `stem` (discrete signals), `stairs`, `bar`, `area`, `pie`, `hist/histogram`, `polarplot`, `semilogx`, `semilogy`, `loglog` (Bode plots), `errorbar`, `scatter`.
+
+**3-D plots**: `plot3(x, y, z)` (3-D line), and for surfaces: `[X, Y] = meshgrid(x, y); Z = ...; mesh(X, Y, Z)`, `surf`, `contour`, `surfc`. `view(az, el)` to rotate, `colorbar`, `shading interp`.
+
+**Plotting a function**: `fplot(@(x) sin(x)./x, [-10 10])`, or the symbolic `ezplot` (older). Anonymous function: `f = @(t) exp(-t).*sin(5*t);`.
+
+**Plot editor and interactive plotting**: in the figure window, the **Plot Tools** (`plottools`), Property Editor, data tips, zoom, pan, rotate 3-D, insert legend/labels, and **Export** (`saveas(gcf, 'fig1.png')`, `print -dpng`).
+
+## Formulas
+plot(x, y, 'LineSpec') :: basic 2-D plot
+subplot(m, n, p) :: m rows, n columns, p-th pane
+[X, Y] = meshgrid(x, y); surf(X, Y, Z) :: 3-D surface
+semilogx(f, 20*log10(abs(H))) :: Bode magnitude plot
+
+## Diagram: subplot(2,2,p) grid numbering
+<svg viewBox='0 0 300 160'>
+<rect x='20' y='10' width='120' height='64' class='a'/><text x='54' y='46' class='lab'>p = 1</text>
+<rect x='160' y='10' width='120' height='64'/><text x='194' y='46'>p = 2</text>
+<rect x='20' y='84' width='120' height='64'/><text x='54' y='120'>p = 3</text>
+<rect x='160' y='84' width='120' height='64'/><text x='194' y='120'>p = 4</text>
+</svg>
+tip: Panes are numbered row by row, left to right. subplot(2,2,3) selects the bottom-left pane.
+
+## Diagram: Typical lab result: v_s and half-wave rectified v_o with hold on
+!graph w=320 h=140 x=0:4*pi ymin=-1.15 ymax=1.15 xl=t yl=v
+c sin(x) | d | v_s ('b--') | 0.9
+c max(sin(x),0) | a | v_o ('r') | 0.15
+tip: This is what `plot(t,vs,'b--'); hold on; plot(t,vo,'r'); legend('v_s','v_o'); grid on` produces.
+
+## Answer: Write a MATLAB program to plot the voltage, current and instantaneous power of an RL circuit fed by a sinusoidal supply, using subplots.
+| f = 50; w = 2*pi*f; Vm = 325; R = 10; L = 0.05;
+| Z = R + 1j*w*L; Im = Vm/abs(Z); phi = angle(Z);
+| t = 0:1e-4:0.04;
+| v = Vm*sin(w*t);
+| i = Im*sin(w*t - phi);
+| p = v.*i;                       % element-wise!
+| subplot(3,1,1); plot(t, v, 'b'); grid on; ylabel('v (V)'); title('RL circuit');
+| subplot(3,1,2); plot(t, i, 'r'); grid on; ylabel('i (A)');
+| subplot(3,1,3); plot(t, p, 'k'); grid on; ylabel('p (W)'); xlabel('t (s)');
+| fprintf('Average power = %.1f W\n', mean(p));
+Explain each line: the impedance, the phase angle, the element-wise product, and that the average of p equals V_{rms}I_{rms}cosφ.
+
+## Numerical
+Q: What does `t = linspace(0, 0.02, 201)` create, and what is the time step?
+S: 201 points from 0 to 20 ms, so the step = 0.02/200 = **0.1 ms**
+Q: Write one line to plot a 3-D surface of z = x^{2} − y^{2} for x, y from −2 to 2.
+S: `[X,Y] = meshgrid(-2:0.1:2); surf(X, Y, X.^2 - Y.^2)` (a saddle surface)
+
+## Quiz
+? To draw a second curve on the same axes without erasing the first, use
++ hold on
+- figure
+- subplot
+- clf
+? subplot(3,1,2) selects
++ the middle of three stacked plots
+- the second column
+- the 3rd plot of 2
+- a 3-D plot
+? Which command creates a grid for 3-D surface plots?
++ meshgrid
+- linspace
+- grid on
+- surfgrid
+? For a Bode magnitude plot on a log-frequency axis, use
+- plot
++ semilogx
+- stem
+- polarplot
+? 'r--o' in plot means
++ red dashed line with circle markers
+- red solid line
+- rotate dash zero
+- random dots
+
+## Questions
+Q: Explain the plot command with formatting and labelling options. Write a program to plot sin and cos on the same graph with a legend. [7]
+A: plot syntax, line specs, xlabel/ylabel/title/grid/legend; `plot(t,sin(t),'r',t,cos(t),'b--'); legend('sin','cos')`.
+Q: Explain subplots, plotting of complex data and 3-D plots in MATLAB with examples. [7]
+A: subplot grid, compass/plot(z) for phasors, plot3/mesh/surf with meshgrid.
+Q: What is the plot editor? How is interactive plotting done? [4]
+A: plottools, property editor, data tips, zoom/pan/rotate, export.
+
+## Remember
+**Pattern: "plot → label → grid → legend"**: every lab graph needs xlabel, ylabel, title, grid on and legend.
+
+=== LESSON ml-03 | EE506 | 3 | MATLAB programming, debugging, functions, ODE solver, symbolic maths and electrical network applications
+> Mesh/nodal analysis with A\b, verifying network theorems, and an ODE for an RL/RC transient: the lab experiments you will be asked to write.
+
+## Concept
+**MATLAB editor**: create scripts (`edit myfile.m`), with syntax highlighting, smart indentation, a code analyser (orange/red warnings), sections (`%%`) that run separately, and Run (F5).
+
+**Scripts vs functions**
+- A **script** runs commands in the base workspace (shares variables).
+- A **function** has its own local workspace, inputs and outputs. It must be saved with the same file name as the function.
+| function [P, I] = power_calc(V, R)
+| % POWER_CALC  current and power in a resistor
+|     I = V./R;
+|     P = V.*I;
+| end
+Call: `[P, I] = power_calc(230, [10 20 50])`. Also **anonymous functions**: `f = @(x) x.^2 + 3*x;`.
+
+**Debugging**: set **breakpoints** (click beside the line number, or `dbstop`), Run, then Step (F10), Step In (F11), Continue (F5), inspect variables in the Workspace/hover, `dbquit`. Use `disp`/`fprintf` checks and `try … catch` for errors. Common errors: dimension mismatch (forgetting `.*`), undefined variable, index out of bounds.
+
+**Differential equation solver**: `ode45` (Runge-Kutta, non-stiff), `ode23`, `ode15s` (stiff).
+| % RL circuit: L di/dt + R i = V
+| R = 10; L = 0.1; V = 100;
+| f = @(t, i) (V - R*i)/L;
+| [t, i] = ode45(f, [0 0.05], 0);
+| plot(t, i); grid on; xlabel('t (s)'); ylabel('i (A)');
+The result rises to V/R = 10 A with τ = L/R = 10 ms. For second-order systems, write them as two first-order equations (state vector).
+
+**Symbolic mathematics** (Symbolic Math Toolbox): `syms t s R C`, `diff`, `int`, `limit`, `solve`, `dsolve`, `laplace`, `ilaplace`, `simplify`, `expand`, `factor`, `subs`, `pretty`, `fplot`.
+Example: `dsolve('Dy + 2*y = 4', 'y(0) = 0')` gives y = 2 − 2e^{−2t}. `ilaplace(1/(s*(s+2)))` gives (1 − e^{−2t})/2.
+
+**Basic electrical and network applications**
+- **Series-parallel circuits**: compute equivalent resistance/impedance with complex numbers (`1j`), currents, voltage division, power.
+- **Mesh analysis**: write [R][I] = [V] and solve `I = R\V`.
+- **Nodal analysis**: write [G][V] = [I] and solve `V = G\I`.
+- **Validation of network theorems**: compute the load current directly and by **Thevenin** (V_{th} = open-circuit voltage, R_{th} by sources killed), **Norton**, **superposition** (one source at a time, then add), and **maximum power transfer** (sweep R_{L} and plot P vs R_{L}: the peak occurs at R_{L} = R_{th}).
+
+## Formulas
+I = R\V :: mesh analysis solution
+V = G\I :: nodal analysis solution
+[t, y] = ode45(@(t,y) f(t,y), [t0 tf], y0) :: ODE solver call
+P_{L} = V_{th}^{2}R_{L}/(R_{th} + R_{L})^{2}, maximum at R_{L} = R_{th} :: maximum power transfer
+
+## Diagram: Two-mesh circuit for the mesh-analysis program
+<svg viewBox='0 0 320 150'>
+<line x1='30' y1='30' x2='30' y2='60'/><line x1='24' y1='60' x2='36' y2='60' class='b'/><line x1='27' y1='66' x2='33' y2='66'/><line x1='30' y1='66' x2='30' y2='120'/><text x='4' y='70'>10 V</text>
+<line x1='30' y1='30' x2='70' y2='30'/><rect x='70' y='24' width='40' height='12' class='a'/><text x='76' y='18' class='lab'>R1 = 2 Ω</text>
+<line x1='110' y1='30' x2='200' y2='30'/><rect x='200' y='24' width='40' height='12' class='a'/><text x='206' y='18' class='lab'>R2 = 4 Ω</text><line x1='240' y1='30' x2='280' y2='30'/>
+<line x1='150' y1='30' x2='150' y2='55'/><rect x='144' y='55' width='12' height='40' class='a'/><text x='160' y='80' class='lab'>R3 = 6 Ω</text><line x1='150' y1='95' x2='150' y2='120'/>
+<line x1='280' y1='30' x2='280' y2='60'/><line x1='274' y1='60' x2='286' y2='60' class='b'/><line x1='277' y1='66' x2='283' y2='66'/><line x1='280' y1='66' x2='280' y2='120'/><text x='288' y='70'>5 V</text>
+<line x1='30' y1='120' x2='280' y2='120'/>
+<path d='M70 90 a18 18 0 1 1 30 0' /><text x='80' y='100'>I1</text><path d='M200 90 a18 18 0 1 1 30 0' /><text x='210' y='100'>I2</text>
+</svg>
+tip: Mesh equations: (R1 + R3)I1 − R3·I2 = 10 and −R3·I1 + (R2 + R3)I2 = −5 (the 5 V source opposes I2 with this polarity).
+
+## Answer: Write a MATLAB program for mesh analysis of the two-mesh circuit and verify the current in R3.
+| R1 = 2; R2 = 4; R3 = 6; V1 = 10; V2 = 5;
+| R = [R1+R3, -R3; -R3, R2+R3];
+| V = [V1; -V2];
+| I = R\V;                      % mesh currents
+| I3 = I(1) - I(2);             % current through R3
+| fprintf('I1 = %.3f A, I2 = %.3f A, I_R3 = %.3f A\n', I(1), I(2), I3);
+Hand check: [8 −6; −6 10][I1; I2] = [10; −5]. det = 80 − 36 = 44. I1 = (100 − 30)/44 = **1.591 A**, I2 = (−40 + 60)/44 = **0.455 A**, I_{R3} = **1.136 A**. The same I_{R3} can be verified by superposition (10 V alone + 5 V alone) or by Thevenin's theorem across R3.
+
+## Numerical
+Q: Using Thevenin's theorem, verify I_{R3} for the circuit above.
+S: Remove R3. The two sources and R1, R2 form one loop: loop current = (10 − 5)/(2 + 4) = 0.833 A
+S: V_{th} = 10 − 2 × 0.833 = **8.333 V**; R_{th} = 2 ∥ 4 = **1.333 Ω**
+S: I_{R3} = 8.333/(1.333 + 6) = **1.136 A** ✓ (matches mesh analysis)
+Q: In the ode45 RL example (R = 10 Ω, L = 0.1 H, V = 100 V), what is the current at t = 10 ms?
+S: i = (V/R)(1 − e^{−t/τ}) = 10(1 − e^{−1}) = **6.32 A**
+
+## Quiz
+? A MATLAB function file must be saved
++ with the same name as the function
+- with any name
+- as a .mat file
+- in the Command Window
+? To pause execution at a line for debugging, you use
++ a breakpoint
+- a semicolon
+- a comment
+- clc
+? Which solver is the standard choice for non-stiff ODEs?
++ ode45
+- ode15s
+- fzero
+- lsim
+? For symbolic variables you first write
++ syms
+- var
+- symon
+- declare
+? Mesh currents are found from [R][I] = [V] using
++ I = R\V
+- I = V\R
+- I = R*V
+- I = V.*R
+
+## Questions
+Q: Distinguish between script files and function files in MATLAB. Write a function to compute the equivalent of n resistors in parallel. [7]
+A: Workspace, inputs/outputs, file naming; `function Req = par(R) Req = 1/sum(1./R); end`.
+Q: Write a MATLAB program for nodal analysis of a given network and verify Thevenin's theorem. [7]
+A: Build G and I matrices, `V = G\I`; compute V_{oc}, R_{th}, then I_{L} and compare.
+Q: Explain how to solve differential equations in MATLAB using ode45 and dsolve, with an RC circuit example. [7]
+A: Anonymous function dv/dt = (V − v)/(RC), ode45 call and plot; `dsolve('Dv = (V - v)/(R*C)', 'v(0) = 0')`.
+Q: Explain debugging in MATLAB. [4]
+A: Breakpoints, step, continue, workspace inspection, common errors.
+
+## Remember
+**"Matrix it, then backslash it"**: every linear circuit problem is `x = A\b`.

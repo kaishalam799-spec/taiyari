@@ -1,0 +1,1078 @@
+=== LESSON ie-01 | EE504A | 1 | Rectifiers, performance parameters, filters, bleeder resistor and voltage multipliers
+> Rectifier parameters in a table + the π-filter + the voltage doubler: the most-asked part of Unit I.
+
+## Concept
+A **DC power supply** converts the AC mains into steady DC: **transformer → rectifier → filter → regulator → load**.
+
+**Rectifiers**
+- **Half-wave (HWR)**: one diode conducts in the positive half-cycle only. Simple, but poor efficiency and high ripple. DC saturation of the transformer core.
+- **Full-wave centre-tapped**: two diodes and a centre-tapped transformer; each half-cycle is used.
+- **Full-wave bridge**: four diodes, no centre tap. The most common.
+
+**Performance parameters**
+- **V_{dc}** (average), **V_{rms}**.
+- **Ripple factor** r = V_{ac,rms}/V_{dc} = √[(V_{rms}/V_{dc})^{2} − 1]. Lower is better.
+- **Efficiency** η = P_{dc}/P_{ac,input}.
+- **Transformer utilisation factor (TUF)** = P_{dc}/VA rating of the transformer.
+- **Peak inverse voltage (PIV)**: the maximum reverse voltage across a diode.
+- **Form factor** = V_{rms}/V_{dc}; **peak factor** = V_{m}/V_{rms}.
+- **Voltage regulation** = (V_{NL} − V_{FL})/V_{FL}.
+
+**Filters** (remove the AC ripple)
+- **Capacitor (shunt C) filter**: C charges to the peak and discharges slowly through the load between peaks. Good for **light loads (high R_{L})**; the ripple rises with load current.
+- **Inductor (series L / choke) filter**: L opposes changes of current. Good for **heavy loads (low R_{L})**; the ripple falls with load current.
+- **LC (choke-input / L-section) filter**: L in series then C in shunt. The ripple is **independent of load**, giving good regulation. Needs a minimum current (critical inductance).
+- **π filter (capacitor-input)**: C_{1}–L–C_{2}. Very low ripple and high output voltage (near V_{m}), but poor regulation. For low-current, high-voltage supplies.
+
+**Bleeder resistor**: a resistor across the filter output. It (1) keeps a **minimum current** through the choke so the LC filter keeps working (I > critical current) even with no load; (2) **improves regulation**; (3) **discharges the capacitors** when the supply is switched off (**safety**); and (4) can serve as a voltage divider.
+
+**Voltage multipliers**: diodes and capacitors that produce a DC voltage equal to a multiple of the input peak, **without a step-up transformer**. Used where **high voltage at low current** is needed: CRTs, X-ray, photocopiers, insulation testers, ion generators.
+- **Half-wave doubler**: C_{1} charges to V_{m} in the negative half-cycle; in the positive half-cycle the source in series with C_{1} charges C_{2} to **2V_{m}**.
+- **Full-wave doubler**: two capacitors each charged to V_{m} in alternate half-cycles, in series, giving 2V_{m}.
+- **Tripler and quadrupler** (cascade, Cockcroft-Walton): 3V_{m}, 4V_{m}.
+
+## Formulas
+V_{dc} = V_{m}/π; r = 1.21; η = 40.6%; TUF = 0.287; PIV = V_{m} :: half-wave
+V_{dc} = 2V_{m}/π; r = 0.482; η = 81.2%; PIV = 2V_{m}; TUF = 0.693 :: full-wave centre-tapped
+V_{dc} = 2V_{m}/π; r = 0.482; η = 81.2%; PIV = V_{m}; TUF = 0.812 :: bridge
+r = 1/(4√3 f C R_{L}) :: C filter, full wave (1/(2√3fCR_{L}) for half wave)
+r = R_{L}/(3√2 ωL) :: L filter, full wave
+r = √2/(12ω^{2}LC) :: LC filter, full wave (independent of R_{L})
+L_{c} = R_{L}/(3ω) :: critical inductance of LC filter
+r = √2 X_{C1}X_{C2}/(R_{L}X_{L}) :: π filter (at 2ω)
+V_{o} ≈ n V_{m} :: n-stage voltage multiplier (no load)
+
+## Diagram: Full-wave rectifier with C filter: output waveform
+!graph w=320 h=150 x=0:3*pi ymin=0 ymax=1.15 xl=ωt yl=v_o
+c abs(sin(x)) | d | rectified v_s | 0.6
+c max(abs(sin(x)), 0.86+0.14*exp(-0.0*x)-0.1*(mod(x-pi/2,pi))/pi) | a | v_o | 0.9
+tip: The capacitor charges near each peak and discharges almost linearly between peaks; the drop is the ripple voltage V_r(p-p) ≈ I_dc/(2fC).
+
+## Diagram: π filter with bleeder resistor
+<svg viewBox='0 0 320 130'>
+<text x='4' y='30'>from</text><text x='4' y='42'>rectifier</text>
+<line x1='50' y1='30' x2='130' y2='30'/><line x1='50' y1='110' x2='300' y2='110'/>
+<line x1='80' y1='30' x2='80' y2='62'/><line x1='68' y1='62' x2='92' y2='62' class='a'/><line x1='68' y1='68' x2='92' y2='68' class='a'/><line x1='80' y1='68' x2='80' y2='110'/><text x='96' y='70' class='lab'>C1</text>
+<path d='M130 30 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0' /><text x='150' y='16'>L (choke)</text>
+<line x1='194' y1='30' x2='300' y2='30'/>
+<line x1='210' y1='30' x2='210' y2='62'/><line x1='198' y1='62' x2='222' y2='62' class='a'/><line x1='198' y1='68' x2='222' y2='68' class='a'/><line x1='210' y1='68' x2='210' y2='110'/><text x='226' y='70' class='lab'>C2</text>
+<line x1='250' y1='30' x2='250' y2='50'/><rect x='243' y='50' width='14' height='36'/><line x1='250' y1='86' x2='250' y2='110'/><text x='232' y='100'>R_B</text>
+<line x1='290' y1='30' x2='290' y2='50'/><rect x='283' y='50' width='14' height='36'/><line x1='290' y1='86' x2='290' y2='110'/><text x='300' y='72'>R_L</text>
+<text x='176' y='126'>bleeder R_B</text>
+</svg>
+tip: C1 – L – C2 form the π. The bleeder R_B sits across the output, in parallel with the load.
+
+## Diagram: Half-wave voltage doubler
+<svg viewBox='0 0 320 130'>
+<circle cx='30' cy='65' r='16'/><path d='M22 65 q4 -8 8 0 q4 8 8 0'/><text x='4' y='100'>v_s</text>
+<line x1='30' y1='49' x2='30' y2='25'/><line x1='30' y1='25' x2='90' y2='25'/>
+<line x1='90' y1='13' x2='90' y2='37' class='a'/><line x1='96' y1='13' x2='96' y2='37' class='a'/><text x='86' y='10' class='lab'>C1 (V_m)</text>
+<line x1='96' y1='25' x2='170' y2='25'/>
+<path d='M140 25 v20 M132 59 h16 M132 59 l8 -14 l8 14'/><line x1='140' y1='59' x2='140' y2='105'/><text x='150' y='56'>D1</text>
+<path d='M170 17 v16 l16 -8 z M186 17 v16'/><text x='172' y='12'>D2</text>
+<line x1='186' y1='25' x2='240' y2='25'/><line x1='240' y1='25' x2='240' y2='58'/><line x1='228' y1='58' x2='252' y2='58' class='a'/><line x1='228' y1='64' x2='252' y2='64' class='a'/><line x1='240' y1='64' x2='240' y2='105'/><text x='256' y='64' class='lab'>C2 → 2V_m</text>
+<line x1='30' y1='81' x2='30' y2='105'/><line x1='30' y1='105' x2='240' y2='105'/>
+</svg>
+tip: Negative half-cycle: D1 conducts and C1 charges to V_m. Positive half-cycle: v_s + V_C1 = 2V_m charges C2 through D2. PIV of each diode = 2V_m.
+
+## Answer: Compare half-wave, centre-tapped and bridge rectifiers.
+- **Diodes**: half-wave 1; centre-tapped 2; bridge 4.
+- **Transformer**: half-wave ordinary; centre-tapped needs a centre tap; bridge ordinary (or none).
+- **V_{dc}**: half-wave V_{m}/π; the full-wave types 2V_{m}/π.
+- **Ripple factor**: 1.21; 0.482; 0.482.
+- **Efficiency**: 40.6%; 81.2%; 81.2%.
+- **PIV**: V_{m}; 2V_{m}; V_{m}.
+- **TUF**: 0.287; 0.693; 0.812.
+- **Ripple frequency**: f; 2f; 2f.
+Conclusion: the bridge is the best overall; the centre-tapped type suits low-voltage outputs (only one diode drop).
+
+## Numerical
+Q: A bridge rectifier with a C filter of 1000 µF feeds a 500 Ω load from a 50 Hz supply. Find the ripple factor.
+S: r = 1/(4√3 × 50 × 1000 × 10^{−6} × 500) = 1/(173.2) = **0.0058 (0.58%)**
+Q: An LC filter uses L = 10 H and C = 100 µF on a 50 Hz full-wave rectifier. Find the ripple factor and the critical inductance for R_{L} = 2 kΩ.
+S: r = √2/(12 × (314.16)^{2} × 10 × 100 × 10^{−6}) = 1.414/(12 × 98696 × 0.001) = **0.0012**
+S: L_{c} = 2000/(3 × 314.16) = **2.12 H**; 10 H > 2.12 H, so OK
+
+## Quiz
+? Ripple factor of a full-wave rectifier (no filter) is
+- 1.21
++ 0.482
+- 0.0
+- 1.11
+? PIV of a diode in a centre-tapped full-wave rectifier is
+- V_m
++ 2V_m
+- V_m/2
+- √2 V_m
+? A capacitor filter is best suited for
++ light loads (high R_L)
+- heavy loads
+- any load equally
+- AC loads
+? A bleeder resistor
++ keeps minimum current through the choke and discharges capacitors for safety
+- increases ripple
+- is placed in series with the load
+- protects diodes from PIV
+? A half-wave voltage doubler gives an output of about
+- V_m
++ 2V_m
+- V_m/2
+- 4V_m
+
+## Questions
+Q: Explain full-wave bridge rectifier operation. Derive its V_{dc}, ripple factor, efficiency and PIV. [7]
+A: Circuit, waveforms, derivations (V_{dc} = 2V_{m}/π, V_{rms} = V_{m}/√2, r = 0.482, η = 81.2%).
+Q: Compare the C, L, LC and π filters. Explain the LC filter with critical inductance. [7]
+A: Ripple dependence on load, regulation, use; L_{c} = R_{L}/3ω and the need for a bleeder.
+Q: Explain voltage doublers and the voltage tripler with circuits. [7]
+A: Half-wave and full-wave doublers; cascade tripler; applications.
+
+## Remember
+**"Bridge beats all: 0.482 ripple, 81.2% efficiency, PIV just V_m."**
+
+=== LESSON ie-02 | EE504A | 1 | Regulated power supplies: series & shunt, IC regulators, current regulator, SMPS & converters
+> Series vs shunt regulator, LM317 and linear vs SMPS comparison are frequent. The flyback converter is the SMPS favourite.
+
+## Concept
+An unregulated supply's output changes with **input (line) voltage**, **load current** and **temperature**. A **voltage regulator** keeps the output constant.
+- **Line regulation** = ΔV_{o}/ΔV_{in}.
+- **Load regulation** = (V_{NL} − V_{FL})/V_{FL} × 100%.
+
+**Zener shunt regulator**: a zener diode in parallel with the load, with a series resistor R_{s}. The zener current adjusts to keep V_{o} ≈ V_{z}. Simple, but wasteful; for small currents.
+
+**Transistor shunt regulator**: a transistor in **parallel** with the load takes the excess current. Inherent **short-circuit protection**, but low efficiency (current flows in the shunt element even at no load).
+
+**Transistor series regulator**: a **pass transistor in series** with the load acts as a variable resistance. A zener reference and an error amplifier (transistor or op-amp) compare a fraction of V_{o} with V_{ref} and adjust the pass transistor. More efficient than shunt, but needs **overload/short-circuit protection** (current limiting, foldback).
+
+**IC regulators**
+- **Fixed positive**: 78xx (7805 = +5 V, 7812 = +12 V). **Fixed negative**: 79xx. Built-in thermal shutdown and current limiting. Input should be at least ~2–3 V above the output (dropout).
+- **Adjustable**: **LM317** (positive, 1.25 V reference between OUT and ADJ): V_{o} = 1.25(1 + R_{2}/R_{1}) + I_{adj}R_{2}. LM337 (negative). **LM723**: a general-purpose regulator.
+- **Current regulator**: LM317 with a resistor R between OUT and ADJ, and the load from ADJ to ground: **I = 1.25/R**, constant whatever the load (for battery charging, LED drivers).
+
+**Switched-mode power supply (SMPS)**: the AC is rectified to high-voltage DC, chopped at high frequency (20 kHz–1 MHz) by a transistor, passed through a **small high-frequency transformer**, rectified and filtered. The duty cycle is controlled by a PWM controller with (opto-isolated) feedback.
+
+**Linear vs switched**
+- **Efficiency**: linear 30–60%; switched 70–95%.
+- **Size and weight**: linear large (50 Hz transformer, heat sink); switched small and light.
+- **Ripple and noise**: linear very low; switched higher (EMI, needs filtering).
+- **Response**: linear fast; switched slower.
+- **Input range**: linear narrow; switched wide (universal input).
+- **Complexity and cost**: linear simple; switched complex (cheaper at high power).
+- **Output**: linear step-down only; switched step-up/down, inverted, multiple outputs.
+
+**Switch-mode converters**
+- **Buck**: V_{o} = DV_{s}. **Boost**: V_{o} = V_{s}/(1 − D). **Buck-boost**: V_{o} = −DV_{s}/(1 − D). **Cuk**: V_{o} = −DV_{s}/(1 − D), continuous input and output currents.
+- **Flyback converter** (isolated buck-boost): the switch ON stores energy in the transformer's magnetising inductance (the secondary diode is reverse biased). The switch OFF releases the energy to the output through the diode. **V_{o} = V_{s}(N_{2}/N_{1})·D/(1 − D)**. Few parts and multiple outputs easily; used in chargers, TV and PC standby supplies below ~150 W.
+
+## Formulas
+% load regulation = (V_{NL} − V_{FL})/V_{FL} × 100 :: lower is better
+R_{s} = (V_{in} − V_{z})/(I_{z} + I_{L}) :: zener regulator series resistor
+V_{o} = V_{z}(1 + R_{1}/R_{2}) :: series regulator with error amplifier (feedback divider R_{1}–R_{2})
+V_{o} = 1.25(1 + R_{2}/R_{1}) + I_{adj}R_{2} :: LM317 adjustable regulator
+I_{o} = 1.25/R :: LM317 current regulator
+V_{o} = V_{s}(N_{2}/N_{1}) D/(1 − D) :: flyback converter
+
+## Diagram: Transistor series voltage regulator
+<svg viewBox='0 0 330 170'>
+<line x1='10' y1='30' x2='110' y2='30'/><text x='4' y='22'>V_in (unreg.)</text>
+<path d='M110 30 h10 l16 -12 M136 18 v24 M136 42 l16 -12 h80' class='a'/><text x='120' y='60' class='lab'>pass transistor</text>
+<line x1='144' y1='30' x2='144' y2='50' class='thin'/>
+<line x1='232' y1='30' x2='300' y2='30'/><text x='270' y='22'>V_o</text>
+<line x1='260' y1='30' x2='260' y2='50'/><rect x='253' y='50' width='14' height='22'/><text x='272' y='66'>R1</text><line x1='260' y1='72' x2='260' y2='90'/><rect x='253' y='90' width='14' height='22'/><text x='272' y='106'>R2</text><line x1='260' y1='112' x2='260' y2='150'/>
+<path d='M180 80 L180 120 L210 100 Z'/><text x='182' y='104'>EA</text>
+<line x1='210' y1='100' x2='260' y2='81' class='thin'/><text x='214' y='88'>βV_o</text>
+<line x1='180' y1='90' x2='160' y2='90'/><line x1='160' y1='90' x2='160' y2='42'/><line x1='160' y1='42' x2='136' y2='42' class='thin'/>
+<line x1='180' y1='112' x2='100' y2='112'/><path d='M92 124 h16 l-8 -12 z M92 112 h16 l2 -3' /><line x1='100' y1='124' x2='100' y2='150'/><text x='74' y='118'>V_z</text>
+<line x1='100' y1='30' x2='100' y2='50'/><rect x='93' y='50' width='14' height='40'/><line x1='100' y1='90' x2='100' y2='112'/>
+<line x1='10' y1='150' x2='300' y2='150'/>
+</svg>
+tip: Zener reference, error amplifier comparing βV_o with V_z, which drives the series pass transistor. If V_o rises, the error amplifier reduces the base drive and V_CE rises, so V_o falls back.
+
+## Diagram: Flyback converter
+<svg viewBox='0 0 330 150'>
+<line x1='20' y1='30' x2='20' y2='60'/><line x1='14' y1='60' x2='26' y2='60' class='b'/><line x1='17' y1='66' x2='23' y2='66'/><line x1='20' y1='66' x2='20' y2='120'/><text x='0' y='90'>V_s</text>
+<line x1='20' y1='30' x2='110' y2='30'/>
+<path d='M110 30 v8 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 a6 6 0 0 1 0 12 v8'/>
+<line x1='124' y1='34' x2='124' y2='86' class='b'/><line x1='130' y1='34' x2='130' y2='86' class='b'/>
+<path d='M144 30 v8 a6 6 0 0 0 0 12 a6 6 0 0 0 0 12 a6 6 0 0 0 0 12 v8'/>
+<circle cx='104' cy='34' r='2' class='f'/><circle cx='150' cy='88' r='2' class='f'/>
+<line x1='110' y1='82' x2='110' y2='90'/><rect x='100' y='90' width='20' height='24' class='a'/><text x='76' y='106' class='lab'>S</text><line x1='110' y1='114' x2='110' y2='120'/><line x1='20' y1='120' x2='110' y2='120'/>
+<line x1='144' y1='30' x2='180' y2='30'/><path d='M180 22 v16 l16 -8 z M196 22 v16'/><text x='180' y='16'>D</text>
+<line x1='196' y1='30' x2='290' y2='30'/>
+<line x1='230' y1='30' x2='230' y2='62'/><line x1='218' y1='62' x2='242' y2='62'/><line x1='218' y1='68' x2='242' y2='68'/><line x1='230' y1='68' x2='230' y2='120'/><text x='208' y='90'>C</text>
+<line x1='280' y1='30' x2='280' y2='55'/><rect x='272' y='55' width='16' height='34'/><line x1='280' y1='89' x2='280' y2='120'/><text x='292' y='76'>R</text>
+<line x1='144' y1='82' x2='144' y2='120'/><line x1='144' y1='120' x2='280' y2='120'/>
+<text x='150' y='142'>S on: store · S off: release</text>
+</svg>
+tip: Primary in series with the switch; the secondary has opposite dot polarity so the diode is reverse biased while S is on. Energy is stored in the core, then transferred to the output when S turns off.
+
+## Answer: Compare series and shunt voltage regulators.
+- **Control element**: series has a pass transistor in series with the load; shunt has a transistor in parallel with the load.
+- **Efficiency**: series higher (the series element carries only the load current); shunt lower (the shunt element and the series R always dissipate).
+- **Short-circuit protection**: series needs extra current limiting; shunt is inherently protected (the series R limits the current).
+- **Regulation**: series better; shunt fair.
+- **Use**: series for medium/high current; shunt for low current or a constantly varying load.
+Draw both circuits and explain the feedback action.
+
+## Numerical
+Q: An LM317 has R_{1} = 240 Ω and R_{2} = 2.4 kΩ. Find V_{o} (neglect I_{adj}).
+S: V_{o} = 1.25 × (1 + 2400/240) = 1.25 × 11 = **13.75 V**
+Q: Design an LM317 current regulator for 500 mA.
+S: R = 1.25/0.5 = **2.5 Ω**; power in R = 1.25 × 0.5 = **0.625 W** (use a 1 W resistor)
+Q: A flyback converter has V_{s} = 300 V, N_{2}/N_{1} = 1/20 and D = 0.4. Find V_{o}.
+S: V_{o} = 300 × (1/20) × 0.4/0.6 = **10 V**
+
+## Quiz
+? An LM317 maintains between OUT and ADJ terminals a reference of
++ 1.25 V
+- 5 V
+- 0.7 V
+- 2.5 V
+? Compared to linear supplies, SMPS have
++ higher efficiency and smaller size
+- lower efficiency
+- lower noise
+- bigger transformers
+? A shunt regulator is inherently protected against
++ short circuit
+- over-temperature
+- reverse polarity
+- input surges
+? The flyback converter is an isolated form of the
+- buck converter
+- boost converter
++ buck-boost converter
+- Cuk converter
+? A 7912 IC gives
+- +12 V
++ −12 V
+- +9 V
+- adjustable output
+
+## Questions
+Q: Explain the transistor series voltage regulator with an error amplifier. [7]
+A: Circuit, feedback action, V_{o} expression, current-limit protection.
+Q: Compare linear and switched-mode power supplies. Draw the block diagram of an SMPS. [7]
+A: Comparison table + block diagram (rectifier → HF switch → HF transformer → rectifier/filter → output; PWM controller + opto feedback).
+Q: Explain fixed and adjustable IC voltage regulators, and an IC current regulator. [7]
+A: 78xx/79xx, LM317 formula, current regulator circuit.
+Q: Explain the flyback converter with waveforms. [7]
+A: As above.
+
+## Remember
+**"Series = Saves power. Shunt = Short-proof. SMPS = Small, Switching, Some noise."**
+
+=== LESSON ie-03 | EE504A | 2 | SCR in industrial electronics: operation, turn-on/off, thyristor vs transistor, damage & protection, line-commutated converters
+> The IE paper repeats SCR basics with a different angle: comparison with transistors and causes of damage.
+
+## Concept
+**SCR (silicon controlled rectifier)**: a four-layer PNPN device with anode, cathode and gate. It blocks in both directions until a **gate pulse** turns it on in the forward direction, and then it **latches** (stays on without the gate) until its current falls below the **holding current**.
+- **Constructional features**: P-N-P-N layers formed by diffusion/alloying; a thin, lightly doped n-base for high blocking voltage; the gate on the P-layer next to the cathode; packages: stud type (small), press-pack/hockey-puck (large, double-side cooled).
+- **Principle (two-transistor analogy)**: I_{A} = (α_{2}I_{g} + I_{CBO1} + I_{CBO2})/(1 − α_{1} − α_{2}); it turns on when α_{1} + α_{2} → 1.
+
+**SCR terminology**: V_{BO} (forward breakover voltage), V_{RRM} (peak repetitive reverse voltage), V_{DRM} (peak repetitive forward blocking), I_{T(AV)} and I_{T(RMS)} (on-state current ratings), I_{TSM} (surge current), **I^{2}t rating** (for fuse selection), I_{L} (latching), I_{H} (holding), I_{GT}/V_{GT} (gate trigger), **dv/dt** and **di/dt** ratings, t_{on} (turn-on time), **t_{q}** (turn-off time).
+
+**Turn-on methods**: gate triggering (normal), forward-voltage breakover, dv/dt triggering, thermal, light (LASCR).
+**Triggering methods (gate circuits)**: DC gating, AC gating (R, RC circuits), **pulse gating** (UJT, pulse transformer, opto-coupler): pulses are preferred (less gate loss, isolation).
+**Turn-off methods (commutation)**: natural/line commutation (AC circuits), forced commutation (Class A–E for DC circuits).
+**Types of commutation**: Class A (load), B (resonant pulse), C (complementary), D (impulse/auxiliary), E (external pulse), F (line).
+
+**Thyristor vs transistor**
+- **Layers and junctions**: thyristor 4 layers, 3 junctions; transistor 3 layers, 2 junctions.
+- **Operation**: thyristor is a latching switch (on/off only); transistor can switch or amplify (linear).
+- **Turn-off**: thyristor needs commutation; transistor turns off by removing the base drive.
+- **Ratings**: thyristor very high (kV, kA); transistor lower.
+- **Speed**: thyristor slow (t_{q} 10–200 µs); transistor fast.
+- **Drive**: thyristor needs only a short pulse; transistor needs continuous base current.
+- **Surge capability**: thyristor high; transistor low.
+- **On-state drop**: thyristor 1–2 V; transistor 0.2–1 V.
+
+**Thermal characteristics**: losses (conduction, switching, gate, leakage) heat the junction. The junction temperature must stay below T_{jmax} (~125 °C). Thermal resistance chain: junction → case → sink → ambient: **T_{j} = T_{a} + P(θ_{jc} + θ_{cs} + θ_{sa})**. Transient thermal impedance for short overloads.
+
+**Causes of damage to SCRs**: excessive **di/dt** at turn-on (local hot spots), excessive **dv/dt** (false triggering), **overvoltage** (breakover in reverse or forward), **overcurrent/surge** (I^{2}t exceeded), **overheating** (poor cooling), and gate overvoltage or reverse gate voltage.
+
+**Overvoltage protection circuits**: RC **snubber** across the SCR; **MOVs (metal oxide varistors)** or selenium surge suppressors across the supply; a **crowbar** (an SCR fired across the line when overvoltage is detected, blowing a fuse); and choosing a V_{rating} of 2–2.5 times the peak voltage. **Overcurrent**: fast semiconductor fuses, circuit breakers, current-limiting reactors. **di/dt**: a series inductor.
+
+**Line-commutated converters**: half-wave controlled rectifier with R load (V_{o} = (V_{m}/2π)(1 + cosα)) and RL load (current continues beyond π); single-phase full-wave (V_{o} = (2V_{m}/π)cosα, continuous current; (V_{m}/π)(1 + cosα) with R load); three-phase full-wave (V_{o} = 1.35V_{L}cosα).
+
+## Formulas
+T_{j} = T_{a} + P_{av}(θ_{jc} + θ_{cs} + θ_{sa}) :: junction temperature
+V_{o} = (V_{m}/2π)(1 + cosα) :: 1-phase half-wave, R load
+V_{o} = (2V_{m}/π)cosα :: 1-phase full-wave (bridge/midpoint), continuous current
+V_{o} = 1.35 V_{L} cosα :: 3-phase full converter
+I_{A} = (α_{2}I_{g} + I_{CBO1} + I_{CBO2})/(1 − α_{1} − α_{2}) :: two-transistor analogy
+
+## Diagram: SCR structure, symbol and two-transistor equivalent
+<svg viewBox='0 0 320 160'>
+<rect x='20' y='20' width='40' height='120'/><line x1='20' y1='50' x2='60' y2='50'/><line x1='20' y1='80' x2='60' y2='80'/><line x1='20' y1='110' x2='60' y2='110'/>
+<text x='36' y='40'>P</text><text x='36' y='70'>N</text><text x='36' y='100'>P</text><text x='36' y='130'>N</text>
+<line x1='40' y1='20' x2='40' y2='8'/><text x='46' y='12'>A</text><line x1='40' y1='140' x2='40' y2='154'/><text x='46' y='156'>K</text><line x1='60' y1='96' x2='80' y2='96'/><text x='72' y='90'>G</text>
+<path d='M140 30 v30 M128 60 h24 l-12 20 z M128 80 h24 M140 80 v30 M150 80 l14 14' class='a'/><text x='146' y='30'>A</text><text x='146' y='112'>K</text><text x='164' y='100'>G</text>
+<text x='210' y='50'>Q1 = P1-N1-P2 (pnp)</text><text x='210' y='70'>Q2 = N1-P2-N2 (npn)</text><text x='210' y='90'>I_C1 → I_B2</text><text x='210' y='110'>I_C2 → I_B1</text><text x='210' y='130' class='lab'>regenerative latch</text>
+</svg>
+tip: Draw the four layers with junctions J1–J3, the symbol, and state the two-transistor idea with the anode current formula.
+
+## Diagram: SCR overvoltage protection: snubber, MOV and crowbar
+<svg viewBox='0 0 330 150'>
+<line x1='20' y1='30' x2='310' y2='30'/><line x1='20' y1='130' x2='310' y2='130'/><text x='4' y='34'>L</text><text x='4' y='134'>N</text>
+<rect x='40' y='60' width='18' height='40' class='a'/><text x='26' y='56' class='lab'>MOV</text><line x1='49' y1='30' x2='49' y2='60'/><line x1='49' y1='100' x2='49' y2='130'/>
+<rect x='90' y='22' width='26' height='16'/><text x='88' y='16'>fuse</text>
+<path d='M150 30 v30 M140 60 h20 l-10 14 z M140 74 h20 M150 74 v56 M154 74 l10 10'/><text x='118' y='70'>SCR</text>
+<line x1='150' y1='40' x2='190' y2='40'/><line x1='190' y1='40' x2='190' y2='55'/><rect x='183' y='55' width='14' height='20' class='a'/><line x1='190' y1='75' x2='190' y2='86'/><line x1='180' y1='86' x2='200' y2='86' class='a'/><line x1='180' y1='92' x2='200' y2='92' class='a'/><line x1='190' y1='92' x2='190' y2='120'/><line x1='150' y1='120' x2='190' y2='120'/><text x='204' y='76' class='lab'>RC snubber</text>
+<path d='M270 30 v26 M260 56 h20 l-10 14 z M260 70 h20 M270 70 v60' /><text x='240' y='96'>crowbar SCR</text><text x='226' y='112'>(fired on overvoltage)</text>
+</svg>
+tip: MOV clamps line surges; the RC snubber limits dv/dt and spikes across the SCR; the crowbar SCR shorts the supply on overvoltage so the fuse blows and protects the load.
+
+## Answer: Compare thyristors and transistors as power switches.
+Use the comparison list above (layers, latching, turn-off, ratings, speed, drive, surge capability, drop). Add: **thyristors** suit high-power, low-frequency, line-commutated applications (rectifiers, HVDC, AC controllers); **transistors** (BJT, MOSFET, IGBT) suit high-frequency, self-commutated applications (inverters, SMPS, choppers).
+
+## Numerical
+Q: An SCR dissipates 40 W. θ_{jc} = 0.5 °C/W, θ_{cs} = 0.2 °C/W, and the ambient is 40 °C. Find the maximum heat-sink thermal resistance if T_{j} must not exceed 125 °C.
+S: 125 = 40 + 40(0.5 + 0.2 + θ_{sa})
+S: 0.7 + θ_{sa} = 85/40 = 2.125, so θ_{sa} = **1.425 °C/W**
+Q: A single-phase half-wave controlled rectifier on 230 V feeds R at α = 90°. Find V_{o}.
+S: V_{o} = (325.3/2π)(1 + 0) = **51.8 V**
+
+## Quiz
+? The I²t rating of an SCR is used for
++ selecting the protective fuse
+- gate design
+- heat-sink design
+- dv/dt protection
+? Which is NOT a cause of SCR damage?
+- excessive di/dt
+- overheating
+- overvoltage
++ correct gate pulse
+? Compared to transistors, thyristors have
++ higher power ratings but slower switching
+- faster switching
+- no latching
+- lower surge capability
+? A crowbar circuit protects against
++ overvoltage
+- underfrequency
+- low pf
+- open circuit
+? Pulse gating of SCRs is preferred because
++ gate losses are low and isolation is easy
+- it needs continuous gate current
+- it increases dv/dt
+- it reduces the voltage rating
+
+## Questions
+Q: Explain the construction and principle of operation of an SCR with its V-I characteristic. [7]
+A: Layers, two-transistor model, V-I curve with modes, I_{L}, I_{H}.
+Q: Define the following SCR terms: V_{BO}, I_{L}, I_{H}, I^{2}t, dv/dt, di/dt, t_{q}. [7]
+A: Definitions as above.
+Q: What are the causes of damage to SCRs? Explain overvoltage protection circuits. [7]
+A: Causes list; snubber, MOV, crowbar.
+Q: Compare thyristors and transistors. [4]
+A: As in the answer above.
+
+## Remember
+**"Thyristor: heavy-duty but stubborn (needs commutation). Transistor: quick but delicate."**
+
+=== LESSON ie-04 | EE504A | 3 | SCR family: TRIAC, DIAC, Quadrac; power diodes, fast recovery, power transistor, MOSFET, IGBT; device losses
+> TRIAC modes, the DIAC-TRIAC dimmer, and the MOSFET-BJT-IGBT comparison are the Unit III scorers.
+
+## Concept
+**TRIAC (triode for AC)**: equivalent to **two SCRs in antiparallel with one gate**. Terminals MT1, MT2 and G. It conducts in **both directions**, triggered by a positive or negative gate pulse.
+- **Four triggering modes**: I+ (MT2 +, G +), I− (MT2 +, G −), III+ (MT2 −, G +), III− (MT2 −, G −). The **most sensitive are I+ and III−**; III+ is the least sensitive.
+- **Uses**: light dimmers, fan regulators, heater control, AC motor speed control, solid-state relays.
+- **Limitations**: low dv/dt rating (commutation problem with inductive loads), lower ratings and frequency (50/60 Hz) than SCRs.
+
+**DIAC (diode for AC)**: a two-terminal, three-layer bidirectional device with **no gate**. It conducts when the voltage in either direction exceeds the **breakover voltage V_{BO}** (about 30 V), with a **negative-resistance** snap. Used to **trigger TRIACs** with a sharp, symmetrical pulse.
+
+**Quadrac**: a **TRIAC and DIAC in one package** (the DIAC in the gate lead). Simplifies dimmer and motor-control circuits.
+
+**Power diode**: a P-i-N structure (a lightly doped n^{−} drift region for high reverse voltage), large area for high current. Types: **general-purpose** (t_{rr} ≈ 25 µs, rectifiers at 50 Hz), **fast recovery** (t_{rr} < 5 µs, by gold/platinum doping, for choppers, inverters and freewheeling), **Schottky** (metal–semiconductor, ~0.3–0.5 V drop, negligible t_{rr}, low voltage).
+
+**Reverse recovery characteristic**: when a conducting diode is suddenly reverse biased, stored minority carriers make a **reverse current flow briefly** before it blocks. **t_{rr} = t_{a} + t_{b}** (t_{a}: storage time to peak reverse current I_{RR}; t_{b}: decay). Stored charge **Q_{rr} ≈ ½ I_{RR}t_{rr}**. Softness factor S = t_{b}/t_{a}. A large Q_{rr} causes switching loss and voltage spikes.
+
+**Power transistor (BJT)**: current-controlled; regions cutoff, active and **saturation** (used as a switch). Low conduction drop, but needs a large continuous base current (low gain, h_{FE} 5–20, so Darlingtons are used), suffers **second breakdown**, and is slower.
+
+**Power MOSFET**: voltage-controlled (gate–source), majority-carrier device: **very fast**, negligible gate current, **positive temperature coefficient of R_{DS(on)}** (easy to parallel, no thermal runaway), no second breakdown; but R_{DS(on)} rises steeply with voltage rating, so it has higher conduction loss at high voltage. Has an intrinsic body diode.
+
+**IGBT**: MOS gate + bipolar conduction (conductivity modulation): voltage-controlled, **low on-state drop**, medium speed, high voltage and current ratings. The best choice for 600 V–6.5 kV medium-frequency converters. Possible latch-up (in older devices) and a tail current at turn-off.
+
+**Power loss in semiconductor devices**
+- **Conduction (on-state) loss**: V_{on} × I (or I^{2}R_{DS(on)}).
+- **Switching loss**: during turn-on and turn-off, voltage and current overlap: P_{sw} ≈ ½V I (t_{on} + t_{off}) f_{s}. Rises with frequency.
+- **Blocking (leakage) loss** and **gate/drive loss** (small).
+- Total loss decides the heat sink and the maximum switching frequency.
+
+## Formulas
+t_{rr} = t_{a} + t_{b}; Q_{rr} ≈ ½ I_{RR} t_{rr} :: reverse recovery
+I_{RR} ≈ √(2Q_{rr} di/dt) :: peak reverse current (t_{b} small)
+P_{cond} = V_{on} I_{avg} (BJT, IGBT); I_{rms}^{2} R_{DS(on)} (MOSFET) :: conduction loss
+P_{sw} = ½ V_{s} I (t_{on} + t_{off}) f_{s} :: switching loss
+P_{total} = P_{cond} + P_{sw} + P_{gate} + P_{leak} :: total device loss
+
+## Diagram: TRIAC V-I characteristic
+<svg viewBox='0 0 320 200'>
+<line x1='20' y1='100' x2='300' y2='100'/><line x1='160' y1='190' x2='160' y2='10'/>
+<text x='282' y='116'>V (MT2)</text><text x='166' y='16'>I</text>
+<path d='M160 100 Q220 98 260 92 L176 56 L182 14' class='a'/>
+<path d='M160 100 Q100 102 60 108 L144 144 L138 186' class='a'/>
+<text x='250' y='84'>+V_BO</text><text x='36' y='124'>−V_BO</text>
+<text x='186' y='40'>quadrant I (MT2 +)</text><text x='12' y='176'>quadrant III (MT2 −)</text>
+<text x='196' y='136'>gate current lowers V_BO</text>
+</svg>
+tip: Identical characteristics in quadrants I and III (bidirectional). The DIAC curve has the same shape but with no gate.
+
+## Diagram: DIAC–TRIAC lamp dimmer / fan regulator
+<svg viewBox='0 0 330 160'>
+<circle cx='30' cy='80' r='16'/><path d='M22 80 q4 -8 8 0 q4 8 8 0'/><text x='4' y='112'>230 V</text>
+<line x1='30' y1='64' x2='30' y2='30'/><line x1='30' y1='30' x2='240' y2='30'/>
+<rect x='80' y='22' width='40' height='16'/><text x='84' y='18'>lamp/fan</text>
+<line x1='240' y1='30' x2='240' y2='60'/><path d='M232 60 h16 l-8 -10 z M232 60 h16 l-8 10 z M232 70 h16' class='a'/><line x1='240' y1='70' x2='240' y2='130'/><text x='254' y='66' class='lab'>TRIAC</text>
+<line x1='180' y1='30' x2='180' y2='46'/><rect x='173' y='46' width='14' height='30'/><text x='192' y='64'>VR</text><line x1='180' y1='76' x2='180' y2='96'/>
+<line x1='168' y1='96' x2='192' y2='96'/><line x1='168' y1='102' x2='192' y2='102'/><text x='150' y='104'>C</text><line x1='180' y1='102' x2='180' y2='130'/>
+<line x1='180' y1='90' x2='200' y2='90'/><path d='M200 84 l12 6 l-12 6 z M212 84 v12 M224 84 l-12 6 l12 6 z' /><text x='196' y='80'>DIAC</text><line x1='224' y1='90' x2='236' y2='76'/>
+<line x1='30' y1='96' x2='30' y2='130'/><line x1='30' y1='130' x2='240' y2='130'/>
+<text x='40' y='150'>VR·C sets the delay α; DIAC fires the TRIAC when v_C reaches V_BO</text>
+</svg>
+tip: Varying VR changes the RC charging time, hence the firing angle in both half-cycles, so the lamp brightness (or fan speed) changes.
+
+## Diagram: Diode reverse recovery
+!graph w=320 h=150 x=0:1 ymin=-0.7 ymax=1.1 xl=t yl=i_D
+c (x<0.3)*1.0+(x>=0.3)*(x<0.5)*(1-(x-0.3)/0.2*1.6)+(x>=0.5)*(-0.6*exp(-(x-0.5)/0.08)) | a | i_D | 0.25
+v 0.42 | t_a
+v 0.62 | t_b
+h -0.6 | I_RR
+tip: Current falls through zero, overshoots negative to I_RR (storage period t_a), then recovers (t_b). Shaded area under the negative part = Q_rr.
+
+## Answer: Compare power MOSFET, power transistor and IGBT.
+- **Type**: MOSFET unipolar (majority carrier); BJT bipolar; IGBT hybrid.
+- **Control**: MOSFET voltage (V_{GS}); BJT current (I_{B}); IGBT voltage (V_{GE}).
+- **Input impedance**: MOSFET very high; BJT low; IGBT very high.
+- **Switching speed**: MOSFET fastest (MHz); BJT slow; IGBT medium (tens of kHz).
+- **Conduction loss**: MOSFET high at high voltage; BJT low; IGBT low.
+- **Second breakdown**: MOSFET none; BJT yes; IGBT none.
+- **Temperature coefficient**: MOSFET positive; BJT negative; IGBT positive at high current.
+- **Ratings**: MOSFET low–medium voltage; BJT medium; IGBT high.
+- **Applications**: MOSFET in SMPS and low-voltage converters; BJT in older drives; IGBT in inverters, UPS, drives, EVs and induction heating.
+
+## Numerical
+Q: A diode has t_{rr} = 4 µs and peak reverse current I_{RR} = 20 A. Find the stored charge.
+S: Q_{rr} = ½ × 20 × 4 × 10^{−6} = **40 µC**
+Q: A MOSFET switches 300 V, 10 A at 50 kHz with t_{on} = 100 ns and t_{off} = 200 ns. R_{DS(on)} = 0.2 Ω, duty 0.5. Find the conduction and switching losses.
+S: P_{cond} = I_{rms}^{2}R = (10^{2} × 0.5) × 0.2 = **10 W**
+S: P_{sw} = ½ × 300 × 10 × (300 × 10^{−9}) × 50000 = **22.5 W**
+
+## Quiz
+? The most sensitive TRIAC triggering modes are
++ I+ and III−
+- I− and III+
+- III+ only
+- all equal
+? A DIAC has
++ two terminals and no gate
+- three terminals
+- a gate for triggering
+- unidirectional conduction
+? A Quadrac is
++ a TRIAC with a built-in DIAC
+- a four-layer diode
+- an SCR pair
+- a power MOSFET
+? Fast-recovery diodes are made by
++ gold or platinum doping to reduce carrier lifetime
+- using germanium
+- increasing area
+- metal-semiconductor junction
+? Switching losses in a device increase with
++ switching frequency
+- lower voltage
+- lower current
+- lower temperature
+
+## Questions
+Q: Explain the construction, working and V-I characteristics of a TRIAC. Explain its triggering modes. [7]
+A: Structure (two SCRs antiparallel), symbol, curve, four modes with sensitivity.
+Q: Explain a DIAC-TRIAC based light dimmer/fan regulator. [7]
+A: Circuit, RC phase shift, DIAC breakover, waveforms.
+Q: Explain the reverse recovery characteristics of power diodes. Compare general-purpose, fast-recovery and Schottky diodes. [7]
+A: t_{rr}, Q_{rr}, softness; comparison of t_{rr}, voltage, drop, uses.
+Q: Compare power MOSFET, power transistor and IGBT. [7]
+A: As in the answer above.
+
+## Remember
+**TRIAC modes: "I-plus, III-minus = Most sensitive" (gate follows MT2 polarity).**
+
+=== LESSON ie-05 | EE504A | 4 | Op-amp basics: ideal characteristics, simplified internal circuit, frequency response
+> The op-amp's internal block diagram, its ideal characteristics, and the open-loop frequency response are compulsory basics for Unit IV.
+
+## Concept
+An **operational amplifier** is a high-gain, direct-coupled **differential amplifier**: V_{o} = A_{OL}(V_{+} − V_{−}). The **IC 741** is the classic general-purpose op-amp.
+
+**Ideal op-amp characteristics**
+- Open-loop gain A_{OL} = ∞ (741: ~2 × 10^{5}).
+- Input impedance R_{i} = ∞ (741: 2 MΩ).
+- Output impedance R_{o} = 0 (741: 75 Ω).
+- Bandwidth = ∞ (741: unity-gain bandwidth 1 MHz).
+- CMRR = ∞ (741: 90 dB).
+- Slew rate = ∞ (741: 0.5 V/µs).
+- Offset voltage and current = 0; no drift.
+- **Virtual short**: in linear negative-feedback circuits, V_{+} ≈ V_{−} (and no current enters the inputs).
+
+**Basic closed-loop configurations**
+- **Inverting amplifier**: A = −R_{f}/R_{1}.
+- **Non-inverting amplifier**: A = 1 + R_{f}/R_{1}.
+- **Voltage follower** (buffer): A = 1, very high input impedance.
+- **Summing amplifier**, **differential amplifier**, **integrator**, **differentiator**, **comparator** (open loop).
+
+**Simplified internal circuit (block diagram)**
+1. **Input stage**: a **dual-input, balanced-output differential amplifier**. Provides most of the voltage gain, high input impedance and a high CMRR.
+2. **Intermediate stage**: another differential amplifier (dual-input, unbalanced output), driven by the first. Adds gain.
+3. **Level shifter**: shifts the DC level down to zero (since the stages are DC coupled), usually an emitter follower with a current source.
+4. **Output stage**: a **complementary-symmetry push-pull (class AB)** amplifier. Low output impedance, large output swing, and short-circuit protection.
+Plus constant-current sources (current mirrors) for biasing, and a **compensation capacitor** (30 pF in the 741) for stability.
+
+**Frequency response**
+- The open-loop gain is flat up to a very low **break frequency** f_{b} (~5–10 Hz for the 741), then falls at **−20 dB/decade** (single-pole, due to the internal compensation capacitor) to reach **0 dB at the unity-gain frequency f_{T}** (1 MHz).
+- **Gain-bandwidth product** is constant: **A_{CL} × BW = f_{T}**. So a gain of 100 gives a bandwidth of 10 kHz.
+- **Compensation**: internal (dominant pole) or external (lag, lead, lag-lead) to keep the phase margin positive and avoid oscillation.
+- **Slew rate** limits the large-signal response: the maximum sine frequency without distortion is f_{max} = SR/(2πV_{m}).
+
+## Formulas
+V_{o} = A_{OL}(V_{+} − V_{−}) :: open-loop
+A_{v} = −R_{f}/R_{1} :: inverting amplifier
+A_{v} = 1 + R_{f}/R_{1} :: non-inverting amplifier
+CMRR = A_{d}/A_{cm} (in dB: 20 log) :: common-mode rejection
+f_{T} = A_{CL} × f_{CL} :: gain-bandwidth product
+SR = dV_{o}/dt|_{max}; f_{max} = SR/(2πV_{m}) :: slew-rate limited frequency
+A(f) = A_{OL}/(1 + jf/f_{b}) :: single-pole frequency response
+
+## Diagram: Block diagram of an op-amp (simplified internal circuit)
+<svg viewBox='0 0 340 120'>
+<text x='0' y='46'>V₊</text><text x='0' y='76'>V₋</text><line x1='16' y1='42' x2='30' y2='42'/><line x1='16' y1='72' x2='30' y2='72'/>
+<rect x='30' y='30' width='66' height='54' class='a'/><text x='36' y='52' class='lab'>input diff.</text><text x='36' y='66'>amplifier</text>
+<line x1='96' y1='50' x2='110' y2='50'/><line x1='96' y1='64' x2='110' y2='64'/>
+<rect x='110' y='30' width='66' height='54'/><text x='114' y='52'>intermediate</text><text x='118' y='66'>diff. amp</text>
+<line x1='176' y1='57' x2='190' y2='57'/>
+<rect x='190' y='30' width='60' height='54'/><text x='198' y='52'>level</text><text x='196' y='66'>shifter</text>
+<line x1='250' y1='57' x2='264' y2='57'/>
+<rect x='264' y='30' width='60' height='54'/><text x='270' y='52'>push-pull</text><text x='270' y='66'>output</text>
+<line x1='324' y1='57' x2='338' y2='57'/><text x='318' y='100'>V_o</text>
+<text x='40' y='112'>gain + CMRR | more gain | DC level → 0 | low R_o, swing</text>
+</svg>
+tip: Four blocks: dual-input balanced-output diff amp → dual-input unbalanced-output diff amp → level shifter → complementary push-pull output. Mention the current-mirror biasing and the 30 pF compensation capacitor.
+
+## Diagram: Open-loop frequency response (Bode magnitude)
+!graph w=320 h=160 x=0:7 ymin=0 ymax=115 xl=log f (Hz) yl=gain dB
+c 106-10*log(1+(10**x/7)**2)/log(10) | a | A_OL | 0.5
+c min(40, 106-10*log(1+(10**x/7)**2)/log(10)) | d | A_CL = 40 dB | 0.35
+v 0.85 | f_b ≈ 7 Hz
+v 6 | f_T = 1 MHz
+tip: Flat at ~106 dB until f_b, then −20 dB/decade to 0 dB at f_T. A closed-loop gain of 40 dB (100) is flat until the curves meet at 10 kHz: GBW = 1 MHz.
+
+## Answer: List the characteristics of an ideal op-amp and compare them with the 741.
+- **A_{OL}**: ideal ∞; 741 ~2 × 10^{5}.
+- **R_{i}**: ideal ∞; 741 2 MΩ.
+- **R_{o}**: ideal 0; 741 75 Ω.
+- **Bandwidth**: ideal ∞; 741 f_{T} = 1 MHz.
+- **CMRR**: ideal ∞; 741 90 dB.
+- **Slew rate**: ideal ∞; 741 0.5 V/µs.
+- **Offset voltage**: ideal 0; 741 1–6 mV.
+- **Input bias current**: ideal 0; 741 80 nA.
+- **PSRR**: ideal ∞; 741 30 µV/V.
+Add the virtual-ground concept and the inverting/non-inverting gain derivations.
+
+## Numerical
+Q: A 741 (f_{T} = 1 MHz) is used as a non-inverting amplifier with R_{1} = 1 kΩ and R_{f} = 99 kΩ. Find the gain and bandwidth.
+S: A = 1 + 99 = **100** (40 dB)
+S: BW = 1 MHz/100 = **10 kHz**
+Q: Find the maximum frequency of a 10 V peak output sine for a slew rate of 0.5 V/µs.
+S: f_{max} = 0.5 × 10^{6}/(2π × 10) = **7.96 kHz**
+
+## Quiz
+? The input stage of an op-amp is a
++ dual-input balanced-output differential amplifier
+- common-emitter amplifier
+- push-pull amplifier
+- level shifter
+? Open-loop gain of a compensated op-amp falls at
++ −20 dB/decade
+- −40 dB/decade
+- −6 dB/decade
+- 0 dB/decade
+? For the 741, if closed-loop gain is 10, the bandwidth is about
+- 1 MHz
++ 100 kHz
+- 10 Hz
+- 10 MHz
+? The function of the level shifter is to
++ bring the DC level of the signal to zero
+- increase gain
+- reduce output impedance
+- improve CMRR
+? Slew rate limits
++ large-signal high-frequency response
+- DC gain
+- input impedance
+- CMRR
+
+## Questions
+Q: Draw and explain the block diagram (simplified internal circuit) of an op-amp. [7]
+A: As above with each stage's function.
+Q: Explain the frequency response of an op-amp. What is the gain-bandwidth product? [7]
+A: Bode plot, f_{b}, f_{T}, −20 dB/decade, GBW constant, compensation.
+Q: State the ideal characteristics of an op-amp. Derive the gain of inverting and non-inverting amplifiers. [7]
+A: List; virtual short derivations.
+
+## Remember
+**"Infinite in, zero out"**: R_{i} = ∞, A = ∞, BW = ∞, CMRR = ∞; R_{o} = 0, offset = 0.
+
+=== LESSON ie-06 | EE504A | 4 | Op-amp applications: relaxation oscillator, window comparator, square↔triangle converters, Wien bridge, function generator
+> Op-amp circuits with their waveform and frequency formula are the backbone of Unit IV. Draw circuit + waveform for each.
+
+## Concept
+**Comparator**: an op-amp in open loop. The output goes to +V_{sat} when V_{in} > V_{ref}, otherwise −V_{sat}. Noise near the threshold causes chatter, so positive feedback is added: the **Schmitt trigger**, with hysteresis: **UTP = +V_{sat}·R_{2}/(R_{1} + R_{2})**, **LTP = −V_{sat}·R_{2}/(R_{1} + R_{2})**.
+
+**Window comparator**: two comparators with references V_{L} (lower) and V_{H} (upper). The output is HIGH only when **V_{L} < V_{in} < V_{H}** (inside the window). Used for over/under-voltage monitoring, go/no-go testing and battery checks.
+
+**Relaxation oscillator (astable multivibrator, square-wave generator)**: an op-amp Schmitt trigger with an RC network on the inverting input. C charges through R towards +V_{sat}; when v_{c} reaches βV_{sat} the output flips to −V_{sat}, and C discharges towards −V_{sat} until −βV_{sat}; then it flips again. Output: a square wave; capacitor: an exponential triangle.
+**T = 2RC ln[(1 + β)/(1 − β)]**, β = R_{2}/(R_{1} + R_{2}). If R_{2} = 0.86R_{1}, T ≈ 2RC.
+
+**Rectangular-to-triangular converter**: an **integrator** (R at input, C in feedback). A square input gives a ramp up and ramp down: a **triangular** wave. v_{o} = −(1/RC)∫v_{in}dt. A large resistor across C prevents saturation from offsets.
+
+**Triangular-to-rectangular converter**: a **comparator/Schmitt trigger**. The triangle crossing the threshold switches the output between ±V_{sat}, giving a rectangular wave (duty cycle set by the reference level).
+
+**Wien bridge oscillator**: a sine-wave RC oscillator. The positive-feedback lead-lag network (series RC + parallel RC) gives **zero phase shift at f_{o} = 1/(2πRC)** and a feedback fraction of 1/3. The non-inverting amplifier must have **gain ≥ 3 (R_{f} = 2R_{1})** (Barkhausen criterion: loop gain = 1, phase = 0°). Amplitude stabilisation with diodes, a lamp or a JFET. Audio range (10 Hz – 1 MHz).
+
+**Function generator**: a Schmitt trigger (comparator) and an integrator in a loop. The integrator converts the square into a triangle, the triangle drives the Schmitt, which switches the square: a **square and triangle generator**. A diode shaping network (or the ICL8038 / XR2206 IC) converts the triangle to a **sine**. **f = R_{2}/(4R_{1}RC)** (comparator feedback R_{2}, input R_{1}; integrator R, C). Frequency varied by R (or C); amplitude by R_{1}/R_{2}.
+
+## Formulas
+UTP, LTP = ±V_{sat} R_{2}/(R_{1} + R_{2}) :: Schmitt trigger thresholds
+T = 2RC ln[(1 + β)/(1 − β)], β = R_{2}/(R_{1} + R_{2}) :: relaxation oscillator
+v_{o} = −(1/RC)∫v_{in} dt :: integrator
+f_{o} = 1/(2πRC); A ≥ 3 (R_{f} = 2R_{1}) :: Wien bridge oscillator
+f = R_{2}/(4R_{1}RC) :: square–triangle function generator
+V_{tri(p-p)} = 2V_{sat}R_{1}/R_{2} :: triangle amplitude in function generator
+
+## Diagram: Relaxation oscillator waveforms
+!graph w=320 h=160 x=0:4 ymin=-1.2 ymax=1.2 xl=t yl=v
+c sq(pi*x) | thin | v_o (±V_sat) | 0.12
+c (mod(x,2)<1)*(1-1.5*exp(-1.2528*mod(x,1)))+(mod(x,2)>=1)*(-1+1.5*exp(-1.2528*mod(x,1))) | a | v_C | 0.6
+h 0.5 | +βV_sat
+h -0.5 | −βV_sat
+tip: The capacitor charges exponentially between −βV_sat and +βV_sat; each time it reaches a threshold the output flips. Period T = 2RC ln[(1+β)/(1−β)].
+
+## Diagram: Wien bridge oscillator
+<svg viewBox='0 0 330 170'>
+<path d='M170 50 L170 120 L230 85 Z'/><text x='174' y='68'>+</text><text x='174' y='112'>−</text>
+<line x1='230' y1='85' x2='300' y2='85'/><text x='290' y='78'>v_o</text>
+<line x1='260' y1='85' x2='260' y2='20'/><line x1='260' y1='20' x2='60' y2='20'/>
+<rect x='40' y='20' width='14' height='26' class='a'/><line x1='47' y1='20' x2='60' y2='20'/><text x='22' y='36' class='lab'>R</text>
+<line x1='47' y1='46' x2='47' y2='54'/><line x1='37' y1='54' x2='57' y2='54' class='a'/><line x1='37' y1='60' x2='57' y2='60' class='a'/><text x='22' y='62' class='lab'>C</text>
+<line x1='47' y1='60' x2='47' y2='75'/><line x1='47' y1='75' x2='170' y2='75' class='thin'/>
+<line x1='47' y1='75' x2='47' y2='92'/><line x1='30' y1='92' x2='64' y2='92'/>
+<rect x='23' y='96' width='14' height='26' class='a'/><text x='6' y='112' class='lab'>R</text>
+<line x1='50' y1='98' x2='70' y2='98' class='a'/><line x1='50' y1='104' x2='70' y2='104' class='a'/><text x='72' y='106' class='lab'>C</text>
+<line x1='30' y1='92' x2='30' y2='96'/><line x1='60' y1='92' x2='60' y2='98'/><line x1='30' y1='122' x2='30' y2='150'/><line x1='60' y1='104' x2='60' y2='150'/>
+<line x1='170' y1='112' x2='140' y2='112'/><line x1='140' y1='112' x2='140' y2='126'/><rect x='133' y='126' width='14' height='20'/><text x='110' y='140'>R1</text><line x1='140' y1='146' x2='140' y2='150'/>
+<line x1='140' y1='112' x2='140' y2='100'/><line x1='140' y1='100' x2='240' y2='100' class='thin'/><rect x='240' y='94' width='26' height='12'/><text x='242' y='122'>R_f = 2R1</text><line x1='266' y1='100' x2='266' y2='85'/>
+<line x1='20' y1='150' x2='160' y2='150'/>
+</svg>
+tip: Series RC (top) and parallel RC (bottom) form the lead-lag network into the + input; R_f and R1 set the gain to 3. f_o = 1/(2πRC).
+
+## Diagram: Square/triangle function generator
+<svg viewBox='0 0 330 150'>
+<path d='M40 40 L40 100 L90 70 Z'/><text x='42' y='118'>Schmitt</text>
+<line x1='90' y1='70' x2='120' y2='70'/><rect x='120' y='64' width='26' height='12'/><text x='124' y='60'>R</text>
+<line x1='146' y1='70' x2='170' y2='70'/>
+<path d='M170 50 L170 110 L220 80 Z' class='a'/><text x='168' y='128' class='lab'>integrator</text>
+<line x1='170' y1='60' x2='160' y2='60'/><line x1='160' y1='60' x2='160' y2='30'/><line x1='190' y1='26' x2='190' y2='34'/><line x1='160' y1='30' x2='186' y2='30'/><line x1='186' y1='22' x2='186' y2='38'/><line x1='194' y1='22' x2='194' y2='38'/><line x1='194' y1='30' x2='230' y2='30'/><line x1='230' y1='30' x2='230' y2='80'/><text x='200' y='18'>C</text>
+<line x1='220' y1='80' x2='300' y2='80'/><text x='270' y='72'>triangle</text>
+<line x1='260' y1='80' x2='260' y2='140'/><line x1='260' y1='140' x2='20' y2='140'/><line x1='20' y1='140' x2='20' y2='50'/><line x1='20' y1='50' x2='40' y2='50'/><text x='60' y='136'>feedback via R1/R2 to Schmitt</text>
+<text x='92' y='92'>square</text>
+</svg>
+tip: The square from the Schmitt is integrated into a triangle; the triangle drives the Schmitt's thresholds, closing the loop. Add a diode shaper after the triangle for a sine output.
+
+## Answer: Explain the op-amp window comparator.
+Two op-amp comparators share the input V_{in}. The upper comparator compares V_{in} with V_{H}: its output is high when V_{in} < V_{H}. The lower compares V_{in} with V_{L}: high when V_{in} > V_{L}. Their outputs are combined (wired-AND through diodes/open-collector, or an AND gate), so the output is **high only when V_{L} < V_{in} < V_{H}**. Draw the circuit with a resistor divider for V_{H} and V_{L}, and the transfer characteristic (a rectangular "window" of V_{o} vs V_{in}). **Applications**: over/under-voltage alarms, battery monitors, quality testing, temperature-band control.
+
+## Numerical
+Q: A relaxation oscillator has R = 10 kΩ, C = 0.1 µF, R_{1} = 10 kΩ and R_{2} = 8.6 kΩ. Find the frequency.
+S: β = 8.6/18.6 = 0.462; ln[(1.462)/(0.538)] = ln 2.717 = 1.0
+S: T = 2 × 10^{4} × 10^{−7} × 1.0 = 2 ms, so f = **500 Hz**
+Q: Design a Wien bridge oscillator for 1 kHz with C = 0.01 µF.
+S: R = 1/(2π × 1000 × 10^{−8}) = **15.9 kΩ**; choose R_{1} = 10 kΩ, R_{f} ≥ **20 kΩ** (gain 3)
+Q: A function generator has R_{1} = 10 kΩ, R_{2} = 20 kΩ, R = 10 kΩ and C = 0.05 µF. Find f.
+S: f = 20000/(4 × 10000 × 10^{4} × 5 × 10^{−8}) = 20000/20 = **1 kHz**
+
+## Quiz
+? The frequency of a Wien bridge oscillator is
++ 1/(2πRC)
+- 1/(2π√LC)
+- 1/(RC)
+- 2πRC
+? The amplifier gain needed in a Wien bridge oscillator is
+- 1
++ 3
+- 29
+- 10
+? A square wave applied to an integrator gives
++ a triangular wave
+- a sine wave
+- a spike train
+- a square wave
+? A window comparator output is high when
++ V_L < V_in < V_H
+- V_in > V_H
+- V_in < V_L
+- V_in = 0
+? Hysteresis in a Schmitt trigger
++ prevents false switching due to noise
+- increases gain
+- reduces bandwidth
+- removes offset
+
+## Questions
+Q: Explain the op-amp relaxation oscillator with waveforms and derive its frequency. [7]
+A: Circuit, waveforms, charging equation v_{c} = V_{sat} − (V_{sat} + βV_{sat})e^{−t/RC}, T expression.
+Q: Explain the Wien bridge oscillator. Derive the frequency and the condition for oscillation. [7]
+A: Lead-lag network transfer function, β = 1/3 at f_{o}, gain ≥ 3, amplitude stabilisation.
+Q: Explain the op-amp as (a) a rectangular-to-triangular converter and (b) a triangular-to-rectangular converter. [7]
+A: Integrator and comparator/Schmitt circuits with waveforms.
+Q: Explain the working of a function generator using op-amps. [7]
+A: Schmitt + integrator loop, waveforms, frequency formula, sine shaping.
+
+## Remember
+**"Integrator: square → triangle. Schmitt: triangle → square. Loop them: function generator."**
+
+=== LESSON ie-07 | EE504A | 4 | Op-amp active filters and power supplies using op-amps
+> First-order LPF/HPF design and the op-amp series regulator: short design numericals worth easy marks.
+
+## Concept
+**Active filters** use op-amps with R and C (no inductors). **Merits over passive filters**: gain is possible, no loading (high input/low output impedance), no bulky inductors, easy tuning. **Limits**: need a power supply, limited by the op-amp bandwidth at high frequency.
+
+**First-order low-pass filter (LPF)**: an RC low-pass network feeding a non-inverting amplifier. It passes frequencies **below the cutoff f_{H} = 1/(2πRC)** and attenuates above it at **−20 dB/decade**. Pass-band gain A_{F} = 1 + R_{f}/R_{1}.
+|V_{o}/V_{in}| = A_{F}/√(1 + (f/f_{H})^{2}). At f = f_{H} the gain is 0.707A_{F} (−3 dB).
+
+**First-order high-pass filter (HPF)**: swap the R and C (C in series, R to ground). Passes **above f_{L} = 1/(2πRC)**, rising at +20 dB/decade below it.
+|V_{o}/V_{in}| = A_{F}(f/f_{L})/√(1 + (f/f_{L})^{2}).
+
+**Second-order (Butterworth, Sallen-Key)**: two RC sections. Roll-off **−40 dB/decade**; for a maximally flat (Butterworth) response, A_{F} = 1.586. Higher orders by cascading.
+**Band-pass** = HPF + LPF in cascade (wide band) or a multiple-feedback circuit (narrow band). **Band-reject (notch)**: twin-T, e.g. to remove 50 Hz hum.
+
+**Power supplies using op-amps**
+- **Op-amp series voltage regulator**: the op-amp is the **error amplifier**. It compares a fraction of the output with a zener reference and drives a series pass transistor: **V_{o} = V_{z}(1 + R_{1}/R_{2})**. Excellent regulation (high op-amp gain).
+- **Current limiting**: a small sense resistor and a transistor that robs the base drive when I_{L}R_{sc} > 0.7 V: I_{limit} = 0.7/R_{sc}.
+- **Op-amp current source**, **precision rectifiers** (no diode drop: an active half-wave rectifier works even for millivolt signals), and **voltage reference buffers** are other op-amp supply applications.
+
+## Formulas
+f_{H} = 1/(2πRC); A_{F} = 1 + R_{f}/R_{1} :: first-order LPF
+|A| = A_{F}/√(1 + (f/f_{H})^{2}) :: LPF magnitude
+f_{L} = 1/(2πRC) :: first-order HPF
+f_{c} = 1/(2π√(R_{2}R_{3}C_{2}C_{3})); A_{F} = 1.586 :: second-order Butterworth
+V_{o} = V_{z}(1 + R_{1}/R_{2}) :: op-amp series regulator
+I_{limit} = 0.7/R_{sc} :: current limit sense resistor
+
+## Diagram: First-order low-pass and high-pass responses
+!graph w=320 h=150 x=0:4 ymin=-30 ymax=10 xl=log f yl=gain dB
+c 6-10*log(1+(10**(x-2))**2)/log(10) | a | LPF | 0.85
+c 6-10*log(1+(10**(2-x))**2)/log(10) | d | HPF | 0.15
+v 2 | f_c
+h 3 | −3 dB point
+tip: Pass-band gain 20 log A_F (here 6 dB for A_F = 2). Each falls by 3 dB at f_c and then rolls off at 20 dB/decade.
+
+## Diagram: First-order active low-pass filter
+<svg viewBox='0 0 320 150'>
+<text x='4' y='54'>v_in</text><line x1='26' y1='50' x2='50' y2='50'/><rect x='50' y='44' width='34' height='12' class='a'/><text x='60' y='38' class='lab'>R</text>
+<line x1='84' y1='50' x2='150' y2='50'/>
+<line x1='110' y1='50' x2='110' y2='78'/><line x1='98' y1='78' x2='122' y2='78' class='a'/><line x1='98' y1='84' x2='122' y2='84' class='a'/><line x1='110' y1='84' x2='110' y2='130'/><text x='126' y='84' class='lab'>C</text>
+<path d='M150 36 L150 100 L210 68 Z'/><text x='154' y='54'>+</text><text x='154' y='94'>−</text>
+<line x1='210' y1='68' x2='300' y2='68'/><text x='280' y='62'>v_o</text>
+<line x1='150' y1='88' x2='136' y2='88'/><line x1='136' y1='88' x2='136' y2='104'/><rect x='129' y='104' width='14' height='18'/><text x='112' y='118'>R1</text><line x1='136' y1='122' x2='136' y2='130'/>
+<line x1='136' y1='96' x2='230' y2='96' class='thin'/><rect x='230' y='90' width='26' height='12'/><text x='234' y='116'>R_f</text><line x1='256' y1='96' x2='270' y2='96'/><line x1='270' y1='96' x2='270' y2='68'/>
+<line x1='20' y1='130' x2='150' y2='130'/>
+</svg>
+tip: RC network at the + input, non-inverting gain set by R_f/R1. Swap R and C positions for the high-pass version.
+
+## Answer: Design a first-order active low-pass filter with a cutoff frequency of 1 kHz and a pass-band gain of 2.
+Choose C = 0.01 µF. R = 1/(2πf_{H}C) = 1/(2π × 1000 × 10^{−8}) = **15.9 kΩ** (use a 15 kΩ fixed + 2 kΩ pot). Gain 2 = 1 + R_{f}/R_{1}, so R_{f} = R_{1} = **10 kΩ**. Draw the circuit and the frequency response; state that the gain is 6 dB in the pass band, 3 dB at 1 kHz, and falls at 20 dB/decade. Use a 741 or TL081 op-amp with ±15 V.
+
+## Numerical
+Q: Find the gain (in dB) of the above LPF at 10 kHz.
+S: |A| = 2/√(1 + 10^{2}) = 2/10.05 = 0.199, so 20 log 0.199 = **−14 dB**
+Q: An op-amp series regulator uses V_{z} = 6.2 V, R_{1} = 10 kΩ and R_{2} = 10 kΩ. Find V_{o}. What R_{sc} limits the current to 1 A?
+S: V_{o} = 6.2 × (1 + 1) = **12.4 V**
+S: R_{sc} = 0.7/1 = **0.7 Ω**
+
+## Quiz
+? A first-order filter rolls off at
++ 20 dB/decade
+- 40 dB/decade
+- 6 dB/decade
+- 60 dB/decade
+? At the cutoff frequency, filter gain is
++ 0.707 of pass-band gain (−3 dB)
+- zero
+- equal to pass-band gain
+- half (−6 dB)
+? For a second-order Butterworth filter, the pass-band gain is
+- 1
++ 1.586
+- 3
+- 2
+? In an op-amp series regulator, the op-amp acts as
++ the error amplifier
+- the pass element
+- the reference
+- the rectifier
+? The main advantage of active filters over passive ones is
++ gain and no inductors
+- no power supply needed
+- unlimited frequency range
+- lower cost at high power
+
+## Questions
+Q: Explain the first-order active low-pass and high-pass filters with frequency response. Derive the cutoff frequency. [7]
+A: Circuits, transfer functions, Bode plots, design steps.
+Q: Design a second-order Butterworth low-pass filter for f_{c} = 1 kHz. [7]
+A: Choose equal R and C; R = 1/(2πf_{c}C); A_{F} = 1.586, so R_{f} = 0.586R_{1}.
+Q: Explain an op-amp based regulated power supply with current limiting. [7]
+A: Circuit, V_{o} expression, current limit transistor, foldback mention.
+
+## Remember
+**"Low-pass: R first, then C to ground. High-pass: C first, then R to ground. f_c = 1/2πRC for both."**
+
+=== LESSON ie-08 | EE504A | 5 | Programmable Logic Controller: functions, block diagram, PLC vs relay & computer, I/O, scan cycle
+> PLC block diagram + advantages over relay logic + the scan cycle: the theory half of Unit V. Easy if you draw it neatly.
+
+## Concept
+A **PLC (programmable logic controller)** is a **ruggedised industrial computer** that reads inputs (switches, sensors), executes a user program (usually ladder logic) and drives outputs (contactors, solenoids, lamps, VFDs) to control machines and processes in real time.
+
+**Functions**: logic (AND/OR/NOT), timing, counting, sequencing, arithmetic, data handling, PID loop control, communication (Modbus, Profibus, Ethernet/IP), monitoring and alarm handling.
+
+**Applications**: conveyors, packaging, bottle filling, traffic lights, elevators, process plants (boilers, water treatment), machine tools, robotics cells, building automation.
+
+**Functional block diagram**
+- **Power supply**: 24 V DC for the CPU and I/O.
+- **CPU (processor)**: microprocessor/microcontroller that executes the program, performs logic and arithmetic, and manages communication.
+- **Memory**: **ROM/firmware** (operating system), **RAM** (user program and data tables: input image, output image, timers, counters), **EEPROM/flash** (program backup).
+- **Input modules (interface cards)**: convert field signals (24 V DC, 230 V AC, 4–20 mA, thermocouples) to logic levels, with **opto-isolation** and filtering. Digital and analog types.
+- **Output modules**: relay, transistor (DC) or TRIAC (AC) outputs, analog (4–20 mA, 0–10 V), with isolation.
+- **Programming device**: a PC with software or a hand-held programmer.
+- **Communication interface**: to HMI/SCADA, other PLCs and remote I/O.
+
+**Microprocessor in a PLC**: the heart of the CPU. It fetches and executes instructions from the user memory, reads the input image table, updates the output image table, handles timers, counters and communication, and runs self-diagnostics (watchdog timer).
+
+**Sequence of operations (scan cycle)**
+1. **Input scan**: read all inputs and store them in the input image table.
+2. **Program scan**: execute the ladder program rung by rung, left to right, top to bottom, using the image table; results go to the output image table.
+3. **Output scan**: send the output image table to the physical outputs.
+4. **Housekeeping**: communication, diagnostics, watchdog reset.
+Scan time ≈ 1–50 ms. The **status** of a PLC: **RUN** (executing), **PROGRAM/STOP** (editing, outputs off), **FAULT/ERROR** (indicator LEDs).
+
+**Event-driven device**: besides the cyclic scan, a PLC can respond to **interrupts** (high-speed counters, timed interrupts, fault events) by running a dedicated routine immediately, for fast events that can't wait for the scan.
+
+**Advantages of PLC over relay logic**
+- **Flexibility**: change the logic in software, without rewiring.
+- **Reliability**: no moving contacts to wear; solid-state.
+- **Compact**: one unit replaces hundreds of relays, timers and counters.
+- **Fast operation**: millisecond scan vs relay operating time.
+- **Easy troubleshooting**: status LEDs, online monitoring, diagnostics.
+- **Low cost** for complex systems; low power consumption.
+- **Extra functions**: arithmetic, PID, data logging, communication.
+- **Documentation**: the program can be printed and saved.
+
+**Disadvantages**: needs trained personnel; fixed-circuit simple jobs are cheaper with relays; affected by EMI and high temperature unless protected; programming errors may be risky (needs safety interlocks).
+
+**PLC vs process control computer**: a PLC is built for the factory floor (rugged, handles noise, vibration and temperature, direct I/O, ladder logic easy for electricians, real-time deterministic scanning, cheaper). A process computer (or DCS) is better at complex computation, large databases and plant-wide supervisory control, but costs more, needs specialists and is less rugged.
+
+**Factors in selecting a PLC**: number and type of I/O (digital/analog, voltage levels) with 20% spare; memory size; scan time and speed; special functions (PID, high-speed counters, motion); communication protocols and network; expandability (modular vs fixed); environment (temperature, dust, vibration); programming languages (IEC 61131-3: LD, FBD, ST, IL, SFC); vendor support, cost and spare availability.
+
+## Formulas
+Scan time = input scan + program execution + output scan + housekeeping :: cycle time
+Response time ≤ 2 × scan time + I/O delays :: worst-case reaction to an input change
+
+## Diagram: Functional block diagram of a PLC
+<svg viewBox='0 0 340 190'>
+<rect x='10' y='60' width='70' height='70'/><text x='16' y='88'>input</text><text x='16' y='102'>module</text><text x='16' y='116'>(opto)</text>
+<text x='6' y='40'>switches,</text><text x='6' y='52'>sensors →</text>
+<line x1='80' y1='95' x2='110' y2='95'/><path d='M110 95 l-7 -4 v8 z' class='f'/>
+<rect x='110' y='50' width='110' height='90' class='a'/><text x='136' y='70' class='lab'>CPU</text><text x='118' y='86'>microprocessor</text><text x='118' y='102'>memory: ROM,</text><text x='118' y='116'>RAM (program,</text><text x='118' y='130'>I/O image)</text>
+<line x1='220' y1='95' x2='250' y2='95'/><path d='M250 95 l-7 -4 v8 z' class='f'/>
+<rect x='250' y='60' width='80' height='70'/><text x='256' y='88'>output</text><text x='256' y='102'>module</text><text x='256' y='116'>(relay/TRIAC)</text>
+<text x='250' y='40'>→ contactors,</text><text x='256' y='52'>valves, lamps</text>
+<rect x='110' y='154' width='110' height='26'/><text x='128' y='171'>power supply</text><line x1='165' y1='140' x2='165' y2='154'/>
+<rect x='120' y='8' width='90' height='26'/><text x='124' y='25'>programming</text><line x1='165' y1='34' x2='165' y2='50'/>
+<text x='230' y='170'>comm. → HMI/SCADA</text>
+</svg>
+tip: Input module → CPU (processor + memory) → output module, with the power supply, programming device and communication port. Mention opto-isolation in the I/O modules.
+
+## Diagram: PLC scan cycle
+<svg viewBox='0 0 300 170'>
+<circle cx='150' cy='85' r='62' class='d'/>
+<rect x='110' y='10' width='80' height='26' class='a'/><text x='118' y='27' class='lab'>input scan</text>
+<rect x='210' y='72' width='86' height='26'/><text x='214' y='89'>program scan</text>
+<rect x='110' y='134' width='80' height='26'/><text x='116' y='151'>output scan</text>
+<rect x='4' y='72' width='96' height='26'/><text x='8' y='89'>housekeeping</text>
+<path d='M210 40 l8 6 l-10 2 z' class='f'/><path d='M200 140 l-2 -10 l8 4 z' class='f'/><path d='M90 130 l-8 -4 l10 -2 z' class='f'/><path d='M86 36 l10 -4 l-2 10 z' class='f'/>
+<text x='124' y='90'>1–50 ms</text>
+</svg>
+tip: Read inputs → solve the program → write outputs → housekeeping, then repeat. Inputs that change mid-scan are seen in the next scan.
+
+## Answer: State the advantages and disadvantages of PLCs over conventional relay control.
+Use the lists above. Add a one-line example: in a conveyor system, changing the start sequence with relays needs rewiring several panels, while with a PLC you edit a few rungs of ladder logic online in minutes.
+
+## Quiz
+? The correct order of a PLC scan is
++ input scan → program scan → output scan → housekeeping
+- output → input → program
+- program → input → output
+- housekeeping → output → input
+? Opto-isolation in PLC I/O modules provides
++ electrical isolation and noise immunity
+- higher speed
+- more memory
+- analog conversion
+? The user program in a PLC is stored in
+- ROM only
++ RAM/flash (user memory)
+- the input module
+- the power supply
+? A TRIAC output module is used for
++ AC loads
+- DC loads only
+- analog signals
+- thermocouples
+? Which is NOT an advantage of PLC over relays?
+- flexibility
+- easy troubleshooting
+- compact size
++ needs no trained personnel
+
+## Questions
+Q: Draw the functional block diagram of a PLC and explain each block. [7]
+A: As in the diagram + memory organisation + I/O module types.
+Q: State the advantages and disadvantages of PLCs over conventional relay controllers. Compare PLC with a process control computer. [7]
+A: As in the concept section.
+Q: Explain the sequence of operations (scan cycle) in a PLC. [4]
+A: Four steps, image tables, scan time, event/interrupt handling.
+Q: What factors are considered in selecting a PLC? [4]
+A: I/O count and type, memory, speed, functions, communication, environment, cost, support.
+
+## Remember
+Scan: **"Read – Think – Write – Tidy up"**.
+
+=== LESSON ie-09 | EE504A | 5 | Ladder logic programming and simple process control applications of PLC
+> Ladder diagrams for start-stop, interlocking, tank filling and traffic lights are the practical half of Unit V. Practise drawing rungs.
+
+## Concept
+**Ladder logic** is the most common PLC language. It looks like a **relay wiring diagram**: two vertical **power rails** with horizontal **rungs**. Each rung has **conditions (contacts)** on the left and an **output (coil)** on the right. If a continuous "true" path exists from the left rail to the coil, the coil is energised.
+
+**Basic instructions**
+- **NO contact (XIC)** `-| |-`: true when the bit is 1 (input ON).
+- **NC contact (XIO)** `-|/|-`: true when the bit is 0.
+- **Output coil (OTE)** `-( )-`: set to 1 when the rung is true.
+- **Latch/unlatch (SET/RESET)** coils.
+- **Timers**: **TON** (on-delay: output ON after the preset time with the input ON), **TOF** (off-delay), **RTO** (retentive).
+- **Counters**: **CTU** (count up), **CTD** (count down), with a reset.
+- **Comparison and math**: EQU, GRT, LES, ADD, SUB, MOV.
+
+**Logic gates in ladder**
+- **AND**: contacts in **series**.
+- **OR**: contacts in **parallel**.
+- **NOT**: an NC contact.
+
+**Example 1: motor start-stop with seal-in (latching)**
+Rung: [STOP (NC)] — [START (NO) ∥ M (NO, seal-in)] — [OL (NC)] — ( M ).
+Pressing START energises M; the parallel M contact **seals in** (holds) after START is released. STOP or an overload breaks the rung.
+
+**Example 2: forward/reverse interlocking**: F coil rung includes an **NC contact of R**, and R coil rung an **NC contact of F**, so both can never be on together.
+
+**Example 3: tank level control (pump filling)**: low-level switch (LL) and high-level switch (HL). The pump starts when the level falls below LL and stops at HL: rung [LL low (NO) ∥ PUMP (NO)] — [HL (NC)] — ( PUMP ).
+
+**Example 4: traffic light (one road)**: a cyclic timer sequence: RED ON for T_{1} (TON1), then GREEN for T_{2} (TON2), then YELLOW for T_{3} (TON3), then reset. Each light's rung uses the timer done bits: GREEN = T1.DN AND NOT T2.DN, and so on.
+
+**Example 5: bottle counter**: a proximity sensor pulses a CTU. When the count reaches 12 (preset), the done bit stops the conveyor and starts the packing; a reset input clears the count.
+
+**Example 6: star-delta starter**: MAIN and STAR contactors on START; a TON times out (e.g. 8 s), opening STAR and closing DELTA, with an NC interlock between STAR and DELTA.
+
+## Formulas
+AND = series contacts; OR = parallel contacts; NOT = NC contact :: ladder logic equivalents
+TON: output = 1 when input = 1 for t ≥ preset :: on-delay timer
+CTU: done = 1 when accumulated count ≥ preset :: up-counter
+
+## Diagram: Ladder: motor start-stop with seal-in
+<svg viewBox='0 0 330 140'>
+<line x1='15' y1='10' x2='15' y2='130' class='b'/><line x1='315' y1='10' x2='315' y2='130' class='b'/>
+<line x1='15' y1='40' x2='45' y2='40'/><line x1='45' y1='30' x2='45' y2='50'/><line x1='55' y1='30' x2='55' y2='50'/><line x1='43' y1='52' x2='57' y2='28' class='a'/><text x='30' y='24'>STOP (NC)</text>
+<line x1='55' y1='40' x2='95' y2='40'/><line x1='95' y1='30' x2='95' y2='50'/><line x1='105' y1='30' x2='105' y2='50'/><text x='82' y='24'>START</text>
+<line x1='105' y1='40' x2='165' y2='40'/>
+<line x1='75' y1='40' x2='75' y2='90'/><line x1='75' y1='90' x2='95' y2='90'/><line x1='95' y1='80' x2='95' y2='100'/><line x1='105' y1='80' x2='105' y2='100'/><line x1='105' y1='90' x2='125' y2='90'/><line x1='125' y1='90' x2='125' y2='40'/><text x='88' y='114' class='lab'>M (seal-in)</text>
+<line x1='165' y1='30' x2='165' y2='50'/><line x1='175' y1='30' x2='175' y2='50'/><line x1='163' y1='52' x2='177' y2='28' class='a'/><text x='152' y='24'>OL (NC)</text>
+<line x1='175' y1='40' x2='255' y2='40'/>
+<path d='M255 30 q-8 10 0 20 M275 30 q8 10 0 20' class='a'/><text x='260' y='24'>M</text>
+<line x1='275' y1='40' x2='315' y2='40'/>
+</svg>
+tip: Rails on both sides; STOP (NC) and OL (NC) in series; START (NO) with the seal-in contact M in parallel; coil M at the right. Explain each contact's role.
+
+## Diagram: Ladder: tank filling pump control
+<svg viewBox='0 0 330 140'>
+<line x1='15' y1='10' x2='15' y2='130' class='b'/><line x1='315' y1='10' x2='315' y2='130' class='b'/>
+<line x1='15' y1='40' x2='65' y2='40'/><line x1='65' y1='30' x2='65' y2='50'/><line x1='75' y1='30' x2='75' y2='50'/><text x='42' y='24'>LOW level (NO)</text>
+<line x1='75' y1='40' x2='145' y2='40'/>
+<line x1='40' y1='40' x2='40' y2='90'/><line x1='40' y1='90' x2='65' y2='90'/><line x1='65' y1='80' x2='65' y2='100'/><line x1='75' y1='80' x2='75' y2='100'/><line x1='75' y1='90' x2='110' y2='90'/><line x1='110' y1='90' x2='110' y2='40'/><text x='52' y='114' class='lab'>PUMP (hold)</text>
+<line x1='145' y1='30' x2='145' y2='50'/><line x1='155' y1='30' x2='155' y2='50'/><line x1='143' y1='52' x2='157' y2='28' class='a'/><text x='124' y='24'>HIGH level (NC)</text>
+<line x1='155' y1='40' x2='245' y2='40'/>
+<path d='M245 30 q-8 10 0 20 M265 30 q8 10 0 20' class='a'/><text x='240' y='24'>PUMP</text>
+<line x1='265' y1='40' x2='315' y2='40'/>
+</svg>
+tip: The pump starts at the low level and holds itself on through its own contact until the high-level switch opens the rung. Same seal-in pattern as start-stop.
+
+## Answer: Write a ladder program for a traffic light controlling one junction road: Red 30 s, Green 25 s, Yellow 5 s, repeating.
+Use three on-delay timers in a chain. Rung 1: [NOT T3.DN] → TON T1 (30 s). Rung 2: [T1.DN] → TON T2 (25 s). Rung 3: [T2.DN] → TON T3 (5 s); when T3 finishes, its done bit breaks rung 1, resetting all the timers, and the cycle restarts. Outputs: **RED** = NOT T1.DN; **GREEN** = T1.DN AND NOT T2.DN; **YELLOW** = T2.DN AND NOT T3.DN. Draw the rungs and a timing chart showing Red (0–30 s), Green (30–55 s), Yellow (55–60 s).
+
+## Numerical
+Q: A PLC has a scan time of 10 ms. A push button is pressed for only 5 ms. Will the PLC always detect it?
+S: An input shorter than one scan can fall entirely between two input scans, so it may be **missed**.
+S: Fix: use a **pulse-stretching** circuit, or an interrupt / high-speed input, or make the input last longer than one scan time (> 10 ms).
+Q: A bottle packing line counts 24 bottles per carton. If bottles arrive at 2 per second, how long does one carton take, and what preset do you set on the CTU?
+S: Preset = **24**; time = 24/2 = **12 s per carton**
+
+## Quiz
+? In ladder logic, two contacts in series represent
++ AND
+- OR
+- NOT
+- XOR
+? A seal-in contact is connected
++ in parallel with the START button
+- in series with STOP
+- in parallel with the coil
+- in series with the overload
+? A TON timer's output turns on
++ after its input has been ON for the preset time
+- immediately when input turns ON
+- after input turns OFF for the preset time
+- randomly
+? To prevent forward and reverse contactors energising together, we use
++ NC interlock contacts of each in the other's rung
+- two STOP buttons
+- a timer
+- a counter
+? An NC contact in a ladder program is true when the bit is
++ 0
+- 1
+- either
+- undefined
+
+## Questions
+Q: Explain ladder logic programming. Draw the ladder diagram for a DOL motor starter with start, stop and overload. [7]
+A: Rails, rungs, contacts, coils; the seal-in rung with explanation.
+Q: Draw a ladder program for a forward/reverse motor control with interlocking. [7]
+A: Two rungs with seal-in and NC interlocks; optional timer delay before reversing.
+Q: Develop a PLC program for a traffic light controller / tank level control / star-delta starter. [7]
+A: Timer chains with done bits; level switches with seal-in; star-delta with TON and interlock.
+Q: Explain timers and counters in a PLC with examples. [4]
+A: TON, TOF, RTO, CTU, CTD with preset and accumulated values and done bits.
+
+## Remember
+**"Series = AND, Parallel = OR, Slash = NOT; a coil's own contact in parallel = memory (seal-in)."**
