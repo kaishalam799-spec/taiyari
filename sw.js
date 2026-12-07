@@ -1,7 +1,7 @@
 /* Offline support: lessons and pages are network-first (so updates arrive), static assets cache-first. */
 "use strict";
-const CACHE = "taiyari-v1";
-const CORE = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
+const CACHE = "taiyari-v2";
+const CORE = ["./", "index.html", "app.css", "app.js", "install.html", "install.css", "install.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   "data/index.json", "data/plan.json", "data/EE501.json", "data/EE502.json", "data/EE503A.json", "data/EE504A.json", "data/EE506.json"];
 
 self.addEventListener("install", (e) => {

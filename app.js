@@ -137,6 +137,7 @@
       todayCard.append(h("ul", null, day.tasks.map(t => h("li", null, t))));
       todayCard.append(revButtons(day));
     }
+    if (installEvt && !isStandalone()) g.append(installCard());
     g.append(todayCard);
 
     g.append(h("section", { class: "card" }, h("div", { class: "kicker" }, "Exam in"),
@@ -417,6 +418,9 @@
     const exam = h("input", { type: "date", value: S.exam, onchange: (e) => { if (isDate(e.target.value)) { S.exam = e.target.value; save(); toast("Exam date updated"); } } });
     const file = h("input", { type: "file", accept: "application/json", hidden: true, onchange: importProgress });
     view.replaceChildren(h("div", { class: "stack" },
+      installCard() || h("section", { class: "card" }, h("h2", null, "Share with friends"),
+        h("p", { class: "muted" }, "Send your friends the install link. They don't need a GitHub account or any sign-in."),
+        h("div", { class: "btns" }, h("button", { class: "btn primary", onclick: shareApp }, "Share Taiyari"))),
       h("section", { class: "card" }, h("h2", null, "Design style"), h("p", { class: "muted" }, "Pick the look you enjoy studying with. Your choice is saved on this phone."), themes),
       h("section", { class: "card" }, h("h2", null, "Reading"), h("label", { class: "field" }, "Text size", fs)),
       h("section", { class: "card" }, h("h2", null, "Plan"),
@@ -495,6 +499,29 @@
       view.replaceChildren(h("section", { class: "card" }, h("h2", null, "Couldn't load this page"), h("p", { class: "muted" }, "You may be offline and this part hasn't been opened before. Connect once and try again."), h("button", { class: "btn", onclick: route }, "Retry")));
     }
     if (!location.hash.startsWith("#/lesson")) window.scrollTo(0, 0); else window.scrollTo(0, 0);
+  }
+
+  // ---------- install & share ----------
+  let installEvt = null;
+  const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (/^#\/(today|settings)?$/.test(location.hash || "#/today") || !location.hash) route(); });
+  window.addEventListener("appinstalled", () => { installEvt = null; toast("Installed ✓ Find Taiyari on your home screen"); });
+  async function doInstall() {
+    if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice; installEvt = null; if (r.outcome !== "accepted") route(); }
+    else location.href = "install.html";
+  }
+  const INSTALL_URL = new URL("install.html", location.href).href;
+  async function shareApp() {
+    const data = { title: "Taiyari · EE 5th Sem", text: "Free RGPV EE 5th sem study app. No sign-in needed, open and tap Install:", url: INSTALL_URL };
+    try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(INSTALL_URL); toast("Link copied: send it to your friends"); }
+    catch (e) { prompt("Copy this link and send it to your friends:", INSTALL_URL); }
+  }
+  function installCard() {
+    if (isStandalone()) return null;
+    return h("section", { class: "card wide full" }, h("div", { class: "kicker" }, "Get the app"),
+      h("p", { class: "muted" }, "Install Taiyari on your home screen. It's free, needs no account and works offline."),
+      h("div", { class: "btns" }, h("button", { class: "btn primary", onclick: doInstall }, "⬇ Install app"), h("button", { class: "btn", onclick: shareApp }, "Share with friends")));
   }
 
   // ---------- boot ----------

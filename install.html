@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b1f3b">
+<meta name="description" content="Install Taiyari, the free RGPV EE 5th semester study app. No account or sign-in needed.">
+<title>Install Taiyari · EE 5th Sem</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="install.css">
+<script src="install.js" defer></script>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon-192.png" alt="" width="96" height="96">
+  <h1>Taiyari</h1>
+  <p class="sub">RGPV EE 5th semester exam prep · 55 lessons, diagrams, formulas, quizzes</p>
+  <p class="free">Free · no sign-in · no GitHub account · works offline</p>
+
+  <!-- Shown by install.js depending on the phone and browser -->
+  <section id="s-installed" class="card" hidden>
+    <h2>✓ Taiyari is installed</h2>
+    <p>Find the <b>Taiyari</b> icon on your home screen.</p>
+  </section>
+
+  <section id="s-inapp" class="card warn" hidden>
+    <h2>Open this page in your browser first</h2>
+    <p>Apps can't be installed from inside WhatsApp, Instagram, Telegram or Facebook.</p>
+    <a id="openChrome" class="btn primary" href="#">Open in Chrome</a>
+    <p class="small">If that does nothing: tap <b>⋮</b> (or <b>…</b>) at the top-right → <b>Open in Chrome</b> / <b>Open in browser</b>.<br>On iPhone: tap <b>…</b> or the compass icon → <b>Open in Safari</b>.</p>
+  </section>
+
+  <section id="s-button" class="card" hidden>
+    <button id="installBtn" class="btn primary big" type="button">⬇ Install Taiyari</button>
+    <p class="small">Takes 2 seconds. Adds an app icon to your home screen.</p>
+  </section>
+
+  <section id="s-android" class="card" hidden>
+    <h2>Install on Android</h2>
+    <ol>
+      <li>In <b>Chrome</b>, tap <b>⋮</b> at the top-right.</li>
+      <li>Tap <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>).</li>
+      <li>Open <b>Taiyari</b> from your home screen.</li>
+    </ol>
+  </section>
+
+  <section id="s-ios" class="card" hidden>
+    <h2>Install on iPhone</h2>
+    <ol>
+      <li>Open this page in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button (□↑) at the bottom.</li>
+      <li>Scroll and tap <b>Add to Home Screen</b> → <b>Add</b>.</li>
+    </ol>
+  </section>
+
+  <a class="btn" href="./#/today">Open without installing →</a>
+  <p class="small note">Open the app once while online. After that it works offline. Your progress stays on your phone.</p>
+</main>
+</body>
+</html>
